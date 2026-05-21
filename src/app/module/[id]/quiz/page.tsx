@@ -1,0 +1,376 @@
+"use client";
+
+import { useEffect, useState, useCallback, useRef } from "react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { Clock, ChevronRight, Trophy, AlertTriangle } from "lucide-react";
+import QuizQuestion from "@/components/QuizQuestion";
+import ProgressBar from "@/components/ProgressBar";
+import Timer from "@/components/Timer";
+import { getModule } from "@/lib/data";
+import { saveQuizResult, completeModule } from "@/lib/store";
+import type { Module, QuizResult } from "@/lib/types";
+
+type Phase = "intro" | "active" | "review" | "results";
+
+export default function QuizPage() {
+  const params = useParams();
+  const moduleId = Number(params.id);
+  const [mod, setMod] = useState<Module | undefined>(undefined);
+  const [phase, setPhase] = useState<Phase>("intro");
+  const [currentQ, setCurrentQ] = useState(0);
+  const [answers, setAnswers] = useState<(number | null)[]>([]);
+  const [questionTimes, setQuestionTimes] = useState<number[]>([]);
+  const [timerRunning, setTimerRunning] = useState(false);
+  const questionStartRef = useRef(Date.now());
+
+  useEffect(() => {
+    const m = getModule(moduleId);
+    setMod(m ?? undefined);
+    if (m) {
+      setAnswers(new Array(m.quiz.questions.length).fill(null));
+      setQuestionTimes(new Array(m.quiz.questions.length).fill(0));
+    }
+  }, [moduleId]);
+
+  const questions = mod?.quiz.questions ?? [];
+  const total = questions.length;
+
+  function startQuiz() {
+    setPhase("active");
+    setTimerRunning(true);
+    questionStartRef.current = Date.now();
+  }
+
+  function selectAnswer(index: number) {
+    setAnswers((prev) => {
+      const next = [...prev];
+      next[currentQ] = index;
+      return next;
+    });
+  }
+
+  function nextQuestion() {
+    // Record time for this question
+    const elapsed = Math.round((Date.now() - questionStartRef.current) / 1000);
+    setQuestionTimes((prev) => {
+      const next = [...prev];
+      next[currentQ] = elapsed;
+      return next;
+    });
+
+    if (currentQ < total - 1) {
+      setCurrentQ((p) => p + 1);
+      questionStartRef.current = Date.now();
+    }
+  }
+
+  function submitQuiz() {
+    // Record last question time
+    const elapsed = Math.round((Date.now() - questionStartRef.current) / 1000);
+    setQuestionTimes((prev) => {
+      const next = [...prev];
+      next[currentQ] = elapsed;
+      return next;
+    });
+    setTimerRunning(false);
+    setPhase("review");
+  }
+
+  function showResults() {
+    if (!mod) return;
+
+    const score = questions.reduce((acc, q, i) => {
+      return acc + (answers[i] === q.correctAnswer ? 1 : 0);
+    }, 0);
+
+    const weakAreas: string[] = [];
+    questions.forEach((q, i) => {
+      if (answers[i] !== q.correctAnswer) {
+        q.relatedModules.forEach((rm) => {
+          const related = getModule(rm);
+          if (related && !weakAreas.includes(related.titleTh)) {
+            weakAreas.push(related.titleTh);
+          }
+        });
+      }
+    });
+
+    const result: QuizResult = {
+      moduleId: mod.id,
+      score,
+      totalQuestions: total,
+      timePerQuestion: questions.map((q, i) => ({
+        questionId: q.id,
+        seconds: questionTimes[i] || 0,
+      })),
+      completedAt: new Date().toISOString(),
+      weakAreas,
+    };
+
+    saveQuizResult(result);
+
+    const percent = (score / total) * 100;
+    if (percent >= mod.quiz.passingScore) {
+      completeModule(mod.id);
+    }
+
+    setPhase("results");
+  }
+
+  if (!mod) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-16 text-center">
+        <p className="text-gray-400">ไม่พบบทเรียนนี้</p>
+        <Link href="/" className="text-purple-400 hover:underline mt-4 inline-block">
+          กลับหน้าหลัก
+        </Link>
+      </div>
+    );
+  }
+
+  if (total === 0) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-16 text-center">
+        <p className="text-gray-400 text-lg">&#128679; ยังไม่มีแบบทดสอบสำหรับบทนี้</p>
+        <Link
+          href={`/module/${mod.id}`}
+          className="text-purple-400 hover:underline mt-4 inline-block"
+        >
+          กลับบทเรียน
+        </Link>
+      </div>
+    );
+  }
+
+  // --- INTRO ---
+  if (phase === "intro") {
+    return (
+      <div className="max-w-xl mx-auto px-4 py-16 text-center">
+        <h1 className="text-2xl font-bold mb-2">
+          แบบทดสอบ: {mod.titleTh}
+        </h1>
+        <p className="text-gray-400 mb-6">
+          {total} ข้อ &middot; คะแนนผ่าน {mod.quiz.passingScore}%
+          {mod.quiz.timeLimit && ` · เวลา ${mod.quiz.timeLimit} นาที`}
+        </p>
+        <button
+          onClick={startQuiz}
+          className="px-8 py-3 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-lg transition-colors"
+        >
+          เริ่มทำแบบทดสอบ
+        </button>
+      </div>
+    );
+  }
+
+  // --- ACTIVE ---
+  if (phase === "active") {
+    const q = questions[currentQ];
+    const isLast = currentQ === total - 1;
+    const answered = answers[currentQ] !== null;
+
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-8">
+        {/* Top bar */}
+        <div className="flex items-center justify-between mb-6">
+          <ProgressBar
+            value={((currentQ + 1) / total) * 100}
+            size="sm"
+            showPercent={false}
+          />
+          <div className="flex items-center gap-2 ml-4 shrink-0">
+            <Clock className="w-4 h-4 text-gray-500" />
+            <Timer running={timerRunning} />
+          </div>
+        </div>
+
+        <QuizQuestion
+          question={q}
+          index={currentQ}
+          total={total}
+          selectedAnswer={answers[currentQ]}
+          onSelect={selectAnswer}
+          showResult={false}
+        />
+
+        <div className="flex justify-end mt-6">
+          {isLast ? (
+            <button
+              onClick={submitQuiz}
+              disabled={!answered}
+              className="px-6 py-2 rounded-lg bg-orange-500 hover:bg-orange-400 disabled:opacity-30 text-white font-bold transition-colors"
+            >
+              ส่งคำตอบ
+            </button>
+          ) : (
+            <button
+              onClick={nextQuestion}
+              disabled={!answered}
+              className="px-6 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 disabled:opacity-30 text-white font-bold transition-colors flex items-center gap-1"
+            >
+              ข้อถัดไป <ChevronRight className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // --- REVIEW ---
+  if (phase === "review") {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-8 space-y-8">
+        <h2 className="text-2xl font-bold text-center">ตรวจคำตอบ</h2>
+
+        {questions.map((q, i) => (
+          <div key={q.id} className="border border-gray-800 rounded-xl p-5">
+            <QuizQuestion
+              question={q}
+              index={i}
+              total={total}
+              selectedAnswer={answers[i]}
+              onSelect={() => {}}
+              showResult={true}
+            />
+            <p className="text-xs text-gray-500 mt-2">
+              เวลาที่ใช้: {questionTimes[i] || 0} วินาที
+            </p>
+          </div>
+        ))}
+
+        <div className="text-center">
+          <button
+            onClick={showResults}
+            className="px-8 py-3 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-lg transition-colors"
+          >
+            ดูผลคะแนน
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // --- RESULTS ---
+  const score = questions.reduce(
+    (acc, q, i) => acc + (answers[i] === q.correctAnswer ? 1 : 0),
+    0
+  );
+  const percent = Math.round((score / total) * 100);
+  const passed = percent >= mod.quiz.passingScore;
+  const totalTime = questionTimes.reduce((a, b) => a + b, 0);
+
+  const weakAreas: string[] = [];
+  questions.forEach((q, i) => {
+    if (answers[i] !== q.correctAnswer) {
+      q.relatedModules.forEach((rm) => {
+        const related = getModule(rm);
+        if (related && !weakAreas.includes(related.titleTh)) {
+          weakAreas.push(related.titleTh);
+        }
+      });
+    }
+  });
+
+  return (
+    <div className="max-w-xl mx-auto px-4 py-12 text-center">
+      <div className="mb-6">
+        {passed ? (
+          <Trophy className="w-16 h-16 text-yellow-400 mx-auto mb-3" />
+        ) : (
+          <AlertTriangle className="w-16 h-16 text-orange-400 mx-auto mb-3" />
+        )}
+        <h1 className="text-3xl font-bold mb-1">
+          {passed ? "ผ่านแล้ว!" : "ยังไม่ผ่าน"}
+        </h1>
+        <p className="text-gray-400">
+          {passed
+            ? "เก่งมาก! พร้อมไปบทถัดไป"
+            : "ลองทบทวนแล้วทำใหม่นะ"}
+        </p>
+      </div>
+
+      {/* Score */}
+      <div className="grid grid-cols-3 gap-4 mb-8">
+        <div className="p-4 rounded-lg bg-gray-800/60 border border-gray-700">
+          <p className="text-3xl font-bold text-purple-400">{percent}%</p>
+          <p className="text-xs text-gray-500">คะแนน</p>
+        </div>
+        <div className="p-4 rounded-lg bg-gray-800/60 border border-gray-700">
+          <p className="text-3xl font-bold text-orange-400">
+            {score}/{total}
+          </p>
+          <p className="text-xs text-gray-500">ถูก</p>
+        </div>
+        <div className="p-4 rounded-lg bg-gray-800/60 border border-gray-700">
+          <p className="text-3xl font-bold text-green-400">{totalTime}s</p>
+          <p className="text-xs text-gray-500">เวลาทั้งหมด</p>
+        </div>
+      </div>
+
+      {/* Time per question */}
+      <div className="mb-8 text-left">
+        <h3 className="text-sm font-bold text-gray-400 mb-3">
+          เวลาต่อข้อ (วินาที)
+        </h3>
+        <div className="space-y-2">
+          {questions.map((q, i) => {
+            const t = questionTimes[i] || 0;
+            const maxTime = Math.max(...questionTimes, 1);
+            const correct = answers[i] === q.correctAnswer;
+            return (
+              <div key={q.id} className="flex items-center gap-3">
+                <span className="text-xs text-gray-500 w-8">#{i + 1}</span>
+                <div className="flex-1 h-5 rounded bg-gray-800 overflow-hidden">
+                  <div
+                    className={`h-full rounded transition-all ${
+                      correct ? "bg-green-600" : "bg-red-500"
+                    }`}
+                    style={{
+                      width: `${(t / maxTime) * 100}%`,
+                    }}
+                  />
+                </div>
+                <span className="text-xs font-mono text-gray-400 w-8 text-right">
+                  {t}s
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Weak areas */}
+      {weakAreas.length > 0 && (
+        <div className="mb-8 text-left p-4 rounded-lg border border-orange-500/30 bg-orange-500/5">
+          <h3 className="text-sm font-bold text-orange-300 mb-2">
+            ควรทบทวน
+          </h3>
+          <ul className="space-y-1">
+            {weakAreas.map((area) => (
+              <li key={area} className="text-sm text-gray-300">
+                &bull; {area}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Actions */}
+      <div className="flex justify-center gap-3">
+        <Link
+          href={`/module/${mod.id}`}
+          className="px-5 py-2 rounded-lg bg-gray-800 text-gray-300 hover:bg-gray-700 transition-colors text-sm"
+        >
+          กลับบทเรียน
+        </Link>
+        <Link
+          href="/"
+          className="px-5 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold transition-colors text-sm"
+        >
+          หน้าหลัก
+        </Link>
+      </div>
+    </div>
+  );
+}

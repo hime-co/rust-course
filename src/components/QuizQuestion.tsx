@@ -1,0 +1,100 @@
+"use client";
+
+import clsx from "clsx";
+import type { Question } from "@/lib/types";
+
+interface QuizQuestionProps {
+  question: Question;
+  index: number;
+  total: number;
+  selectedAnswer: number | null;
+  onSelect: (answerIndex: number) => void;
+  showResult: boolean;
+}
+
+export default function QuizQuestion({
+  question,
+  index,
+  total,
+  selectedAnswer,
+  onSelect,
+  showResult,
+}: QuizQuestionProps) {
+  const isCorrect = selectedAnswer === question.correctAnswer;
+
+  return (
+    <div className="space-y-4">
+      {/* Progress */}
+      <div className="flex items-center justify-between text-sm text-gray-400">
+        <span>
+          ข้อ {index + 1} จาก {total}
+        </span>
+        <span className="flex items-center gap-1">
+          {Array.from({ length: question.difficulty }).map((_, i) => (
+            <span key={i} className="w-2 h-2 rounded-full bg-orange-400" />
+          ))}
+        </span>
+      </div>
+
+      {/* Question */}
+      <h2 className="text-xl font-bold text-gray-100 leading-relaxed">
+        {question.question}
+      </h2>
+
+      {/* Options */}
+      <div className="space-y-3">
+        {question.options?.map((option, i) => {
+          let optionStyle = "border-gray-700 bg-gray-800/60 hover:border-purple-500";
+          if (selectedAnswer === i && !showResult) {
+            optionStyle = "border-purple-500 bg-purple-500/10";
+          }
+          if (showResult) {
+            if (i === question.correctAnswer) {
+              optionStyle = "border-green-500 bg-green-500/10";
+            } else if (selectedAnswer === i && !isCorrect) {
+              optionStyle = "border-red-500 bg-red-500/10";
+            } else {
+              optionStyle = "border-gray-800 bg-gray-900/40 opacity-50";
+            }
+          }
+
+          return (
+            <button
+              key={i}
+              onClick={() => !showResult && onSelect(i)}
+              disabled={showResult}
+              className={clsx(
+                "w-full text-left p-4 rounded-lg border transition-all duration-150 flex items-center gap-3",
+                optionStyle
+              )}
+            >
+              <span className="w-8 h-8 rounded-full border border-gray-600 flex items-center justify-center text-sm font-mono shrink-0">
+                {String.fromCharCode(65 + i)}
+              </span>
+              <span className="text-gray-200">{option}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Explanation after submit */}
+      {showResult && (
+        <div
+          className={clsx(
+            "p-4 rounded-lg border mt-4",
+            isCorrect
+              ? "border-green-500/30 bg-green-500/5"
+              : "border-red-500/30 bg-red-500/5"
+          )}
+        >
+          <p className="font-bold mb-1">
+            {isCorrect ? "ถูกต้อง!" : "ยังไม่ถูก"}
+          </p>
+          <p className="text-sm text-gray-300 leading-relaxed">
+            {question.explanation}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
