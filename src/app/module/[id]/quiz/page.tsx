@@ -340,21 +340,45 @@ export default function QuizPage() {
         </div>
       </div>
 
-      {/* Weak areas */}
-      {weakAreas.length > 0 && (
-        <div className="mb-8 text-left p-4 rounded-lg border border-orange-500/30 bg-orange-500/5">
-          <h3 className="text-sm font-bold text-orange-300 mb-2">
-            ควรทบทวน
-          </h3>
-          <ul className="space-y-1">
-            {weakAreas.map((area) => (
-              <li key={area} className="text-sm text-gray-300">
-                &bull; {area}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {/* Weak areas grouped by module */}
+      {weakAreas.length > 0 && (() => {
+        // Build a map of moduleId -> wrong question indices
+        const moduleWrongMap = new Map<number, number[]>();
+        questions.forEach((q, i) => {
+          if (answers[i] !== q.correctAnswer) {
+            q.relatedModules.forEach((rm) => {
+              if (!moduleWrongMap.has(rm)) moduleWrongMap.set(rm, []);
+              moduleWrongMap.get(rm)!.push(i + 1);
+            });
+          }
+        });
+
+        return (
+          <div className="mb-8 text-left p-4 rounded-lg border border-orange-500/30 bg-orange-500/5">
+            <h3 className="text-sm font-bold text-orange-300 mb-3">
+              &#128218; ควรทบทวน
+            </h3>
+            <div className="space-y-3">
+              {Array.from(moduleWrongMap.entries()).map(([rmId, wrongQs]) => {
+                const related = getModule(rmId);
+                return (
+                  <div key={rmId} className="flex items-start gap-3">
+                    <Link
+                      href={`/module/${rmId}`}
+                      className="text-sm text-purple-400 hover:text-purple-300 hover:underline transition-colors font-medium shrink-0"
+                    >
+                      บทที่ {rmId}: {related?.titleTh ?? `Module ${rmId}`}
+                    </Link>
+                    <span className="text-xs text-gray-500 mt-0.5">
+                      (ข้อที่ผิด: {wrongQs.join(", ")})
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Actions */}
       <div className="flex justify-center gap-3">

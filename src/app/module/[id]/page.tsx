@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ChevronLeft, ChevronRight, BookOpen, Lightbulb, Sparkles } from "lucide-react";
 import CodeBlock from "@/components/CodeBlock";
+import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import ProgressBar from "@/components/ProgressBar";
 import { getModule, TOTAL_MODULES } from "@/lib/data";
 import { loadProgress, completeModule } from "@/lib/store";
@@ -82,10 +83,9 @@ export default function ModulePage() {
           <h2 className="text-xl font-bold text-purple-300">{lesson.title}</h2>
 
           {/* Content */}
-          <div
-            className="prose prose-invert max-w-none text-gray-300 leading-relaxed text-lg"
-            dangerouslySetInnerHTML={{ __html: lesson.content }}
-          />
+          <div className="prose prose-invert max-w-none text-gray-300 leading-relaxed text-lg">
+            <MarkdownRenderer content={lesson.content} />
+          </div>
 
           {/* Analogy */}
           {lesson.analogy && (
@@ -133,15 +133,25 @@ export default function ModulePage() {
             </div>
           )}
 
-          {/* Try it placeholder */}
-          <div className="p-6 rounded-lg border-2 border-dashed border-gray-700 text-center">
-            <p className="text-gray-400 text-lg mb-1">
-              &#128187; ลองเขียนดู
-            </p>
-            <p className="text-gray-500 text-sm">
-              Code playground — เร็ว ๆ นี้
-            </p>
-          </div>
+          {/* Rust Playground */}
+          {lesson.codeExamples.length > 0 && (
+            <div className="p-6 rounded-lg border border-purple-500/30 bg-purple-500/5 text-center">
+              <p className="text-gray-300 text-lg mb-1">
+                &#128187; ลองเขียนดู
+              </p>
+              <p className="text-gray-500 text-sm mb-4">
+                เปิด Rust Playground พร้อมโค้ดตัวอย่างจากบทนี้
+              </p>
+              <a
+                href={`https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&code=${encodeURIComponent(lesson.codeExamples[0].code)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-500 rounded-lg text-white font-bold transition-colors"
+              >
+                &#9654; เปิด Rust Playground
+              </a>
+            </div>
+          )}
 
           {/* Lesson navigation */}
           {mod.lessons.length > 1 && (

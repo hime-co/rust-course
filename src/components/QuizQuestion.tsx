@@ -2,6 +2,7 @@
 
 import clsx from "clsx";
 import type { Question } from "@/lib/types";
+import { getModule } from "@/lib/data";
 
 interface QuizQuestionProps {
   question: Question;
@@ -40,6 +41,24 @@ export default function QuizQuestion({
       <h2 className="text-xl font-bold text-gray-100 leading-relaxed">
         {question.question}
       </h2>
+
+      {/* Related modules badge */}
+      {question.relatedModules.length > 0 && (
+        <div className="text-sm text-gray-400 bg-gray-800/60 rounded-lg px-3 py-2 border border-gray-700">
+          &#128218; เกี่ยวข้องกับ:{" "}
+          {question.relatedModules.map((rm, i) => {
+            const related = getModule(rm);
+            return (
+              <span key={rm}>
+                {i > 0 && ", "}
+                <span className="text-purple-300">
+                  บทที่ {rm}{related ? ` (${related.titleTh})` : ""}
+                </span>
+              </span>
+            );
+          })}
+        </div>
+      )}
 
       {/* Options */}
       <div className="space-y-3">

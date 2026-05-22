@@ -11,13 +11,13 @@ const defaultProgress: UserProgress = {
 };
 
 export function loadProgress(): UserProgress {
-  if (typeof window === "undefined") return defaultProgress;
+  if (typeof window === "undefined") return { ...defaultProgress, completedModules: [], quizResults: [] };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultProgress;
+    if (!raw) return { ...defaultProgress, completedModules: [], quizResults: [] };
     return JSON.parse(raw) as UserProgress;
   } catch {
-    return defaultProgress;
+    return { ...defaultProgress, completedModules: [], quizResults: [] };
   }
 }
 

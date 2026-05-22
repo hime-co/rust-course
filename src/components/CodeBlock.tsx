@@ -4,6 +4,11 @@ interface CodeBlockProps {
   explanation?: string;
 }
 
+function getPlaygroundUrl(code: string): string {
+  const encoded = encodeURIComponent(code);
+  return `https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&code=${encoded}`;
+}
+
 export default function CodeBlock({ code, output, explanation }: CodeBlockProps) {
   return (
     <div className="my-4 rounded-lg overflow-hidden border border-gray-700">
@@ -35,6 +40,18 @@ export default function CodeBlock({ code, output, explanation }: CodeBlockProps)
           </p>
         </div>
       )}
+
+      {/* Run in Playground */}
+      <div className="bg-gray-800/30 border-t border-gray-700 px-4 py-2">
+        <a
+          href={getPlaygroundUrl(code)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-lg text-sm text-white transition-colors"
+        >
+          &#9654; ลองรันดู
+        </a>
+      </div>
     </div>
   );
 }

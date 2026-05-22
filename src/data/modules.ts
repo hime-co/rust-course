@@ -3768,6 +3768,124 @@ fn main() {
             explanation: 'T เป็น generic type parameter — compiler สร้าง specialized version ให้แต่ละ type ที่ใช้จริง (monomorphization)',
             output: 'Largest: 100\nLast alphabetically: Rust\nChest: Excalibur x1\nChest: 1000 x5',
           },
+          {
+            code: `// Generic Enum — ลองคิดว่าเป็นกล่อง Mystery Box ในเกม
+#[derive(Debug)]
+enum Reward<T> {
+    Found(T),
+    Empty,
+}
+
+impl<T: std::fmt::Display> Reward<T> {
+    fn unwrap_or(self, default: T) -> T {
+        match self {
+            Reward::Found(item) => item,
+            Reward::Empty => default,
+        }
+    }
+
+    fn announce(&self) {
+        match self {
+            Reward::Found(item) => println!("ได้รับ: {}!", item),
+            Reward::Empty => println!("กล่องว่างเปล่า..."),
+        }
+    }
+}
+
+fn main() {
+    let gold: Reward<i32> = Reward::Found(500);
+    let sword: Reward<String> = Reward::Found(String::from("Excalibur"));
+    let empty: Reward<i32> = Reward::Empty;
+
+    gold.announce();     // ได้รับ: 500!
+    sword.announce();    // ได้รับ: Excalibur!
+    empty.announce();    // กล่องว่างเปล่า...
+
+    let fallback = empty.unwrap_or(0);
+    println!("Fallback: {}", fallback);
+}`,
+            explanation: 'Enum ก็ใช้ generics ได้ — เหมือน Option<T> และ Result<T,E> ที่เราใช้ทุกวัน! จริงๆ Option<T> ก็คือ enum ที่มี Some(T) กับ None',
+            output: 'ได้รับ: 500!\nได้รับ: Excalibur!\nกล่องว่างเปล่า...\nFallback: 0',
+          },
+          {
+            code: `// where clause — สำหรับ trait bounds ที่ซับซ้อน
+use std::fmt;
+
+// แบบสั้น (ใส่ใน <>)
+fn short<T: fmt::Display + Clone>(item: T) {
+    println!("{}", item);
+}
+
+// แบบ where clause (อ่านง่ายกว่า)
+fn detailed<T>(item: T)
+where
+    T: fmt::Display + Clone + PartialOrd,
+{
+    let copy = item.clone();
+    println!("Original: {}", item);
+    println!("Clone: {}", copy);
+}
+
+// Multiple generic types
+fn pair_display<A, B>(a: A, b: B)
+where
+    A: fmt::Display,
+    B: fmt::Debug,
+{
+    println!("Display: {} / Debug: {:?}", a, b);
+}
+
+fn main() {
+    detailed(42);
+    pair_display("Hello", vec![1, 2, 3]);
+}`,
+            explanation: 'where clause ทำให้ complex bounds อ่านง่ายขึ้นมาก — ใช้เมื่อมีหลาย generics หรือหลาย trait bounds',
+            output: 'Original: 42\nClone: 42\nDisplay: Hello / Debug: [1, 2, 3]',
+          },
+          {
+            code: `// Generic กับ game inventory — ตัวอย่างจริงที่ใช้ได้
+#[derive(Debug)]
+struct Inventory<T> {
+    items: Vec<T>,
+    max_slots: usize,
+}
+
+impl<T: std::fmt::Debug> Inventory<T> {
+    fn new(max_slots: usize) -> Self {
+        Inventory { items: Vec::new(), max_slots }
+    }
+
+    fn add(&mut self, item: T) -> Result<(), &str> {
+        if self.items.len() >= self.max_slots {
+            Err("กระเป๋าเต็ม!")
+        } else {
+            self.items.push(item);
+            Ok(())
+        }
+    }
+
+    fn count(&self) -> usize { self.items.len() }
+    fn is_full(&self) -> bool { self.items.len() >= self.max_slots }
+}
+
+fn main() {
+    // Inventory สำหรับ String
+    let mut bag: Inventory<String> = Inventory::new(3);
+    bag.add("Sword".into()).unwrap();
+    bag.add("Shield".into()).unwrap();
+    bag.add("Potion".into()).unwrap();
+    println!("Items: {:?}", bag.items);
+    println!("Full? {}", bag.is_full());
+
+    // Inventory เดียวกันสำหรับ i32 (gold coins)
+    let mut wallet: Inventory<i32> = Inventory::new(5);
+    wallet.add(100).unwrap();
+    wallet.add(50).unwrap();
+    println!("Coins: {:?} ({} slots used)", wallet.items, wallet.count());
+}`,
+            explanation: 'Generic struct ใช้ได้กับทุก type — Inventory<String> เก็บไอเทม / Inventory<i32> เก็บเหรียญ / โค้ดเดียวกันแต่ type ต่างกัน',
+            output: 'Items: ["Sword", "Shield", "Potion"]\nFull? true\nCoins: [100, 50] (2 slots used)',
+          },
         ],
         keyPoints: [
           'Generic <T> ทำให้โค้ดใช้ได้กับหลาย type',
@@ -3832,6 +3950,59 @@ fn main() {
           difficulty: 3,
           relatedModules: [15, 17],
           timeEstimate: 15,
+        },
+        {
+          id: 'q17-5',
+          type: 'code-completion',
+          question: 'เขียน generic struct ที่เก็บคู่ค่า:\n\nstruct Pair___A, B___ {\n    first: A,\n    second: B,\n}',
+          correctAnswer: '<A, B>',
+          explanation: 'ใช้ <A, B> ประกาศ 2 generic type parameters — struct หนึ่งตัวเก็บ type ต่างกันได้',
+          difficulty: 2,
+          relatedModules: [11, 17],
+          timeEstimate: 12,
+        },
+        {
+          id: 'q17-6',
+          type: 'multiple-choice',
+          question: 'where clause ใช้ทำอะไร?',
+          options: [
+            'ประกาศตัวแปร',
+            'กำหนด trait bounds แบบอ่านง่าย (แทนใส่ใน <>)',
+            'สร้าง loop',
+            'จัดการ error',
+          ],
+          correctAnswer: 1,
+          explanation: 'where T: Display + Clone อ่านง่ายกว่า fn foo<T: Display + Clone>() โดยเฉพาะเมื่อมีหลาย generic types',
+          difficulty: 2,
+          relatedModules: [17, 16],
+          timeEstimate: 12,
+        },
+        {
+          id: 'q17-7',
+          type: 'true-false',
+          question: 'Generic function ใน Rust สร้างโค้ดแยกสำหรับทุก type ที่ใช้จริง (monomorphization)',
+          correctAnswer: 'true',
+          explanation: 'ถูกต้อง! fn foo<T>() ที่ใช้กับ i32 และ String จะถูก compile เป็น 2 functions แยกกัน — เร็วเท่าเขียนเอง',
+          difficulty: 2,
+          relatedModules: [1, 17],
+          timeEstimate: 10,
+        },
+        {
+          id: 'q17-8',
+          type: 'multiple-choice',
+          question: '(สะสม) โค้ดนี้ compile ผ่านไหม?\n\nfn add<T>(a: T, b: T) -> T {\n    a + b\n}',
+          options: [
+            'ผ่าน — T รองรับ + อยู่แล้ว',
+            'ไม่ผ่าน — ต้องเพิ่ม trait bound T: std::ops::Add<Output = T>',
+            'ผ่าน — compiler เดา type ให้',
+            'ไม่ผ่าน — ต้องใช้ macro',
+          ],
+          correctAnswer: 1,
+          explanation: 'ต้องบอก compiler ว่า T "บวกได้" — ใช้ trait bound T: Add<Output = T> มิฉะนั้น compiler ไม่รู้ว่า T + T ได้',
+          difficulty: 3,
+          relatedModules: [16, 17],
+          hints: ['คิดว่า T อาจเป็นอะไรก็ได้ — compiler ต้องรู้ว่า T มี operator + ไหม'],
+          timeEstimate: 20,
         },
       ],
       passingScore: 70,
@@ -3905,6 +4076,110 @@ fn main() {
             explanation: "'a บอก compiler ว่า output reference มีอายุเท่ากับ input ที่สั้นที่สุด",
             output: 'Longer: long string\nFirst word: hello',
           },
+          {
+            code: `// Lifetime ใน struct — เก็บ reference ใน struct ต้องมี lifetime
+struct ChatMessage<'a> {
+    sender: &'a str,
+    content: &'a str,
+    reply_to: Option<&'a str>,
+}
+
+impl<'a> ChatMessage<'a> {
+    fn preview(&self) -> &str {
+        if self.content.len() > 20 {
+            &self.content[..20]
+        } else {
+            self.content
+        }
+    }
+
+    fn display(&self) {
+        match self.reply_to {
+            Some(orig) => println!("[Reply to: {}] {}: {}", orig, self.sender, self.content),
+            None => println!("{}: {}", self.sender, self.content),
+        }
+    }
+}
+
+fn main() {
+    let msg1 = ChatMessage {
+        sender: "BM",
+        content: "ใครว่างไปเล่น Valorant?",
+        reply_to: None,
+    };
+
+    let msg2 = ChatMessage {
+        sender: "Nat",
+        content: "ว่างๆ กี่โมงดี",
+        reply_to: Some(msg1.content),
+    };
+
+    msg1.display();
+    msg2.display();
+    println!("Preview: {}", msg1.preview());
+}`,
+            explanation: "struct ที่เก็บ reference ต้องมี lifetime parameter — บอก compiler ว่า reference ใน struct มีอายุเท่ากับข้อมูลที่ชี้ไป",
+            output: 'BM: ใครว่างไปเล่น Valorant?\n[Reply to: ใครว่างไปเล่น Valorant?] Nat: ว่างๆ กี่โมงดี\nPreview: ใครว่างไปเล่น Val',
+          },
+          {
+            code: `// 'static lifetime — มีอายุตลอดโปรแกรม
+fn game_title() -> &'static str {
+    "Rust Quest: The Borrow Checker Saga"
+    // string literal มีอายุ 'static เสมอ
+}
+
+// Lifetime ที่ compiler เดาให้ (elision)
+fn first_player(roster: &str) -> &str {
+    // Rule #2: input lifetime เดียว → output ใช้อันเดียวกัน
+    roster.split(',').next().unwrap_or("Unknown")
+}
+
+// Lifetime ที่ต้องเขียนเอง (2 inputs)
+fn pick_winner<'a>(player1: &'a str, player2: &'a str, p1_score: i32, p2_score: i32) -> &'a str {
+    if p1_score > p2_score { player1 } else { player2 }
+}
+
+fn main() {
+    println!("Game: {}", game_title());
+    println!("First: {}", first_player("Garen,Lux,Jinx"));
+
+    let winner = pick_winner("BM", "Nat", 100, 95);
+    println!("Winner: {}", winner);
+}`,
+            explanation: "'static = อยู่ตลอดโปรแกรม / Elision rules ช่วยไม่ต้องเขียน lifetime ทุกที่ / ต้องเขียนเองเมื่อมีหลาย input references",
+            output: 'Game: Rust Quest: The Borrow Checker Saga\nFirst: Garen\nWinner: BM',
+          },
+          {
+            code: `// Lifetime กับหลาย references — เลือก lifetime ที่สั้นที่สุด
+fn highlight_match<'a, 'b>(text: &'a str, _query: &'b str) -> &'a str {
+    // return มาจาก text ไม่ใช่ query — ใช้ 'a
+    text
+}
+
+// ตัวอย่างที่ compiler ไม่ยอม (จำลอง)
+// fn dangling() -> &str {
+//     let s = String::from("hello");
+//     &s  // ERROR! s จะตายเมื่อจบ function
+// }
+
+// ทางแก้: return owned type แทน
+fn safe_create() -> String {
+    let s = String::from("hello");
+    s  // move ownership ออกไป ไม่ใช่ reference
+}
+
+fn main() {
+    let text = String::from("Rust is awesome!");
+    let query = String::from("Rust");
+    let result = highlight_match(&text, &query);
+    println!("{}", result);
+
+    let owned = safe_create();
+    println!("{}", owned);
+}`,
+            explanation: "เมื่อ return reference ไม่ได้ (เพราะ data จะตาย) ให้ return owned type แทน — นี่คือ pattern ที่พบบ่อยมากใน Rust",
+            output: 'Rust is awesome!\nhello',
+          },
         ],
         keyPoints: [
           "Lifetime ป้องกัน dangling reference",
@@ -3969,6 +4244,59 @@ fn main() {
           difficulty: 2,
           relatedModules: [1, 8, 9, 18],
           timeEstimate: 15,
+        },
+        {
+          id: 'q18-5',
+          type: 'multiple-choice',
+          question: "struct Message<'a> { text: &'a str } หมายความว่าอะไร?",
+          options: [
+            "struct Message มี field เป็น String",
+            "reference text ต้องมีอายุอย่างน้อยเท่ากับ struct Message",
+            "'a เป็น generic type",
+            "struct นี้เป็น static",
+          ],
+          correctAnswer: 1,
+          explanation: "struct ที่เก็บ reference ต้องมี lifetime — บอกว่า reference ข้างในต้องมีอายุยาวกว่าหรือเท่ากับ struct",
+          difficulty: 2,
+          relatedModules: [11, 18],
+          timeEstimate: 12,
+        },
+        {
+          id: 'q18-6',
+          type: 'true-false',
+          question: "'static lifetime หมายถึง reference ที่มีอายุตลอดทั้งโปรแกรม",
+          correctAnswer: 'true',
+          explanation: "'static = อยู่ได้ตั้งแต่เริ่มจนจบโปรแกรม — เช่น string literal \"hello\" ทุกตัวเป็น &'static str",
+          difficulty: 2,
+          relatedModules: [4, 10, 18],
+          timeEstimate: 10,
+        },
+        {
+          id: 'q18-7',
+          type: 'multiple-choice',
+          question: '(สะสม) โค้ดนี้ compile ผ่านไหม?\n\nfn get_ref() -> &str {\n    let s = String::from("hi");\n    &s\n}',
+          options: [
+            'ผ่าน — &s เป็น reference ปกติ',
+            'ไม่ผ่าน — s ถูก drop เมื่อจบ function ทำให้ reference dangling',
+            'ผ่าน — compiler clone ให้อัตโนมัติ',
+            'ไม่ผ่าน — ต้องใส่ mut',
+          ],
+          correctAnswer: 1,
+          explanation: 's ถูก drop เมื่อจบ function — reference &s จะชี้ไปที่ memory ที่ถูกคืนแล้ว (dangling reference) compiler ไม่ยอม!',
+          difficulty: 3,
+          relatedModules: [8, 9, 18],
+          hints: ['คิดว่า s อยู่บน stack ของ function — เมื่อ function จบ stack frame หายไป reference ชี้ไปไหน?'],
+          timeEstimate: 20,
+        },
+        {
+          id: 'q18-8',
+          type: 'code-completion',
+          question: "Struct ที่เก็บ reference:\n\nstruct Player___'a___ {\n    name: &'a str,\n}",
+          correctAnswer: "<'a>",
+          explanation: "ใช้ <'a> หลังชื่อ struct เพื่อประกาศ lifetime parameter — เหมือน generic แต่สำหรับ reference อายุ",
+          difficulty: 2,
+          relatedModules: [11, 17, 18],
+          timeEstimate: 12,
         },
       ],
       passingScore: 70,
@@ -4037,6 +4365,123 @@ Rust: \`|x| x + 1\`
             explanation: '|params| body — เหมือน arrow function ใน JS / Closure จับตัวแปรรอบข้างได้อัตโนมัติ',
             output: '10\n10\n100\nPassed: [92, 78, 100, 55]\nTotal: 370',
           },
+          {
+            code: `// Closure + Iterator chains — เหมือน combo ในเกม
+fn main() {
+    let players = vec![
+        ("BM", 1500, "Diamond"),
+        ("Nat", 1200, "Gold"),
+        ("Ferris", 1800, "Master"),
+        ("Crab", 900, "Silver"),
+        ("Lux", 1600, "Diamond"),
+    ];
+
+    // chain หลาย operations เข้าด้วยกัน
+    let diamond_names: Vec<&str> = players.iter()
+        .filter(|&&(_, _, rank)| rank == "Diamond")
+        .map(|&(name, _, _)| name)
+        .collect();
+    println!("Diamond players: {:?}", diamond_names);
+
+    // หาผู้เล่นที่ MMR สูงสุด
+    let best = players.iter()
+        .max_by_key(|&&(_, mmr, _)| mmr)
+        .unwrap();
+    println!("Best player: {} ({} MMR)", best.0, best.1);
+
+    // สร้าง leaderboard string
+    let mut sorted = players.clone();
+    sorted.sort_by(|a, b| b.1.cmp(&a.1));  // sort by MMR desc
+    let leaderboard: String = sorted.iter()
+        .enumerate()
+        .map(|(i, &(name, mmr, _))| format!("#{}: {} ({})", i + 1, name, mmr))
+        .collect::<Vec<_>>()
+        .join("\\n");
+    println!("=== Leaderboard ===\\n{}", leaderboard);
+}`,
+            explanation: 'Iterator + closures = functional programming style ที่ทรงพลัง — filter/map/sort/collect chain เหมือน combo skill ที่ต่อกันได้เรื่อยๆ',
+            output: 'Diamond players: ["BM", "Lux"]\nBest player: Ferris (1800 MMR)\n=== Leaderboard ===\n#1: Ferris (1800)\n#2: Lux (1600)\n#3: BM (1500)\n#4: Nat (1200)\n#5: Crab (900)',
+          },
+          {
+            code: `// Fn, FnMut, FnOnce — 3 traits ของ closure
+fn apply_once<F: FnOnce() -> String>(f: F) -> String {
+    f()  // ใช้ได้ครั้งเดียว
+}
+
+fn apply_many<F: Fn(i32) -> i32>(f: F, values: &[i32]) -> Vec<i32> {
+    values.iter().map(|&x| f(x)).collect()
+}
+
+fn apply_mut<F: FnMut()>(mut f: F, times: u32) {
+    for _ in 0..times {
+        f();
+    }
+}
+
+fn main() {
+    // FnOnce — move ownership เข้า closure
+    let name = String::from("BM");
+    let greeting = apply_once(move || {
+        format!("สวัสดีจาก {} !", name)
+        // name ถูก move เข้ามา ใช้ข้างนอกไม่ได้แล้ว
+    });
+    println!("{}", greeting);
+
+    // Fn — borrow เฉยๆ ใช้ซ้ำได้
+    let multiplier = 3;
+    let results = apply_many(|x| x * multiplier, &[1, 2, 3, 4, 5]);
+    println!("x3: {:?}", results);
+    println!("multiplier ยังใช้ได้: {}", multiplier);
+
+    // FnMut — borrow แบบ mutable
+    let mut counter = 0;
+    apply_mut(|| { counter += 1; }, 5);
+    println!("Counter: {}", counter);
+}`,
+            explanation: 'FnOnce = move (ใช้ครั้งเดียว) / Fn = borrow (ใช้ซ้ำได้ ไม่แก้ไข) / FnMut = borrow mut (ใช้ซ้ำได้ แก้ไขได้)',
+            output: 'สวัสดีจาก BM !\nx3: [3, 6, 9, 12, 15]\nmultiplier ยังใช้ได้: 3\nCounter: 5',
+          },
+          {
+            code: `// Closure เป็น parameter — สร้าง "strategy pattern" แบบง่าย
+struct ScoreCalculator {
+    base_score: i32,
+}
+
+impl ScoreCalculator {
+    fn calculate<F>(&self, bonus_fn: F) -> i32
+    where
+        F: Fn(i32) -> i32,
+    {
+        bonus_fn(self.base_score)
+    }
+}
+
+fn main() {
+    let calc = ScoreCalculator { base_score: 100 };
+
+    // Strategy 1: double score event
+    let double_event = |score: i32| score * 2;
+    println!("Double: {}", calc.calculate(double_event));
+
+    // Strategy 2: weekend bonus (+50)
+    let weekend_bonus = |score: i32| score + 50;
+    println!("Weekend: {}", calc.calculate(weekend_bonus));
+
+    // Strategy 3: VIP multiplier (capture environment)
+    let vip_level = 3;
+    let vip_bonus = |score: i32| score + (vip_level * 20);
+    println!("VIP {}: {}", vip_level, calc.calculate(vip_bonus));
+
+    // Returning closures (ต้องใช้ Box)
+    fn make_adder(n: i32) -> Box<dyn Fn(i32) -> i32> {
+        Box::new(move |x| x + n)
+    }
+    let add_ten = make_adder(10);
+    println!("100 + 10 = {}", add_ten(100));
+}`,
+            explanation: 'Closure เป็น parameter ทำให้ function ยืดหยุ่นมาก — เรียกว่า higher-order function / Return closure ต้อง Box เพราะ closure มี size ไม่แน่นอน',
+            output: 'Double: 200\nWeekend: 150\nVIP 3: 160\n100 + 10 = 110',
+          },
         ],
         keyPoints: [
           '|x| x + 1 = closure syntax',
@@ -4087,6 +4532,76 @@ Rust: \`|x| x + 1\`
           relatedModules: [15, 17, 19],
           hints: ['iter() ให้ reference ของแต่ละ element / filter ให้ reference ของ reference'],
           timeEstimate: 20,
+        },
+        {
+          id: 'q19-4',
+          type: 'multiple-choice',
+          question: 'move closure ทำอะไร?',
+          options: [
+            'ทำให้ closure เร็วขึ้น',
+            'ย้าย ownership ของตัวแปรรอบข้างเข้ามาใน closure',
+            'ทำให้ closure เป็น Fn',
+            'ลบ closure ออกจาก memory',
+          ],
+          correctAnswer: 1,
+          explanation: 'move บังคับให้ closure ย้าย ownership ของ captured variables เข้ามา — ใช้บ่อยกับ threads ที่ต้องการ data ไป thread ใหม่',
+          difficulty: 2,
+          relatedModules: [8, 19],
+          timeEstimate: 12,
+        },
+        {
+          id: 'q19-5',
+          type: 'true-false',
+          question: 'Closure ใน Rust สามารถ return จาก function ได้โดยไม่ต้อง Box',
+          correctAnswer: 'false',
+          explanation: 'Closure แต่ละตัวมี unique type ที่ไม่มี size แน่นอน — ต้อง Box<dyn Fn(...)> เพื่อ return เพราะ compiler ต้องรู้ size ตอน compile',
+          difficulty: 3,
+          relatedModules: [19, 21, 24],
+          hints: ['คิดว่า closure จับตัวแปรต่างกัน — size จึงต่างกัน compiler ไม่รู้ขนาดตอน compile'],
+          timeEstimate: 15,
+        },
+        {
+          id: 'q19-6',
+          type: 'code-completion',
+          question: 'ใช้ map กับ closure:\n\nlet doubled: Vec<i32> = numbers.iter().___( |&x| x * 2 ).collect();',
+          correctAnswer: 'map',
+          explanation: '.map() แปลงแต่ละ element ด้วย closure — เหมือน Array.map() ใน JavaScript',
+          difficulty: 1,
+          relatedModules: [15, 19],
+          timeEstimate: 8,
+        },
+        {
+          id: 'q19-7',
+          type: 'multiple-choice',
+          question: 'FnMut กับ Fn ต่างกันยังไง?',
+          options: [
+            'FnMut เร็วกว่า',
+            'FnMut capture แบบ &mut (แก้ไขตัวแปรรอบข้างได้) / Fn capture แบบ & (อ่านอย่างเดียว)',
+            'Fn ใช้ได้ครั้งเดียว',
+            'ไม่ต่างกัน',
+          ],
+          correctAnswer: 1,
+          explanation: 'Fn = borrow (read-only) / FnMut = borrow mut (แก้ไขได้) / FnOnce = move (ใช้ครั้งเดียว)',
+          difficulty: 2,
+          relatedModules: [9, 19],
+          timeEstimate: 12,
+        },
+        {
+          id: 'q19-8',
+          type: 'multiple-choice',
+          question: '(สะสม) ทำไม .iter().map(...).collect() ต้อง type annotation?\n\nlet result: Vec<i32> = nums.iter().map(|&x| x * 2).collect();',
+          options: [
+            'เพราะ Rust ไม่มี type inference',
+            'เพราะ collect() สร้างได้หลาย type (Vec, HashSet, String) — ต้องบอก compiler ว่าเอาแบบไหน',
+            'เพราะ map ไม่รู้ type output',
+            'ไม่จำเป็น เป็นแค่ best practice',
+          ],
+          correctAnswer: 1,
+          explanation: 'collect() เป็น generic — สร้างได้ทั้ง Vec, HashSet, BTreeMap, String ฯลฯ ต้องบอก compiler ว่าเอา type ไหน',
+          difficulty: 3,
+          relatedModules: [15, 17, 19],
+          hints: ['ลองคิดว่า collect() ไม่ได้สร้างแค่ Vec — มันสร้าง container อะไรก็ได้ที่ implement FromIterator'],
+          timeEstimate: 18,
         },
       ],
       passingScore: 70,
@@ -4189,6 +4704,42 @@ fn main() {
 // cargo doc --open        # เปิด documentation`,
             explanation: 'เพิ่ม crate ที่ Cargo.toml แล้ว use ใน code / cargo add ช่วยเพิ่มให้อัตโนมัติ',
           },
+          {
+            code: `// Re-exports + use aliases — จัดโค้ดให้ใช้ง่าย
+mod game_engine {
+    pub mod physics {
+        pub fn apply_gravity(velocity: f64) -> f64 {
+            velocity - 9.8
+        }
+    }
+
+    pub mod rendering {
+        pub fn draw_frame(frame: u32) {
+            println!("Rendering frame #{}", frame);
+        }
+    }
+
+    // Re-export ให้เข้าถึงง่ายขึ้น
+    pub use physics::apply_gravity;
+    pub use rendering::draw_frame;
+}
+
+// ใช้ alias เมื่อชื่อยาวหรือชนกัน
+use game_engine::physics as phys;
+use game_engine::{apply_gravity, draw_frame};
+
+fn main() {
+    // เข้าถึงได้หลายทาง:
+    let v1 = phys::apply_gravity(100.0);         // ผ่าน alias
+    let v2 = apply_gravity(50.0);                // ผ่าน re-export
+    let v3 = game_engine::physics::apply_gravity(0.0); // full path
+
+    println!("v1={}, v2={}, v3={}", v1, v2, v3);
+    draw_frame(1);
+}`,
+            explanation: 'pub use re-export items ออกมา / use X as Y สร้าง alias / ใช้ {} import หลายอย่างจาก module เดียวกัน',
+            output: 'v1=90.2, v2=40.2, v3=-9.8\nRendering frame #1',
+          },
         ],
         keyPoints: [
           'mod สร้าง module / pub ทำให้เข้าถึงจากนอก module ได้',
@@ -4243,6 +4794,48 @@ fn main() {
           difficulty: 2,
           relatedModules: [20, 11],
           timeEstimate: 10,
+        },
+        {
+          id: 'q20-5',
+          type: 'multiple-choice',
+          question: 'use game::items as gi; ทำอะไร?',
+          options: [
+            'สร้าง module ใหม่ชื่อ gi',
+            'สร้าง alias gi ให้ module game::items — เรียก gi:: แทนได้',
+            'ลบ module game::items',
+            'copy module',
+          ],
+          correctAnswer: 1,
+          explanation: 'as สร้าง alias — ช่วยเมื่อชื่อ module ยาวเกินไปหรือชนกับ module อื่น',
+          difficulty: 2,
+          relatedModules: [20],
+          timeEstimate: 10,
+        },
+        {
+          id: 'q20-6',
+          type: 'code-completion',
+          question: 'Re-export ให้เข้าถึงง่าย:\n\nmod utils {\n    pub mod helpers {\n        pub fn greet() {}\n    }\n    ___ helpers::greet;\n}',
+          correctAnswer: 'pub use',
+          explanation: 'pub use re-export item ออกมา — ทำให้ข้างนอกเรียก utils::greet() แทน utils::helpers::greet()',
+          difficulty: 2,
+          relatedModules: [20],
+          timeEstimate: 12,
+        },
+        {
+          id: 'q20-7',
+          type: 'multiple-choice',
+          question: '(สะสม) pub struct Player { pub name: String, hp: i32 } — จากนอก module เข้าถึงอะไรได้?',
+          options: [
+            'ทั้ง name และ hp',
+            'เข้าถึง name ได้แต่ hp ไม่ได้ (hp เป็น private)',
+            'ไม่สามารถเข้าถึงอะไรเลย',
+            'ต้อง use ก่อนถึงเข้าถึงได้',
+          ],
+          correctAnswer: 1,
+          explanation: 'struct เป็น pub แต่ field ต้องใส่ pub แยก — name มี pub เข้าถึงได้ / hp ไม่มี pub จึงเป็น private',
+          difficulty: 2,
+          relatedModules: [11, 20],
+          timeEstimate: 12,
         },
       ],
       passingScore: 70,
@@ -4314,6 +4907,118 @@ fn main() {
             explanation: 'Box = heap allocation / Rc = หลาย owner (clone เพิ่ม ref count) / RefCell = runtime borrow checking',
             output: 'Box: 42\nCons(1, Cons(2, Nil))\nRefs: 3\nData: [1, 2, 3, 4]',
           },
+          {
+            code: `use std::rc::Rc;
+use std::cell::RefCell;
+
+// ตัวอย่างจริง: Game Party System — หลายคน share stats เดียวกัน
+#[derive(Debug)]
+struct PartyBuff {
+    name: String,
+    attack_bonus: i32,
+    defense_bonus: i32,
+}
+
+#[derive(Debug)]
+struct Player {
+    name: String,
+    base_attack: i32,
+    buff: Rc<RefCell<PartyBuff>>,  // shared + mutable
+}
+
+impl Player {
+    fn total_attack(&self) -> i32 {
+        self.base_attack + self.buff.borrow().attack_bonus
+    }
+}
+
+fn main() {
+    // สร้าง shared buff สำหรับทั้ง party
+    let party_buff = Rc::new(RefCell::new(PartyBuff {
+        name: "War Cry".into(),
+        attack_bonus: 10,
+        defense_bonus: 5,
+    }));
+
+    let player1 = Player {
+        name: "BM".into(),
+        base_attack: 50,
+        buff: Rc::clone(&party_buff),
+    };
+    let player2 = Player {
+        name: "Nat".into(),
+        base_attack: 40,
+        buff: Rc::clone(&party_buff),
+    };
+
+    println!("{}: ATK {}", player1.name, player1.total_attack());
+    println!("{}: ATK {}", player2.name, player2.total_attack());
+
+    // Buff upgrade — ทุกคนได้ผลพร้อมกัน!
+    party_buff.borrow_mut().attack_bonus = 25;
+    println!("\\n--- After buff upgrade ---");
+    println!("{}: ATK {}", player1.name, player1.total_attack());
+    println!("{}: ATK {}", player2.name, player2.total_attack());
+    println!("Ref count: {}", Rc::strong_count(&party_buff));
+}`,
+            explanation: 'Rc<RefCell<T>> = shared ownership + mutable access — แก้ buff ครั้งเดียว ทุก player ที่ share ได้ผลทันที',
+            output: 'BM: ATK 60\nNat: ATK 50\n\n--- After buff upgrade ---\nBM: ATK 75\nNat: ATK 65\nRef count: 3',
+          },
+          {
+            code: `// Box กับ trait objects — เก็บ type ต่างกันใน Vec
+trait Skill {
+    fn name(&self) -> &str;
+    fn damage(&self) -> i32;
+    fn cooldown(&self) -> u32;
+    fn describe(&self) {
+        println!("  {} (DMG: {}, CD: {}s)", self.name(), self.damage(), self.cooldown());
+    }
+}
+
+struct Fireball;
+struct IceBlast { power: i32 }
+struct Heal { amount: i32 }
+
+impl Skill for Fireball {
+    fn name(&self) -> &str { "Fireball" }
+    fn damage(&self) -> i32 { 100 }
+    fn cooldown(&self) -> u32 { 3 }
+}
+
+impl Skill for IceBlast {
+    fn name(&self) -> &str { "Ice Blast" }
+    fn damage(&self) -> i32 { self.power }
+    fn cooldown(&self) -> u32 { 5 }
+}
+
+impl Skill for Heal {
+    fn name(&self) -> &str { "Heal" }
+    fn damage(&self) -> i32 { -(self.amount) }  // negative = heal
+    fn cooldown(&self) -> u32 { 8 }
+}
+
+fn main() {
+    // Box<dyn Skill> ทำให้เก็บ type ต่างกันใน Vec เดียว
+    let skills: Vec<Box<dyn Skill>> = vec![
+        Box::new(Fireball),
+        Box::new(IceBlast { power: 150 }),
+        Box::new(Heal { amount: 50 }),
+    ];
+
+    println!("=== Skill List ===");
+    for skill in &skills {
+        skill.describe();
+    }
+
+    let total_dmg: i32 = skills.iter()
+        .map(|s| s.damage())
+        .filter(|&d| d > 0)
+        .sum();
+    println!("\\nTotal offensive damage: {}", total_dmg);
+}`,
+            explanation: 'Box<dyn Trait> = trait object — เก็บ type ต่างกันใน collection เดียว ตัดสินใจเรียก method ตอน runtime (dynamic dispatch)',
+            output: '=== Skill List ===\n  Fireball (DMG: 100, CD: 3s)\n  Ice Blast (DMG: 150, CD: 5s)\n  Heal (DMG: -50, CD: 8s)\n\nTotal offensive damage: 250',
+          },
         ],
         keyPoints: [
           'Box<T> — เก็บค่าบน heap, ใช้กับ recursive types',
@@ -4380,6 +5085,49 @@ fn main() {
           relatedModules: [9, 15, 21],
           hints: ['Rc ให้หลายคนเข้าถึง / RefCell ให้แก้ไขได้ / รวมกันล่ะ?'],
           timeEstimate: 20,
+        },
+        {
+          id: 'q21-5',
+          type: 'code-completion',
+          question: 'Clone Rc เพิ่ม reference count:\n\nlet shared = Rc::new(42);\nlet clone = Rc::___(&shared);',
+          correctAnswer: 'clone',
+          explanation: 'Rc::clone() เพิ่ม reference count ไม่ได้ deep copy data — แค่เพิ่มจำนวน owner',
+          difficulty: 1,
+          relatedModules: [21],
+          timeEstimate: 8,
+        },
+        {
+          id: 'q21-6',
+          type: 'multiple-choice',
+          question: 'RefCell::borrow_mut() จะเกิดอะไรถ้ามีคนอื่น borrow อยู่?',
+          options: [
+            'Compile error',
+            'รอจน borrow หมด',
+            'panic! ตอน runtime',
+            'ได้ None',
+          ],
+          correctAnswer: 2,
+          explanation: 'RefCell ตรวจ borrowing rules ตอน runtime — ถ้าละเมิดกฎ (borrow_mut ขณะ borrow อยู่) จะ panic! ทันที',
+          difficulty: 3,
+          relatedModules: [9, 21],
+          hints: ['RefCell ไม่ได้ตรวจตอน compile — ย้ายการตรวจไป runtime แทน'],
+          timeEstimate: 15,
+        },
+        {
+          id: 'q21-7',
+          type: 'multiple-choice',
+          question: '(สะสม) Box<dyn Trait> ใช้ concepts จาก modules ไหน?',
+          options: [
+            'แค่ Smart Pointers (21)',
+            'Smart Pointers (21) + Traits (16) + Heap allocation (8)',
+            'Traits (16) เท่านั้น',
+            'Generics (17) + Traits (16)',
+          ],
+          correctAnswer: 1,
+          explanation: 'Box = heap allocation (21, 8) / dyn Trait = trait object dynamic dispatch (16) — รวม 3 concepts เข้าด้วยกัน',
+          difficulty: 2,
+          relatedModules: [8, 16, 21],
+          timeEstimate: 12,
         },
       ],
       passingScore: 70,
@@ -4457,6 +5205,96 @@ fn main() {
             explanation: 'Rust ป้องกัน data race ตอน compile — ต้องใช้ Arc+Mutex เพื่อ share data ข้าม threads',
             output: 'สวัสดีจาก thread!\nCounter: 5\nReceived: ping!',
           },
+          {
+            code: `use std::thread;
+use std::sync::mpsc;
+use std::time::Duration;
+
+// ตัวอย่าง: Parallel download simulation
+fn main() {
+    let (tx, rx) = mpsc::channel();
+
+    let files = vec!["game.exe", "assets.pak", "config.json", "save.dat"];
+
+    for file in files {
+        let tx = tx.clone();
+        thread::spawn(move || {
+            let download_time = (file.len() as u64) * 100;  // fake delay
+            thread::sleep(Duration::from_millis(download_time));
+            tx.send(format!("Downloaded: {} ({} ms)", file, download_time)).unwrap();
+        });
+    }
+
+    drop(tx);  // drop original sender เพื่อให้ rx รู้ว่าจบ
+
+    println!("=== Downloading in parallel ===");
+    for msg in rx {
+        println!("  {}", msg);
+    }
+    println!("All downloads complete!");
+}`,
+            explanation: 'หลาย threads ส่งผลลัพธ์ผ่าน channel — drop(tx) บอก receiver ว่าไม่มี sender เหลือแล้ว loop จะจบ',
+            output: '=== Downloading in parallel ===\n  Downloaded: game.exe (800 ms)\n  Downloaded: save.dat (800 ms)\n  Downloaded: config.json (1100 ms)\n  Downloaded: assets.pak (1000 ms)\nAll downloads complete!',
+          },
+          {
+            code: `use std::thread;
+use std::sync::{Arc, Mutex};
+
+// Game Server — หลาย threads แก้ไข shared game state
+#[derive(Debug)]
+struct GameState {
+    players_online: u32,
+    total_kills: u32,
+    server_uptime: u64,
+}
+
+fn main() {
+    let state = Arc::new(Mutex::new(GameState {
+        players_online: 0,
+        total_kills: 0,
+        server_uptime: 0,
+    }));
+
+    let mut handles = vec![];
+
+    // Thread 1: Player join/leave simulation
+    let state1 = Arc::clone(&state);
+    handles.push(thread::spawn(move || {
+        for _ in 0..10 {
+            let mut s = state1.lock().unwrap();
+            s.players_online += 1;
+        }
+    }));
+
+    // Thread 2: Kill counter
+    let state2 = Arc::clone(&state);
+    handles.push(thread::spawn(move || {
+        for _ in 0..50 {
+            let mut s = state2.lock().unwrap();
+            s.total_kills += 1;
+        }
+    }));
+
+    // Thread 3: Uptime counter
+    let state3 = Arc::clone(&state);
+    handles.push(thread::spawn(move || {
+        for _ in 0..100 {
+            let mut s = state3.lock().unwrap();
+            s.server_uptime += 1;
+        }
+    }));
+
+    for h in handles { h.join().unwrap(); }
+
+    let final_state = state.lock().unwrap();
+    println!("=== Server Status ===");
+    println!("  Players: {}", final_state.players_online);
+    println!("  Total kills: {}", final_state.total_kills);
+    println!("  Uptime: {}s", final_state.server_uptime);
+}`,
+            explanation: 'Arc<Mutex<T>> = safe shared mutable state ข้าม threads — Rust ไม่ให้ compile ถ้าไม่ใส่ protection',
+            output: '=== Server Status ===\n  Players: 10\n  Total kills: 50\n  Uptime: 100s',
+          },
         ],
         keyPoints: [
           'thread::spawn สร้าง thread ใหม่',
@@ -4518,6 +5356,43 @@ fn main() {
           ],
           correctAnswer: 0,
           explanation: 'mpsc = Multiple Producer Single Consumer — หลาย sender ส่งให้ 1 receiver',
+          difficulty: 2,
+          relatedModules: [22],
+          timeEstimate: 10,
+        },
+        {
+          id: 'q22-5',
+          type: 'code-completion',
+          question: 'ย้าย ownership เข้า thread:\n\nlet data = vec![1, 2, 3];\nthread::spawn(___ || {\n    println!("{:?}", data);\n});',
+          correctAnswer: 'move',
+          explanation: 'move closure ย้าย ownership ของ captured variables เข้า thread — thread ต้องเป็นเจ้าของ data เอง',
+          difficulty: 2,
+          relatedModules: [8, 19, 22],
+          timeEstimate: 10,
+        },
+        {
+          id: 'q22-6',
+          type: 'multiple-choice',
+          question: '(สะสม) ทำไมต้อง drop(tx) ก่อน rx loop จะจบ?',
+          options: [
+            'ไม่จำเป็น แค่ best practice',
+            'ต้อง drop sender ทั้งหมดเพื่อให้ receiver รู้ว่าจบแล้ว (channel closed)',
+            'drop ทำให้เร็วขึ้น',
+            'ป้องกัน memory leak',
+          ],
+          correctAnswer: 1,
+          explanation: 'receiver loop (for msg in rx) จะจบเมื่อ sender ทั้งหมดถูก drop — ถ้ายังมี sender อยู่ loop จะรอไม่จบ',
+          difficulty: 3,
+          relatedModules: [8, 22],
+          hints: ['channel receiver จะ "รู้" ว่าจบเมื่อ sender หมด — ถ้า sender ยังมีอยู่ก็รอต่อไป'],
+          timeEstimate: 15,
+        },
+        {
+          id: 'q22-7',
+          type: 'true-false',
+          question: 'Mutex::lock() อาจ block thread ถ้า thread อื่นถือ lock อยู่',
+          correctAnswer: 'true',
+          explanation: 'lock() จะรอจน thread อื่นปล่อย lock — ถ้าเกิด deadlock อาจรอตลอดไป! ต้องระวังลำดับ lock',
           difficulty: 2,
           relatedModules: [22],
           timeEstimate: 10,
@@ -4591,6 +5466,87 @@ async fn main() {
             explanation: 'tokio::join! รันหลาย futures พร้อมกัน — เร็วกว่ารอทีละอัน เหมาะกับ network requests',
             output: 'A: เริ่มโหลด...\nB: เริ่มโหลด...\nB: โหลดเสร็จ!\nA: โหลดเสร็จ!\nResults: A data, B data',
           },
+          {
+            code: `use tokio::time::{sleep, Duration, timeout};
+
+// tokio::spawn — fire and forget task
+async fn background_save(data: String) {
+    sleep(Duration::from_millis(100)).await;
+    println!("Saved: {}", data);
+}
+
+// timeout — ยกเลิกถ้านานเกินไป
+async fn slow_api_call() -> String {
+    sleep(Duration::from_secs(5)).await;
+    "response".into()
+}
+
+#[tokio::main]
+async fn main() {
+    // Spawn background task
+    let handle = tokio::spawn(background_save("game_state.json".into()));
+
+    // ทำอย่างอื่นระหว่าง save
+    println!("ทำงานอื่นได้เลย...");
+
+    // รอ background task (optional)
+    handle.await.unwrap();
+
+    // Timeout pattern
+    match timeout(Duration::from_secs(2), slow_api_call()).await {
+        Ok(response) => println!("Got: {}", response),
+        Err(_) => println!("API timeout! ข้ามไปเลย"),
+    }
+}`,
+            explanation: 'tokio::spawn รัน task แบบ fire-and-forget / timeout ยกเลิก Future ถ้านานเกินไป — pattern สำคัญสำหรับ network code',
+            output: 'ทำงานอื่นได้เล���...\nSaved: game_state.json\nAPI timeout! ข้ามไปเลย',
+          },
+          {
+            code: `use tokio::sync::mpsc;
+
+// Async channels — เหมือน std mpsc แต่ไม่ block thread
+#[derive(Debug)]
+enum GameEvent {
+    PlayerJoined(String),
+    PlayerLeft(String),
+    ChatMessage { from: String, text: String },
+}
+
+async fn event_producer(tx: mpsc::Sender<GameEvent>) {
+    tx.send(GameEvent::PlayerJoined("BM".into())).await.unwrap();
+    tx.send(GameEvent::ChatMessage {
+        from: "BM".into(),
+        text: "สวัสดีครับ".into(),
+    }).await.unwrap();
+    tx.send(GameEvent::PlayerJoined("Nat".into())).await.unwrap();
+    tx.send(GameEvent::PlayerLeft("BM".into())).await.unwrap();
+}
+
+async fn event_consumer(mut rx: mpsc::Receiver<GameEvent>) {
+    while let Some(event) = rx.recv().await {
+        match event {
+            GameEvent::PlayerJoined(name) => println!("[+] {} joined", name),
+            GameEvent::PlayerLeft(name) => println!("[-] {} left", name),
+            GameEvent::ChatMessage { from, text } => println!("[chat] {}: {}", from, text),
+        }
+    }
+    println!("[system] Event stream closed");
+}
+
+#[tokio::main]
+async fn main() {
+    let (tx, rx) = mpsc::channel(32);  // buffer size 32
+
+    let producer = tokio::spawn(event_producer(tx));
+    let consumer = tokio::spawn(event_consumer(rx));
+
+    producer.await.unwrap();
+    // tx ถูก drop → rx.recv() จะได้ None → loop จบ
+    consumer.await.unwrap();
+}`,
+            explanation: 'tokio::sync::mpsc = async channel ไม่ block thread / while let Some(x) = rx.recv().await = รอ message จนกว่า channel จะปิด',
+            output: '[+] BM joined\n[chat] BM: สวัสดีครับ\n[+] Nat joined\n[-] BM left\n[system] Event stream closed',
+          },
         ],
         keyPoints: [
           'async fn return Future — ต้อง .await เพื่อรันจริง',
@@ -4651,6 +5607,49 @@ async fn main() {
           difficulty: 2,
           relatedModules: [23],
           timeEstimate: 10,
+        },
+        {
+          id: 'q23-5',
+          type: 'multiple-choice',
+          question: 'tokio::spawn ต่างจาก .await ยังไง?',
+          options: [
+            'ไม่ต่างกัน',
+            'spawn รัน task แยกไม่ต้องรอ / .await รอจนเสร็จก่อนไปต่อ',
+            'spawn เร็วกว่า await',
+            'await ใช้ได้เฉพาะใน main',
+          ],
+          correctAnswer: 1,
+          explanation: 'spawn = fire-and-forget (รันพื้นหลัง) / .await = block current task จนกว่า future จะเสร็จ',
+          difficulty: 2,
+          relatedModules: [22, 23],
+          timeEstimate: 12,
+        },
+        {
+          id: 'q23-6',
+          type: 'code-completion',
+          question: 'รัน 2 futures พร้อมกัน:\n\nlet (a, b) = tokio::___!(\n    fetch_user(),\n    fetch_posts(),\n);',
+          correctAnswer: 'join',
+          explanation: 'tokio::join! รันหลาย futures พร้อมกัน (concurrent) — เร็วกว่า await ทีละตัว เหมือน Promise.all() ใน JS',
+          difficulty: 2,
+          relatedModules: [23],
+          timeEstimate: 10,
+        },
+        {
+          id: 'q23-7',
+          type: 'multiple-choice',
+          question: '(สะสม) ทำไม async Rust ต้องใช้ external runtime (tokio) แต่ Node.js/Go ไม่ต้อง?',
+          options: [
+            'เพราะ Rust ยังพัฒนาไม่เสร็จ',
+            'เพราะ Rust ใช้ zero-cost abstraction — ไม่บังคับ overhead สำหรับโปรแกรมที่ไม่ต้องใช้ async',
+            'เพราะ tokio เร็วกว่า built-in runtime',
+            'เพราะ Rust เป็น systems language',
+          ],
+          correctAnswer: 1,
+          explanation: 'Rust philosophy: "you don\'t pay for what you don\'t use" — ถ้าไม่ต้อง async ก็ไม่เสีย overhead จาก runtime เลย',
+          difficulty: 3,
+          relatedModules: [1, 23],
+          hints: ['คิดว่า Go มี goroutine ทุก binary ต้องมี runtime / Rust binary ที่ไม่ใช้ async ไม่มี runtime overhead เลย'],
+          timeEstimate: 18,
         },
       ],
       passingScore: 70,
@@ -4732,6 +5731,149 @@ fn main() {
             explanation: 'dyn Trait ทำให้เก็บ type ต่างกันใน collection เดียว — ตัดสินใจว่าเรียก method ไหนตอน runtime',
             output: 'Drawing Circle(r=5)\nDrawing Square(s=3)',
           },
+          {
+            code: `// Associated Types — type ที่ผูกกับ trait
+trait Craftable {
+    type Material;
+    type Output;
+
+    fn craft(materials: Vec<Self::Material>) -> Self::Output;
+    fn materials_needed() -> u32;
+}
+
+struct Sword;
+struct Shield;
+
+impl Craftable for Sword {
+    type Material = String;  // ใช้ชื่อวัตถุดิบ
+    type Output = Sword;
+
+    fn craft(materials: Vec<String>) -> Sword {
+        println!("Crafting sword from: {:?}", materials);
+        Sword
+    }
+    fn materials_needed() -> u32 { 3 }
+}
+
+impl Craftable for Shield {
+    type Material = (String, u32);  // (ชื่อ, จำนวน)
+    type Output = Shield;
+
+    fn craft(materials: Vec<(String, u32)>) -> Shield {
+        println!("Crafting shield from: {:?}", materials);
+        Shield
+    }
+    fn materials_needed() -> u32 { 2 }
+}
+
+fn main() {
+    let sword = Sword::craft(vec![
+        "Iron".into(), "Wood".into(), "Gem".into()
+    ]);
+    let shield = Shield::craft(vec![
+        ("Steel".into(), 5), ("Leather".into(), 3)
+    ]);
+    println!("Sword needs {} materials", Sword::materials_needed());
+    println!("Shield needs {} materials", Shield::materials_needed());
+}`,
+            explanation: 'Associated types ดีกว่า generics เมื่อ type มีแค่ค่าเดียวที่สมเหตุสมผล — Iterator ใช้ type Item แทน Iterator<T> เพราะแต่ละ iterator มี item type เดียว',
+            output: 'Crafting sword from: ["Iron", "Wood", "Gem"]\nCrafting shield from: [("Steel", 5), ("Leather", 3)]\nSword needs 3 materials\nShield needs 2 materials',
+          },
+          {
+            code: `// Operator Overloading — ใช้ +, -, * กับ custom type
+use std::ops::{Add, Mul};
+
+#[derive(Debug, Clone, Copy)]
+struct GameVector {
+    x: f64,
+    y: f64,
+}
+
+impl Add for GameVector {
+    type Output = GameVector;
+    fn add(self, other: GameVector) -> GameVector {
+        GameVector { x: self.x + other.x, y: self.y + other.y }
+    }
+}
+
+impl Mul<f64> for GameVector {
+    type Output = GameVector;
+    fn mul(self, scalar: f64) -> GameVector {
+        GameVector { x: self.x * scalar, y: self.y * scalar }
+    }
+}
+
+impl GameVector {
+    fn length(&self) -> f64 {
+        (self.x * self.x + self.y * self.y).sqrt()
+    }
+}
+
+fn main() {
+    let velocity = GameVector { x: 3.0, y: 4.0 };
+    let boost = GameVector { x: 1.0, y: 2.0 };
+
+    let combined = velocity + boost;
+    let speed_up = velocity * 2.0;
+
+    println!("Velocity: {:?} (speed: {:.1})", velocity, velocity.length());
+    println!("Combined: {:?}", combined);
+    println!("Speed up: {:?}", speed_up);
+}`,
+            explanation: 'implement Add trait = ใช้ + ได้ / implement Mul trait = ใช้ * ได้ — operator overloading ผ่าน traits ใน std::ops',
+            output: 'Velocity: GameVector { x: 3.0, y: 4.0 } (speed: 5.0)\nCombined: GameVector { x: 4.0, y: 6.0 }\nSpeed up: GameVector { x: 6.0, y: 8.0 }',
+          },
+          {
+            code: `// Trait inheritance + impl Trait return — ยืดหยุ่นมาก
+use std::fmt;
+
+trait Entity: fmt::Display {
+    fn id(&self) -> u32;
+    fn entity_type(&self) -> &str;
+}
+
+trait Damageable: Entity {
+    fn take_damage(&mut self, amount: i32);
+    fn hp(&self) -> i32;
+    fn is_alive(&self) -> bool { self.hp() > 0 }
+}
+
+struct Monster {
+    id: u32,
+    name: String,
+    hp: i32,
+}
+
+impl fmt::Display for Monster {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "{} (HP: {})", self.name, self.hp)
+    }
+}
+
+impl Entity for Monster {
+    fn id(&self) -> u32 { self.id }
+    fn entity_type(&self) -> &str { "monster" }
+}
+
+impl Damageable for Monster {
+    fn take_damage(&mut self, amount: i32) { self.hp -= amount; }
+    fn hp(&self) -> i32 { self.hp }
+}
+
+// impl Trait as return type
+fn spawn_boss() -> impl Damageable {
+    Monster { id: 999, name: String::from("Dragon Lord"), hp: 500 }
+}
+
+fn main() {
+    let mut boss = spawn_boss();
+    println!("Spawned: {}", boss);
+    boss.take_damage(120);
+    println!("After hit: {} (alive: {})", boss, boss.is_alive());
+}`,
+            explanation: 'Trait inheritance: Damageable ต้อง implement Entity ก่อน / impl Trait return type ไม่ต้องบอก concrete type — ซ่อน implementation ได้',
+            output: 'Spawned: Dragon Lord (HP: 500)\nAfter hit: Dragon Lord (HP: 380) (alive: true)',
+          },
         ],
         keyPoints: [
           'dyn Trait = dynamic dispatch (ตัดสินใจตอน runtime)',
@@ -4786,6 +5928,59 @@ fn main() {
           difficulty: 3,
           relatedModules: [8, 21, 24],
           hints: ['คิดว่า Circle กับ Square ขนาดต่างกัน — Vec ต้องรู้ขนาดทุก element'],
+          timeEstimate: 20,
+        },
+        {
+          id: 'q24-4',
+          type: 'multiple-choice',
+          question: 'Associated type ต่างจาก generic type parameter ยังไง?',
+          options: [
+            'ไม่ต่างกัน',
+            'Associated type มีได้แค่ค่าเดียวต่อ impl / Generic มีได้หลายค่า',
+            'Generic เร็วกว่า',
+            'Associated type ใช้ได้เฉพาะ struct',
+          ],
+          correctAnswer: 1,
+          explanation: 'Iterator มี type Item (associated) ไม่ใช่ Iterator<T> — เพราะแต่ละ type implement Iterator ได้แค่ครั้งเดียว (มี item type เดียว)',
+          difficulty: 2,
+          relatedModules: [17, 24],
+          timeEstimate: 15,
+        },
+        {
+          id: 'q24-5',
+          type: 'code-completion',
+          question: 'Operator overloading สำหรับ +:\n\nimpl ___ for Point {\n    type Output = Point;\n    fn add(self, other: Point) -> Point { ... }\n}',
+          correctAnswer: 'Add',
+          explanation: 'implement std::ops::Add trait เพื่อใช้ operator + กับ custom type',
+          difficulty: 2,
+          relatedModules: [16, 24],
+          timeEstimate: 10,
+        },
+        {
+          id: 'q24-6',
+          type: 'true-false',
+          question: 'trait A: B หมายถึง type ที่ implement A ต้อง implement B ด้วย',
+          correctAnswer: 'true',
+          explanation: 'Trait inheritance/supertrait — trait A: B หมายถึง B เป็น prerequisite ของ A ต้อง implement B ก่อนถึงจะ implement A ได้',
+          difficulty: 2,
+          relatedModules: [16, 24],
+          timeEstimate: 10,
+        },
+        {
+          id: 'q24-7',
+          type: 'multiple-choice',
+          question: '(สะสม) fn process() -> impl Display กับ fn process() -> Box<dyn Display> ต่างกันยังไง?',
+          options: [
+            'ไม่ต่างกัน',
+            'impl = ต้อง return type เดียวเสมอ (static) / dyn = return type ต่างกันได้ (dynamic)',
+            'Box เร็วกว่า impl',
+            'impl ใช้ได้เฉพาะใน parameter',
+          ],
+          correctAnswer: 1,
+          explanation: 'impl Trait ใน return = concrete type เดียว (compiler รู้ตอน compile) / Box<dyn Trait> = อาจ return type ต่างๆ ตาม condition (runtime decision)',
+          difficulty: 3,
+          relatedModules: [17, 21, 24],
+          hints: ['impl Trait return ทุก branch ต้อง return type เดียวกัน — Box<dyn> แต่ละ branch return type ต่างได้'],
           timeEstimate: 20,
         },
       ],
@@ -4854,6 +6049,94 @@ fn main() {
             explanation: 'macro_rules! สร้าง macro ด้วย pattern matching / $x:expr = expression / $(...),* = ซ้ำหลายตัว',
             output: 'Hello!\nHello, Ferris!\n[100, 85, 92]',
           },
+          {
+            code: `// Macro ที่ใช้จริง: สร้าง HashMap ง่ายๆ
+macro_rules! hashmap {
+    ( $( $key:expr => $val:expr ),* $(,)? ) => {
+        {
+            let mut map = std::collections::HashMap::new();
+            $( map.insert($key, $val); )*
+            map
+        }
+    };
+}
+
+// Macro สำ���รับ timing code execution
+macro_rules! time_it {
+    ($label:expr, $block:expr) => {
+        {
+            let start = std::time::Instant::now();
+            let result = $block;
+            let elapsed = start.elapsed();
+            println!("{}: {:?}", $label, elapsed);
+            result
+        }
+    };
+}
+
+fn main() {
+    // ใช้ hashmap! macro — สวยกว่าเขียนเอง
+    let scores = hashmap! {
+        "BM" => 100,
+        "Nat" => 95,
+        "Ferris" => 88,
+    };
+    println!("{:?}", scores);
+
+    // ใช้ time_it! วัดเวลา
+    let result = time_it!("Calculation", {
+        (0..1_000_000).sum::<u64>()
+    });
+    println!("Result: {}", result);
+}`,
+            explanation: 'macro ช่วยลดโค้ดซ้ำ — hashmap! ใช้แทน HashMap::new() + insert หลายบรรทัด / time_it! วัดเวลาง่ายๆ',
+            output: '{"BM": 100, "Nat": 95, "Ferris": 88}\nCalculation: 1.2ms\nResult: 499999500000',
+          },
+          {
+            code: `// Derive macros — โค้ดที่ compiler สร้างให้
+// Debug, Clone, PartialEq, Serialize, Deserialize ล้วนเป็น derive macros
+
+#[derive(Debug, Clone, PartialEq)]
+struct GameConfig {
+    difficulty: String,
+    max_players: u32,
+    enable_pvp: bool,
+}
+
+// เราก็สร้าง "mini derive" ด้วย macro_rules! ได้
+macro_rules! impl_default_config {
+    ($struct_name:ident { $($field:ident : $val:expr),* $(,)? }) => {
+        impl Default for $struct_name {
+            fn default() -> Self {
+                $struct_name {
+                    $( $field: $val, )*
+                }
+            }
+        }
+    };
+}
+
+impl_default_config!(GameConfig {
+    difficulty: "normal".to_string(),
+    max_players: 4,
+    enable_pvp: false,
+});
+
+fn main() {
+    let config = GameConfig::default();
+    println!("{:#?}", config);
+
+    let custom = GameConfig {
+        difficulty: "hard".into(),
+        max_players: 8,
+        enable_pvp: true,
+    };
+    println!("Same? {}", config == custom);
+    println!("Clone: {:?}", config.clone());
+}`,
+            explanation: '#[derive] เป็น procedural macro ที่ compiler สร้างโค้ดให้ / macro_rules! เราสร้างเองได้ — ลดโค้ดซ้ำ',
+            output: 'GameConfig {\n    difficulty: "normal",\n    max_players: 4,\n    enable_pvp: false,\n}\nSame? false\nClone: GameConfig { difficulty: "normal", max_players: 4, enable_pvp: false }',
+          },
         ],
         keyPoints: [
           'Macro สร้างโค้ดตอน compile time',
@@ -4916,6 +6199,49 @@ fn main() {
           question: 'สร้าง macro ง่ายๆ:\n\n___! greet {\n    () => { println!("Hi!"); };\n}',
           correctAnswer: 'macro_rules',
           explanation: 'macro_rules! ใช้สร้าง declarative macro ใน Rust',
+          difficulty: 2,
+          relatedModules: [25],
+          timeEstimate: 10,
+        },
+        {
+          id: 'q25-5',
+          type: 'multiple-choice',
+          question: '$( $x:expr ),* ใน macro หมายถึงอะไร?',
+          options: [
+            'expression เดียว',
+            'ซ้ำ 0 หรือมากกว่า expressions คั่นด้วย comma',
+            'ประเภท type',
+            'ชื่อตัวแปร',
+          ],
+          correctAnswer: 1,
+          explanation: '$(...),* = repetition — match 0+ items คั่นด้วย comma / $x:expr = แต่ละ item เป็น expression',
+          difficulty: 2,
+          relatedModules: [25],
+          timeEstimate: 12,
+        },
+        {
+          id: 'q25-6',
+          type: 'multiple-choice',
+          question: '(สะสม) #[derive(Debug, Clone, Serialize)] เป็น macro ประเภทไหน?',
+          options: [
+            'Declarative macro (macro_rules!)',
+            'Procedural derive macro',
+            'Function-like macro',
+            'ไม่ใช่ macro',
+          ],
+          correctAnswer: 1,
+          explanation: '#[derive] เป็น procedural macro — compiler รันโค้ด Rust เพื่อสร้าง impl ให้อัตโนมัติ (ต่างจาก macro_rules! ที่ใช้ pattern matching)',
+          difficulty: 3,
+          relatedModules: [16, 25],
+          hints: ['derive macro เป็น procedural macro ประเภทหนึ่ง — มันวิเคราะห์ struct definition แล้วสร้าง impl ให้'],
+          timeEstimate: 15,
+        },
+        {
+          id: 'q25-7',
+          type: 'true-false',
+          question: 'macro ใน Rust สามารถรับ type ต่างๆ เป็น parameter ได้ (เช่น $t:ty)',
+          correctAnswer: 'true',
+          explanation: 'macro fragment types: expr (expression), ty (type), ident (identifier), stmt (statement), pat (pattern) — รับได้หลาย syntax fragments',
           difficulty: 2,
           relatedModules: [25],
           timeEstimate: 10,
@@ -5004,6 +6330,147 @@ mod tests {
             explanation: '#[test] ทำให้ function เป็น test / assert_eq! ตรวจว่าเท่ากัน / #[should_panic] ตรวจว่า panic',
             output: 'running 5 tests\ntest tests::test_normal_damage ... ok\ntest tests::test_no_negative_damage ... ok\ntest tests::test_zero_defense ... ok\ntest tests::test_critical_hit ... ok\ntest tests::test_empty_vec_panics ... ok',
           },
+          {
+            code: `// Test organization — group tests ด้วย module
+struct Inventory {
+    items: Vec<String>,
+    max_size: usize,
+}
+
+impl Inventory {
+    fn new(max_size: usize) -> Self {
+        Inventory { items: Vec::new(), max_size }
+    }
+
+    fn add(&mut self, item: &str) -> Result<(), String> {
+        if self.items.len() >= self.max_size {
+            return Err(format!("Inventory full! max={}", self.max_size));
+        }
+        self.items.push(item.to_string());
+        Ok(())
+    }
+
+    fn remove(&mut self, item: &str) -> Option<String> {
+        if let Some(pos) = self.items.iter().position(|i| i == item) {
+            Some(self.items.remove(pos))
+        } else {
+            None
+        }
+    }
+
+    fn contains(&self, item: &str) -> bool {
+        self.items.iter().any(|i| i == item)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Helper function สำหรับ tests
+    fn sample_inventory() -> Inventory {
+        let mut inv = Inventory::new(3);
+        inv.add("Sword").unwrap();
+        inv.add("Shield").unwrap();
+        inv
+    }
+
+    #[test]
+    fn test_add_item() {
+        let mut inv = Inventory::new(5);
+        assert!(inv.add("Potion").is_ok());
+        assert!(inv.contains("Potion"));
+    }
+
+    #[test]
+    fn test_full_inventory() {
+        let mut inv = sample_inventory();
+        inv.add("Helm").unwrap();
+        let result = inv.add("Overflow");
+        assert!(result.is_err());
+        assert!(result.unwrap_err().contains("full"));
+    }
+
+    #[test]
+    fn test_remove_item() {
+        let mut inv = sample_inventory();
+        let removed = inv.remove("Sword");
+        assert_eq!(removed, Some("Sword".to_string()));
+        assert!(!inv.contains("Sword"));
+    }
+
+    #[test]
+    fn test_remove_nonexistent() {
+        let mut inv = sample_inventory();
+        assert_eq!(inv.remove("Dragon"), None);
+    }
+}`,
+            explanation: 'จัดกลุ่ม tests ใน mod tests / helper function ลดโค้ดซ้ำ / test ทั้ง happy path และ error cases',
+            output: 'running 4 tests\ntest tests::test_add_item ... ok\ntest tests::test_full_inventory ... ok\ntest tests::test_remove_item ... ok\ntest tests::test_remove_nonexistent ... ok',
+          },
+          {
+            code: `// Test Result return type + Custom assert messages
+fn parse_score(input: &str) -> Result<i32, String> {
+    let parts: Vec<&str> = input.split(':').collect();
+    if parts.len() != 2 {
+        return Err(format!("Invalid format: '{}'", input));
+    }
+    parts[1].trim().parse::<i32>()
+        .map_err(|e| format!("Parse error: {}", e))
+}
+
+fn top_scores(scores: &[i32], n: usize) -> Vec<i32> {
+    let mut sorted = scores.to_vec();
+    sorted.sort_unstable_by(|a, b| b.cmp(a));
+    sorted.into_iter().take(n).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Test ที่ return Result — ใช้ ? ได้เลย!
+    #[test]
+    fn test_parse_valid() -> Result<(), String> {
+        let score = parse_score("BM:100")?;
+        assert_eq!(score, 100);
+        Ok(())
+    }
+
+    #[test]
+    fn test_parse_invalid_format() {
+        let result = parse_score("invalid");
+        assert!(result.is_err(), "Should fail on invalid format");
+    }
+
+    #[test]
+    fn test_parse_invalid_number() {
+        let result = parse_score("BM:abc");
+        assert!(result.is_err());
+    }
+
+    // Custom assert message — ช่วย debug เมื่อ test fail
+    #[test]
+    fn test_top_scores() {
+        let scores = vec![50, 100, 75, 25, 90];
+        let top3 = top_scores(&scores, 3);
+        assert_eq!(
+            top3, vec![100, 90, 75],
+            "Top 3 of {:?} should be [100, 90, 75] but got {:?}",
+            scores, top3
+        );
+    }
+
+    #[test]
+    fn test_top_scores_more_than_available() {
+        let scores = vec![10, 20];
+        let top5 = top_scores(&scores, 5);
+        assert_eq!(top5.len(), 2, "Should return all if n > len");
+    }
+}`,
+            explanation: 'Test function return Result — ใช้ ? ได้สะดวก / Custom messages ใน assert! ช่วย debug / ทดสอบ edge cases สำคัญ',
+            output: 'running 5 tests\ntest tests::test_parse_valid ... ok\ntest tests::test_parse_invalid_format ... ok\ntest tests::test_parse_invalid_number ... ok\ntest tests::test_top_scores ... ok\ntest tests::test_top_scores_more_than_available ... ok',
+          },
         ],
         keyPoints: [
           '#[test] ทำเครื่องหมายว่าเป็น test function',
@@ -5064,6 +6531,48 @@ mod tests {
           difficulty: 2,
           relatedModules: [26],
           timeEstimate: 10,
+        },
+        {
+          id: 'q26-5',
+          type: 'multiple-choice',
+          question: '#[cfg(test)] ทำอะไร?',
+          options: [
+            'ทำให้ test เร็วขึ้น',
+            'บอก compiler ว่า module นี้ compile เฉพาะตอนรัน cargo test เท่านั้น',
+            'ทำให้ function เป็น test',
+            'import test framework',
+          ],
+          correctAnswer: 1,
+          explanation: '#[cfg(test)] = conditional compilation — โค้ดข้างในจะถูก compile เฉพาะตอน cargo test ไม่รวมใน production build',
+          difficulty: 2,
+          relatedModules: [26],
+          timeEstimate: 10,
+        },
+        {
+          id: 'q26-6',
+          type: 'code-completion',
+          question: 'ตรวจว่า 2 ค่าไม่เท่ากัน:\n\n___!(result, expected_wrong_value);',
+          correctAnswer: 'assert_ne',
+          explanation: 'assert_ne! (assert not equal) ตรวจว่า 2 ค่าไม่เท่ากัน — ถ้าเท่ากัน test fail',
+          difficulty: 1,
+          relatedModules: [26],
+          timeEstimate: 8,
+        },
+        {
+          id: 'q26-7',
+          type: 'multiple-choice',
+          question: '(สะสม) Test function ที่ return Result<(), String> มีข้อดีอะไร?',
+          options: [
+            'เร็วกว่า assert!',
+            'ใช้ ? operator ได้ — ลดโค้ดที่ต้องเขียน unwrap ใน test',
+            'ไม่ต้อง #[test]',
+            'Test pass เสมอ',
+          ],
+          correctAnswer: 1,
+          explanation: 'Return Result ทำให้ใช้ ? ได้ — สะดวกเมื่อ test ต้องเรียก function ที่ return Result หลายตัว แทน unwrap() ทุกบรรทัด',
+          difficulty: 2,
+          relatedModules: [14, 26],
+          timeEstimate: 12,
         },
       ],
       passingScore: 70,
@@ -5131,6 +6640,127 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             explanation: 'ทุก file operation return Result — ใช้ ? เพื่อ propagate error / BufReader อ่านทีละบรรทัดประหยัด memory',
             output: '=== File Content ===\nBM:100\nNat:95\nFerris:88\nBM scored 100\nNat scored 95\nFerris scored 88',
           },
+          {
+            code: `use std::fs::{self, OpenOptions};
+use std::io::Write;
+use std::path::Path;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // สร้าง directory
+    fs::create_dir_all("game_data/saves")?;
+
+    // Append to file (ไม่ลบข้อมูลเดิม)
+    let mut log = OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open("game_data/activity.log")?;
+
+    writeln!(log, "[2026-05-22] Player joined")?;
+    writeln!(log, "[2026-05-22] Monster defeated: Dragon")?;
+    writeln!(log, "[2026-05-22] Item found: Gold x500")?;
+
+    // อ่าน log กลับมา
+    let content = fs::read_to_string("game_data/activity.log")?;
+    println!("=== Activity Log ===\\n{}", content);
+
+    // ตรวจว่าไฟล์/โฟลเดอร์มีอยู่ไหม
+    let save_path = Path::new("game_data/saves/slot1.json");
+    println!("Save exists? {}", save_path.exists());
+
+    // Cleanup
+    fs::remove_file("game_data/activity.log")?;
+    fs::remove_dir_all("game_data")?;
+    Ok(())
+}`,
+            explanation: 'OpenOptions ให้ control มากกว่า fs::write — append ไม่ลบข้อมูลเดิม / Path::exists() ตรวจว่ามีไฟล์หรือไม่',
+            output: '=== Activity Log ===\n[2026-05-22] Player joined\n[2026-05-22] Monster defeated: Dragon\n[2026-05-22] Item found: Gold x500\n\nSave exists? false',
+          },
+          {
+            code: `use std::fs;
+use std::io::{self, BufRead};
+use std::collections::HashMap;
+
+// สร้างระบบ save/load game ง่ายๆ ด้วย JSON
+fn save_game(filename: &str, player: &str, score: i32, level: u32) -> io::Result<()> {
+    let data = format!(
+        r#"{{"player":"{}","score":{},"level":{}}}"#,
+        player, score, level
+    );
+    fs::write(filename, data)
+}
+
+fn load_scores(filename: &str) -> Result<HashMap<String, i32>, Box<dyn std::error::Error>> {
+    let mut scores = HashMap::new();
+    let file = fs::File::open(filename)?;
+    let reader = io::BufReader::new(file);
+
+    for line in reader.lines() {
+        let line = line?;
+        // Format: "name:score"
+        if let Some((name, score_str)) = line.split_once(':') {
+            if let Ok(score) = score_str.trim().parse::<i32>() {
+                scores.insert(name.to_string(), score);
+            }
+        }
+    }
+    Ok(scores)
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // Save game
+    save_game("save.json", "BM", 9999, 42)?;
+    let saved = fs::read_to_string("save.json")?;
+    println!("Saved: {}", saved);
+
+    // Load leaderboard
+    fs::write("leaderboard.txt", "BM:100\\nNat:95\\nFerris:88\\n")?;
+    let scores = load_scores("leaderboard.txt")?;
+    println!("Scores: {:?}", scores);
+
+    // Cleanup
+    fs::remove_file("save.json")?;
+    fs::remove_file("leaderboard.txt")?;
+    Ok(())
+}`,
+            explanation: 'ตัวอย่างจริง: save/load game — เขียน JSON + อ่าน custom format ทีละบรรทัด / split_once แยก key:value',
+            output: 'Saved: {"player":"BM","score":9999,"level":42}\nScores: {"BM": 100, "Nat": 95, "Ferris": 88}',
+          },
+          {
+            code: `use std::path::{Path, PathBuf};
+use std::fs;
+
+fn main() {
+    // PathBuf = owned path (เหมือน String)
+    // &Path = borrowed path (เหมือน &str)
+    let mut config_path = PathBuf::from("/home/user");
+    config_path.push(".config");
+    config_path.push("game");
+    config_path.set_extension("toml");
+    println!("Config: {}", config_path.display());
+
+    // Path methods
+    let file_path = Path::new("/home/user/saves/game.json");
+    println!("File name: {:?}", file_path.file_name());
+    println!("Extension: {:?}", file_path.extension());
+    println!("Parent: {:?}", file_path.parent());
+    println!("Is absolute: {}", file_path.is_absolute());
+
+    // List files in directory
+    let current = Path::new(".");
+    if let Ok(entries) = fs::read_dir(current) {
+        println!("\\n=== Files in current dir ===");
+        for entry in entries.take(5) {
+            if let Ok(entry) = entry {
+                let path = entry.path();
+                let file_type = if path.is_dir() { "DIR " } else { "FILE" };
+                println!("  [{}] {}", file_type, path.display());
+            }
+        }
+    }
+}`,
+            explanation: 'PathBuf/Path จัดการ file paths ข้าม OS ได้ (Windows ใช้ \\ / Unix ใช้ /) / read_dir อ่านรายชื่อไฟล์ในโฟลเดอร์',
+            output: 'Config: /home/user/.config/game.toml\nFile name: Some("game.json")\nExtension: Some("json")\nParent: Some("/home/user/saves")\nIs absolute: true\n\n=== Files in current dir ===\n  [FILE] ./Cargo.toml\n  [DIR ] ./src\n  ...',
+          },
         ],
         keyPoints: [
           'fs::read_to_string อ่านทั้งไฟล์ / fs::write เขียนทั้งไฟล์',
@@ -5173,12 +6803,71 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         {
           id: 'q27-3',
           type: 'true-false',
-          question: 'ต้องเรียก file.close() เมื่อใช้ไฟล์เสร็จใน Rust',
+          question: 'ต้องเรียก file.close() เมื่อใช้ไฟล์เสร็จใ��� Rust',
           correctAnswer: 'false',
-          explanation: 'Rust ใช้ RAII — File ถูกปิดอัตโนมัติเมื่อ out of scope ไม่ต้อง close() เอง',
+          explanation: 'Rust ใช้ RAII — File ถูกปิดอัตโนมัติเมื่อ out of scope ไม่ต���อง close() เอง',
           difficulty: 2,
           relatedModules: [8, 27],
           timeEstimate: 10,
+        },
+        {
+          id: 'q27-4',
+          type: 'multiple-choice',
+          question: 'OpenOptions::new().append(true).open(path) ทำอะไร?',
+          options: [
+            'ลบไฟล์เดิมแล้วสร้างใหม่',
+            'เปิดไฟล์แบบ append — เขียนต่อท้ายไม่ลบข้อมูลเดิม',
+            'อ่านไฟล์อย่างเดียว',
+            'เปิดไฟล์แบบ read-write',
+          ],
+          correctAnswer: 1,
+          explanation: 'append(true) เปิดไฟล์แบบเขียนต่อท้าย — ข้อมูลเดิมยังอยู่ เขียนใหม่ต่อท้าย (เหมือน >> ใน terminal)',
+          difficulty: 2,
+          relatedModules: [27],
+          timeEstimate: 10,
+        },
+        {
+          id: 'q27-5',
+          type: 'code-completion',
+          question: 'ตรวจว่าไฟล์มีอยู่:\n\nlet exists = Path::new("data.txt").___();',
+          correctAnswer: 'exists',
+          explanation: 'Path::exists() return bool — ตรวจว่า path นั้นมีอยู่จริงในระบบไฟล์หรือไม่',
+          difficulty: 1,
+          relatedModules: [27],
+          timeEstimate: 8,
+        },
+        {
+          id: 'q27-6',
+          type: 'multiple-choice',
+          question: '(สะสม) BufReader ดีกว่า read_to_string ตอนไหน?',
+          options: [
+            'เมื่อไฟล์เล็กกว่า 1KB',
+            'เมื่อไฟล์ใหญ่มาก — อ่านทีละบรรทัดไม่ต้องโหลดทั้งไฟล์เข้า memory',
+            'เมื่อต้องการเขียนไฟล์',
+            'ไม่มีข้อดีกว่า',
+          ],
+          correctAnswer: 1,
+          explanation: 'ไฟล์ 1GB ถ้า read_to_string จะใช้ RAM 1GB! BufReader อ่านทีละบรรทัดประหยัด memory มาก',
+          difficulty: 2,
+          relatedModules: [15, 27],
+          hints: ['คิดว่าถ้าไฟล์ขนาด 10GB read_to_string จะใช้ RAM เท่าไหร่?'],
+          timeEstimate: 12,
+        },
+        {
+          id: 'q27-7',
+          type: 'multiple-choice',
+          question: 'PathBuf กับ &Path เปรียบเทียบได้กับอะไร?',
+          options: [
+            'Vec กับ &[T]',
+            'String กับ &str',
+            'i32 กับ &i32',
+            'Box กับ &T',
+          ],
+          correctAnswer: 1,
+          explanation: 'PathBuf = owned (เหมือน String) / &Path = borrowed (เหมือน &str) — pattern เดียวกัน: owned vs reference',
+          difficulty: 2,
+          relatedModules: [10, 27],
+          timeEstimate: 12,
         },
       ],
       passingScore: 70,
@@ -5257,6 +6946,132 @@ enum Commands {
 // cargo run -- top 5`,
             explanation: 'clap derive macro สร้าง argument parser จาก struct / Subcommand enum กำหนด sub-commands',
           },
+          {
+            code: `// อ่าน input จาก stdin — interactive CLI
+use std::io::{self, Write};
+
+fn prompt(message: &str) -> String {
+    print!("{}", message);
+    io::stdout().flush().unwrap();
+    let mut input = String::new();
+    io::stdin().read_line(&mut input).unwrap();
+    input.trim().to_string()
+}
+
+fn main() {
+    println!("=== Character Creator ===");
+    let name = prompt("ชื่อตัวละคร: ");
+    let class = prompt("คลาส (warrior/mage/archer): ");
+    let level: u32 = prompt("เลเวล: ")
+        .parse()
+        .unwrap_or_else(|_| {
+            println!("(ใส่ตัวเลขไม่ถูก ใช้ level 1)");
+            1
+        });
+
+    println!("\\n=== สร้างตัวละครสำเร็จ! ===");
+    println!("ชื่อ: {}", name);
+    println!("คลาส: {}", class);
+    println!("เลเวล: {}", level);
+}`,
+            explanation: 'stdin().read_line() อ่าน input จากผู้ใช้ / flush() บังคับให้ print ก่อนรอ input / parse() แปลง string เป็น number',
+            output: '=== Character Creator ===\nชื่อตัวละคร: BM\nคลาส: mage\nเลเวล: 50\n\n=== สร้างตัวละครสำเร็จ! ===\nชื่อ: BM\nคลาส: mage\nเลเวล: 50',
+          },
+          {
+            code: `// CLI App ที่อ่านไฟล์ + แสดงผลสวยๆ (mini grep)
+use std::env;
+use std::fs;
+use std::process;
+
+fn search_in_file(query: &str, filename: &str) -> Result<Vec<(usize, String)>, String> {
+    let content = fs::read_to_string(filename)
+        .map_err(|e| format!("ไม่สามารถเปิดไฟล์ '{}': {}", filename, e))?;
+
+    let matches: Vec<(usize, String)> = content
+        .lines()
+        .enumerate()
+        .filter(|(_, line)| line.to_lowercase().contains(&query.to_lowercase()))
+        .map(|(i, line)| (i + 1, line.to_string()))
+        .collect();
+
+    Ok(matches)
+}
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+
+    if args.len() < 3 {
+        eprintln!("Usage: {} <query> <filename>", args[0]);
+        eprintln!("Example: {} rust src/main.rs", args[0]);
+        process::exit(1);
+    }
+
+    let query = &args[1];
+    let filename = &args[2];
+
+    match search_in_file(query, filename) {
+        Ok(matches) => {
+            println!("Found {} matches for '{}' in {}:", matches.len(), query, filename);
+            for (line_num, line) in &matches {
+                println!("  L{}: {}", line_num, line);
+            }
+        }
+        Err(e) => {
+            eprintln!("Error: {}", e);
+            process::exit(1);
+        }
+    }
+}`,
+            explanation: 'env::args() ดึง command line arguments / eprintln! พิมพ์ไป stderr / process::exit(1) จบโปรแกรมพร้อม error code',
+            output: 'Found 3 matches for \'rust\' in src/main.rs:\n  L1: // Rust CLI example\n  L5: fn rust_search() {\n  L12: println!("rust is great");',
+          },
+          {
+            code: `// Progress bar + colored output — ทำ CLI สวยๆ
+use std::thread;
+use std::time::Duration;
+
+fn progress_bar(current: u32, total: u32, width: u32) -> String {
+    let percentage = current as f64 / total as f64;
+    let filled = (percentage * width as f64) as u32;
+    let empty = width - filled;
+
+    format!(
+        "[{}{}] {:.0}%",
+        "#".repeat(filled as usize),
+        "-".repeat(empty as usize),
+        percentage * 100.0,
+    )
+}
+
+fn colored(text: &str, color: &str) -> String {
+    let code = match color {
+        "red" => "31",
+        "green" => "32",
+        "yellow" => "33",
+        "blue" => "34",
+        "cyan" => "36",
+        _ => "0",
+    };
+    format!("\\x1b[{}m{}\\x1b[0m", code, text)
+}
+
+fn main() {
+    println!("{}", colored("=== Downloading Game Assets ===", "cyan"));
+
+    for i in 0..=20 {
+        print!("\\r  {} ", progress_bar(i, 20, 30));
+        // std::io::Write::flush(&mut std::io::stdout()).unwrap();
+        thread::sleep(Duration::from_millis(50));
+    }
+    println!();
+
+    println!("  {} Download complete!", colored("✓", "green"));
+    println!("  {} 42 files downloaded", colored("INFO", "blue"));
+    println!("  {} 2 files skipped", colored("WARN", "yellow"));
+}`,
+            explanation: 'ANSI escape codes ทำให้ CLI มีสี / \\r (carriage return) ทำให้ progress bar อัพเดทบรรทัดเดิมได้',
+            output: '=== Downloading Game Assets ===\n  [##############################] 100% \n  ✓ Download complete!\n  INFO 42 files downloaded\n  WARN 2 files skipped',
+          },
         ],
         keyPoints: [
           'clap parse command line arguments อัตโนมัติ',
@@ -5306,6 +7121,58 @@ enum Commands {
           difficulty: 2,
           relatedModules: [14, 27, 28],
           timeEstimate: 12,
+        },
+        {
+          id: 'q28-4',
+          type: 'code-completion',
+          question: 'ดึง command line arguments:\n\nlet args: Vec<String> = std::env::___().collect();',
+          correctAnswer: 'args',
+          explanation: 'std::env::args() return iterator ของ command line arguments — ตัวแรก (args[0]) คือชื่อโปรแกรม',
+          difficulty: 1,
+          relatedModules: [28],
+          timeEstimate: 8,
+        },
+        {
+          id: 'q28-5',
+          type: 'multiple-choice',
+          question: 'eprintln! ต่างจาก println! ยังไง?',
+          options: [
+            'eprintln เร็วกว่า',
+            'eprintln พิมพ์ไป stderr / println พิมพ์ไป stdout',
+            'eprintln มีสี / println ไม่มี',
+            'ไม่ต่างกัน',
+          ],
+          correctAnswer: 1,
+          explanation: 'eprintln! พิมพ์ไป stderr (standard error) — ใช้สำหรับ error messages เพื่อแยกจาก output ปกติ (stdout)',
+          difficulty: 2,
+          relatedModules: [4, 28],
+          timeEstimate: 10,
+        },
+        {
+          id: 'q28-6',
+          type: 'true-false',
+          question: 'process::exit(0) หมายถึงโปรแกรมจบแบบสำเร็จ',
+          correctAnswer: 'true',
+          explanation: 'exit code 0 = success / exit code 1+ = error — เป็นมาตรฐานของ Unix/Linux ที่ CLI tools ทุกตัวใช้',
+          difficulty: 2,
+          relatedModules: [28],
+          timeEstimate: 10,
+        },
+        {
+          id: 'q28-7',
+          type: 'multiple-choice',
+          question: '(สะสม) ถ้าจะทำ CLI app ที่อ่าน JSON config แล้วแสดงผล ต้องใช้ concepts จากโมดูลไหนบ้าง?',
+          options: [
+            'แค่ File I/O (27)',
+            'File I/O (27) + Error Handling (14) + Struct (11) + CLI args (28)',
+            'แค่ CLI args (28)',
+            'ต้องใช้ async (23)',
+          ],
+          correctAnswer: 1,
+          explanation: 'อ่านไฟล์ (27) + จัดการ error ถ้าไฟล์ไม่มี (14) + parse JSON เป็น struct (11) + รับ filename จาก arguments (28) — ทุกอย่างต่อกัน!',
+          difficulty: 2,
+          relatedModules: [11, 14, 27, 28],
+          timeEstimate: 15,
         },
       ],
       passingScore: 70,
@@ -5396,6 +7263,107 @@ async fn main() {
 }`,
             explanation: 'axum ใช้ Router กำหนด routes + handler functions — type-safe ทั้งหมด compile ไม่ผ่านถ้าผิด type',
           },
+          {
+            code: `use axum::{
+    extract::{Path, Query, State},
+    routing::get,
+    Json, Router,
+};
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::sync::{Arc, Mutex};
+
+// Shared state สำหรับ web server
+type AppState = Arc<Mutex<HashMap<String, i32>>>;
+
+#[derive(Deserialize)]
+struct ScoreQuery {
+    min_score: Option<i32>,
+}
+
+#[derive(Serialize)]
+struct PlayerScore {
+    name: String,
+    score: i32,
+}
+
+// Path parameters: GET /player/:name
+async fn get_player(
+    Path(name): Path<String>,
+    State(state): State<AppState>,
+) -> Json<PlayerScore> {
+    let scores = state.lock().unwrap();
+    let score = scores.get(&name).copied().unwrap_or(0);
+    Json(PlayerScore { name, score })
+}
+
+// Query parameters: GET /leaderboard?min_score=50
+async fn leaderboard(
+    Query(params): Query<ScoreQuery>,
+    State(state): State<AppState>,
+) -> Json<Vec<PlayerScore>> {
+    let scores = state.lock().unwrap();
+    let min = params.min_score.unwrap_or(0);
+    let result: Vec<PlayerScore> = scores.iter()
+        .filter(|(_, &score)| score >= min)
+        .map(|(name, &score)| PlayerScore { name: name.clone(), score })
+        .collect();
+    Json(result)
+}
+
+// GET /leaderboard?min_score=80
+// GET /player/BM`,
+            explanation: 'axum extractors: Path (URL params) / Query (query string) / State (shared app state) — type-safe data extraction from HTTP requests',
+          },
+          {
+            code: `// Middleware + Error handling ใน web server
+use axum::{
+    http::StatusCode,
+    response::{IntoResponse, Response},
+    Json,
+};
+use serde::Serialize;
+
+// Custom error type สำหรับ API
+enum ApiError {
+    NotFound(String),
+    BadRequest(String),
+    Internal(String),
+}
+
+#[derive(Serialize)]
+struct ErrorResponse {
+    error: String,
+    code: u16,
+}
+
+impl IntoResponse for ApiError {
+    fn into_response(self) -> Response {
+        let (status, message) = match self {
+            ApiError::NotFound(msg) => (StatusCode::NOT_FOUND, msg),
+            ApiError::BadRequest(msg) => (StatusCode::BAD_REQUEST, msg),
+            ApiError::Internal(msg) => (StatusCode::INTERNAL_SERVER_ERROR, msg),
+        };
+
+        let body = Json(ErrorResponse {
+            error: message,
+            code: status.as_u16(),
+        });
+
+        (status, body).into_response()
+    }
+}
+
+// Handler ที่ return Result
+async fn get_item(name: &str) -> Result<Json<String>, ApiError> {
+    match name {
+        "" => Err(ApiError::BadRequest("Name cannot be empty".into())),
+        "secret" => Err(ApiError::NotFound("Item not found".into())),
+        _ => Ok(Json(format!("Found: {}", name))),
+    }
+}`,
+            explanation: 'Custom error types + IntoResponse = type-safe error handling ใน API — แต่ละ error ส่ง HTTP status code ที่ถูกต้อง',
+          },
         ],
         keyPoints: [
           'axum เป็น web framework จาก tokio team',
@@ -5462,6 +7430,49 @@ async fn main() {
           difficulty: 2,
           relatedModules: [1, 8, 23, 29],
           timeEstimate: 15,
+        },
+        {
+          id: 'q29-5',
+          type: 'code-completion',
+          question: 'ดึง URL parameter ใน axum handler:\n\nasync fn get_user(___(name): Path<String>) -> String {\n    format!("User: {}", name)\n}',
+          correctAnswer: 'Path',
+          explanation: 'Path extractor ดึง URL parameter จาก route เช่น /user/:name — axum destructure ให้เลย',
+          difficulty: 2,
+          relatedModules: [29],
+          timeEstimate: 10,
+        },
+        {
+          id: 'q29-6',
+          type: 'multiple-choice',
+          question: 'axum ใช้ State(state) สำหรับอะไร?',
+          options: [
+            'เก็บ session ของ user',
+            'Share ข้อมูลระหว่าง handlers ทุกตัว (เช่น database connection, config)',
+            'เก็บ HTTP status code',
+            'Middleware configuration',
+          ],
+          correctAnswer: 1,
+          explanation: 'State extractor ให้ทุก handler เข้าถึง shared data เช่น DB pool, config — ใช้ Arc เพื��อ share ข้าม threads',
+          difficulty: 2,
+          relatedModules: [21, 22, 29],
+          timeEstimate: 12,
+        },
+        {
+          id: 'q29-7',
+          type: 'multiple-choice',
+          question: '(สะสม) Web server ที่ดีควรใช้ Arc<Mutex<T>> สำหรับ shared state เพราะอะไร?',
+          options: [
+            'เป็น convention ไม่มีเหตุผลพิเศษ',
+            'Arc ให้หลาย threads เข้าถึงได้ / Mutex ป้องกัน data race เมื่อ requests มาพร้อมกัน',
+            'ทำให้เร็วขึ้น',
+            'ทำให้ไม่ต้องจัด��าร error',
+          ],
+          correctAnswer: 1,
+          explanation: 'Web server รับ requests จากหลาย threads พร้อมกัน — Arc (shared ownership ข้าม threads) + Mutex (exclusive access) ป้องกัน data race',
+          difficulty: 3,
+          relatedModules: [21, 22, 29],
+          hints: ['คิดว่า request 2 ตัวมาพร้อมกันแล้วจะแก้ไข HashMap เดียวกัน — ต้อง lock!'],
+          timeEstimate: 18,
         },
       ],
       passingScore: 70,
@@ -5616,6 +7627,48 @@ rustup target add x86_64-unknown-linux-gnu
 cargo build --release --target x86_64-unknown-linux-gnu`,
             explanation: 'Rust build เป็น single binary ไม่ต้อง install runtime เหมือน Python/Node — แจกไฟล์เดียวใช้ได้เลย!',
           },
+          {
+            code: `// Project structure ตัวอย่าง: Game Score Tracker
+// src/main.rs — entry point
+use clap::{Parser, Subcommand};
+// mod models;
+// mod storage;
+// mod errors;
+
+#[derive(Parser)]
+#[command(name = "gamescore", about = "Track your game scores")]
+struct Cli {
+    #[command(subcommand)]
+    command: Commands,
+}
+
+#[derive(Subcommand)]
+enum Commands {
+    /// Add a new score
+    Add { player: String, score: i32 },
+    /// Show top players
+    Top { #[arg(default_value = "5")] count: usize },
+    /// Show player stats
+    Stats { player: String },
+}
+
+// ใช้ทุก concepts:
+// - struct + enum (11, 12)
+// - traits / derive (16)
+// - error handling Result (14)
+// - modules (20)
+// - file I/O (27)
+// - CLI args (28)
+// - collections HashMap (15)
+// - closures for sort/filter (19)
+// - String vs &str (10)
+// - borrowing & references (9)
+//
+// cargo run -- add BM 100
+// cargo run -- top 3
+// cargo run -- stats BM`,
+            explanation: 'โปรเจคจริงรวมทุกอย่าง — clap (CLI), modules (แบ่งไฟล์), error handling (Result), file I/O (save/load), collections (HashMap), closures (sort/filter)',
+          },
         ],
         keyPoints: [
           'cargo fmt + clippy ทำให้โค้ดสะอาดและ idiomatic',
@@ -5714,6 +7767,39 @@ cargo build --release --target x86_64-unknown-linux-gnu`,
           relatedModules: [9, 10, 11, 16, 30],
           hints: ['นับ: struct, impl, &str, #[derive], &self — แต่ละอันมาจากโมดูลไหน?'],
           timeEstimate: 25,
+        },
+        {
+          id: 'q30-7',
+          type: 'multiple-choice',
+          question: 'thiserror กับ anyhow ต่างกันยังไง?',
+          options: [
+            'ไม่ต่างกัน',
+            'thiserror สร้าง custom error types (library) / anyhow จัดการ error ง่ายๆ (application)',
+            'anyhow เร็วกว่า',
+            'thiserror ใช้ได้เฉพาะกับ web server',
+          ],
+          correctAnswer: 1,
+          explanation: 'thiserror = สร้าง custom Error types ด้วย derive macro (เหมาะกับ library) / anyhow = ครอบ error ทุกชนิด��่ายๆ (เหมาะกับ application)',
+          difficulty: 2,
+          relatedModules: [14, 20, 30],
+          timeEstimate: 12,
+        },
+        {
+          id: 'q30-8',
+          type: 'ordering',
+          question: 'เรียงลำดับขั้นตอนสร้างโปรเจค Rust จากเริ่มจนเสร็จ',
+          options: [
+            'cargo new my-project',
+            'เขียน struct/enum + logic',
+            'เขีย��� tests',
+            'cargo clippy + fmt',
+            'cargo build --release',
+          ],
+          correctAnswer: 'cargo new my-project,เขียน struct/enum + logic,เขียน tests,cargo clippy + fmt,cargo build --release',
+          explanation: 'สร้างโปรเจค > เขียน code > test > lint/format > build production — วงจรพัฒนาที่ดี',
+          difficulty: 2,
+          relatedModules: [2, 26, 30],
+          timeEstimate: 15,
         },
       ],
       passingScore: 70,
