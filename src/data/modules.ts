@@ -46,6 +46,7 @@ fn main() {
     println!("สวัสดี Rust!");
 }`,
             explanation: 'โปรแกรม Rust ทุกตัวเริ่มที่ฟังก์ชัน main() — เหมือนด่านแรกของเกม ต้องผ่านตรงนี้ก่อน',
+            explanationEn: 'Every Rust program starts at the main() function. It is like the first level of a game. You always start here.',
             output: 'สวัสดี Rust!',
           },
           {
@@ -56,6 +57,7 @@ fn main() {
 // สังเกตว่า Rust มี ! หลัง println
 // และต้องมี ; (semicolon) ท้ายบรรทัด`,
             explanation: 'println! มีเครื่องหมาย ! เพราะมันเป็น macro ไม่ใช่ function ธรรมดา (จะเรียนเรื่อง macro ทีหลัง)',
+            explanationEn: 'println! has an ! mark because it is a macro, not a normal function. We will learn about macros later.',
           },
           {
             code: `// Rust vs Python vs JavaScript
@@ -67,6 +69,7 @@ fn main() {
 //
 // Rust กับ JS คล้ายกันเนอะ!`,
             explanation: 'syntax ของ Rust คล้าย JavaScript/TypeScript พอสมควร ถ้าเคยเขียน JS มาก่อนจะปรับตัวได้เร็ว',
+            explanationEn: 'Rust syntax looks a lot like JavaScript or TypeScript. If you know JS, you can learn Rust faster.',
           },
         ],
         keyPoints: [
@@ -75,8 +78,39 @@ fn main() {
           'บริษัทใหญ่ๆ เช่น Discord, AWS, Cloudflare ใช้ Rust',
           'โปรแกรม Rust เริ่มที่ fn main()',
         ],
+        keyPointsEn: [
+          'Rust is as fast as C/C++ but much safer',
+          'The compiler catches bugs before your program runs',
+          'Big companies like Discord, AWS, and Cloudflare use Rust',
+          'Every Rust program starts at fn main()',
+        ],
+        contentEn: `# What is Rust?
+
+Rust is a computer language. It was made by Mozilla (the people who made Firefox). It came out in 2015.
+
+Think of it like this. If programming languages were cars:
+- **Python** = An automatic car. Easy to drive but slow.
+- **C/C++** = A Formula 1 race car. Very fast but one small mistake and you crash.
+- **Rust** = A sports car with ABS brakes and airbags. Fast like C but much safer.
+
+## Why is Rust cool?
+
+1. **Very fast** — As fast as C/C++ because there is no garbage collector
+2. **Safe** — The compiler finds bugs before you run your program
+3. **No null** — No NullPointerException like in Java
+4. **Good concurrency** — You can do many things at once, safely
+
+## Who uses Rust?
+
+- **Discord** — Moved from Go to Rust and got 10x faster
+- **Firefox** — New engine is written in Rust
+- **Cloudflare** — Handles 25% of all websites
+- **Linux Kernel** — Started using Rust in 2022
+- **Amazon AWS** — Uses Rust for Firecracker (serverless system)`,
         analogy: 'Rust เหมือนเกมที่มี tutorial บังคับ — อาจรู้สึกยุ่งยากตอนแรก แต่พอผ่านไปแล้วจะเล่นได้ดีกว่าคนอื่นเยอะ เพราะ compiler สอนเราตั้งแต่แรก',
+        analogyEn: 'Rust is like a game with a required tutorial. It feels hard at first. But after you finish it, you play better than everyone else because the compiler teaches you from the start.',
         funFact: 'Rust ได้รับโหวตเป็น "ภาษาที่นักพัฒนาอยากเขียนมากที่สุด" บน Stack Overflow ติดต่อกัน 8 ปีซ้อน (2016-2023)!',
+        funFactEn: 'Rust was voted the "most loved programming language" on Stack Overflow for 8 years in a row (2016-2023)!',
       },
       {
         id: '1-2',
@@ -115,6 +149,7 @@ fn main() {
 // drop(s);
 // println!("{}", s);  // Compile Error! ปลอดภัย!`,
             explanation: 'Rust จะไม่ยอมให้เราใช้ข้อมูลที่ถูกลบไปแล้ว — compiler เป็นเหมือนเพื่อนที่คอยเตือนก่อนเราทำพลาด',
+            explanationEn: 'Rust will not let you use data that was already deleted. The compiler is like a friend who warns you before you make a mistake.',
           },
           {
             code: `// Python — ช้าแต่สบาย
@@ -128,6 +163,7 @@ fn main() {
     println!("รวม: {}", total);  // รวม: 15
 }`,
             explanation: 'Rust อาจดูยาวกว่า Python นิดหน่อย แต่เร็วกว่า 10-100 เท่า เหมาะกับงานหนักๆ',
+            explanationEn: 'Rust code may look a bit longer than Python. But it runs 10 to 100 times faster. Good for heavy work.',
             output: 'รวม: 15',
           },
           {
@@ -143,6 +179,7 @@ fn main() {
 // }
 // Rust บังคับให้เราจัดการ error ทุกกรณี!`,
             explanation: 'Rust ไม่มี try/catch แบบ JS — แต่ใช้ Result type ที่บังคับให้เราจัดการทุก error case',
+            explanationEn: 'Rust does not have try/catch like JS. It uses a Result type that makes you handle every error case.',
           },
         ],
         keyPoints: [
@@ -151,8 +188,38 @@ fn main() {
           'ไม่มี garbage collector ทำให้ไม่มี GC pause',
           'Error handling เป็นส่วนหนึ่งของ type system',
         ],
+        keyPointsEn: [
+          'Rust is as fast as C but as safe as Java/Go',
+          'Memory safety is checked when you compile, not when you run',
+          'No garbage collector means no GC pause',
+          'Error handling is part of the type system',
+        ],
+        contentEn: `# Rust vs Other Languages
+
+## Speed Comparison
+
+| Language | Speed | Safety | Ease |
+|----------|-------|--------|------|
+| C | Very fast | Low (segfault!) | Hard |
+| Rust | Very fast | Very high | Medium |
+| Go | Fast | High | Easy |
+| Java | Medium | High | Medium |
+| Python | Slow | High | Very easy |
+| JavaScript | Medium | Medium | Easy |
+
+## Memory Safety — Why does it matter?
+
+Imagine you open an app and it freezes or crashes for no reason. That is usually a "memory bug."
+
+In C/C++: The programmer must manage memory by hand (malloc/free). Forget to free = memory leak. Free twice = crash.
+
+In Rust: The compiler checks memory at compile time. If something is wrong, it will not compile. No crash at runtime.
+
+It is like a teacher checking your homework before you submit it, instead of letting you submit and finding out later it was wrong.`,
         analogy: 'C เหมือนขี่มอเตอร์ไซค์ไม่ใส่หมวกกันน็อค — เร็วดี แต่ล้มทีเจ็บมาก / Rust เหมือนขี่มอเตอร์ไซค์ใส่ชุดเต็มยศ — เร็วเท่ากัน แต่ปลอดภัยกว่า',
+        analogyEn: 'C is like riding a motorcycle without a helmet. Fast, but one fall hurts a lot. Rust is like riding with full gear. Same speed, but much safer.',
         funFact: 'Microsoft บอกว่า 70% ของ security bugs ใน Windows มาจาก memory safety issues — ถ้าใช้ Rust จะหายไปเลย!',
+        funFactEn: 'Microsoft says 70% of security bugs in Windows come from memory safety issues. If they used Rust, those bugs would disappear!',
       },
     ],
     quiz: {
@@ -161,9 +228,12 @@ fn main() {
           id: 'q1-1',
           type: 'multiple-choice',
           question: 'Rust ถูกสร้างโดยบริษัทอะไร?',
+          questionEn: 'Which company created Rust?',
           options: ['Google', 'Microsoft', 'Mozilla', 'Apple'],
+          optionsEn: ['Google', 'Microsoft', 'Mozilla', 'Apple'],
           correctAnswer: 2,
           explanation: 'Mozilla (คนทำ Firefox) เป็นคนสร้าง Rust ออกมาครั้งแรก',
+          explanationEn: 'Mozilla (the makers of Firefox) created Rust.',
           difficulty: 1,
           relatedModules: [1],
           timeEstimate: 10,
@@ -172,8 +242,10 @@ fn main() {
           id: 'q1-2',
           type: 'true-false',
           question: 'Rust มี garbage collector เหมือน Java',
+          questionEn: 'Rust has a garbage collector like Java',
           correctAnswer: 'false',
           explanation: 'Rust ไม่มี garbage collector — ใช้ระบบ ownership จัดการ memory แทน ทำให้เร็วกว่า',
+          explanationEn: 'Rust does not have a garbage collector. It uses an ownership system to manage memory. This makes it faster.',
           difficulty: 1,
           relatedModules: [1],
           timeEstimate: 8,
@@ -182,9 +254,12 @@ fn main() {
           id: 'q1-3',
           type: 'multiple-choice',
           question: 'แอปไหนต่อไปนี้ใช้ Rust?',
+          questionEn: 'Which of these apps uses Rust?',
           options: ['Instagram', 'Discord', 'TikTok', 'LINE'],
+          optionsEn: ['Instagram', 'Discord', 'TikTok', 'LINE'],
           correctAnswer: 1,
           explanation: 'Discord ย้ายจาก Go มาใช้ Rust และทำให้ระบบเร็วขึ้นมาก',
+          explanationEn: 'Discord moved from Go to Rust and made their system much faster.',
           difficulty: 1,
           relatedModules: [1],
           timeEstimate: 10,
@@ -193,9 +268,12 @@ fn main() {
           id: 'q1-4',
           type: 'multiple-choice',
           question: 'ฟังก์ชันไหนเป็นจุดเริ่มต้นของโปรแกรม Rust?',
+          questionEn: 'Which function is the starting point of a Rust program?',
           options: ['fn start()', 'fn main()', 'fn run()', 'fn init()'],
+          optionsEn: ['fn start()', 'fn main()', 'fn run()', 'fn init()'],
           correctAnswer: 1,
           explanation: 'ทุกโปรแกรม Rust เริ่มทำงานที่ fn main() เสมอ',
+          explanationEn: 'Every Rust program always starts at fn main().',
           difficulty: 1,
           relatedModules: [1],
           timeEstimate: 8,
@@ -204,8 +282,10 @@ fn main() {
           id: 'q1-5',
           type: 'true-false',
           question: 'Rust ทำงานช้ากว่า Python เพราะต้อง compile ก่อน',
+          questionEn: 'Rust is slower than Python because it needs to compile first',
           correctAnswer: 'false',
           explanation: 'แม้ Rust ต้อง compile ก่อนรัน แต่ผลลัพธ์ที่ได้ทำงานเร็วกว่า Python 10-100 เท่า',
+          explanationEn: 'Even though Rust must compile first, the result runs 10 to 100 times faster than Python.',
           difficulty: 1,
           relatedModules: [1],
           timeEstimate: 10,
@@ -214,26 +294,38 @@ fn main() {
           id: 'q1-6',
           type: 'multiple-choice',
           question: 'println! ใน Rust มีเครื่องหมาย ! เพราะอะไร?',
+          questionEn: 'Why does println! in Rust have an ! mark?',
           options: [
             'เป็นการตะโกน (shout)',
             'เป็น macro ไม่ใช่ function ธรรมดา',
             'เป็น error handling',
             'เป็นการบังคับให้แสดงผล',
           ],
+          optionsEn: [
+            'It is a shout',
+            'It is a macro, not a normal function',
+            'It is error handling',
+            'It forces the output to display',
+          ],
           correctAnswer: 1,
           explanation: 'เครื่องหมาย ! หมายความว่ามันเป็น macro — เราจะเรียนเรื่อง macro เพิ่มเติมในบทหลังๆ',
+          explanationEn: 'The ! mark means it is a macro. We will learn more about macros in later lessons.',
           difficulty: 2,
           relatedModules: [1],
           hints: ['ลองสังเกตว่า function ปกติใน Rust ไม่มี ! ต่อท้าย'],
+          hintsEn: ['Notice that normal functions in Rust do not have ! at the end'],
           timeEstimate: 15,
         },
         {
           id: 'q1-7',
           type: 'ordering',
           question: 'เรียงลำดับภาษาจากเร็วที่สุดไปช้าที่สุด',
+          questionEn: 'Order the languages from fastest to slowest',
           options: ['Python', 'Rust', 'JavaScript', 'C'],
+          optionsEn: ['Python', 'Rust', 'JavaScript', 'C'],
           correctAnswer: 'C,Rust,JavaScript,Python',
           explanation: 'C และ Rust เร็วใกล้เคียงกัน (compile to native) > JavaScript (JIT compiled) > Python (interpreted)',
+          explanationEn: 'C and Rust are about the same speed (compile to native) > JavaScript (JIT compiled) > Python (interpreted)',
           difficulty: 2,
           relatedModules: [1],
           timeEstimate: 20,
@@ -301,6 +393,7 @@ cd my_first_app
 # │   └── main.rs   <- โค้ดหลัก
 # └── .gitignore`,
             explanation: 'cargo new สร้างโปรเจคใหม่พร้อม git repo ให้เลย — สะดวกมาก',
+            explanationEn: 'cargo new creates a new project with a git repo ready. Very convenient!',
           },
           {
             code: `# คำสั่ง cargo ที่ใช้บ่อย
@@ -310,6 +403,7 @@ cargo check          # เช็คว่าโค้ดถูกมั้ย (�
 cargo test           # รัน test
 cargo build --release  # compile แบบ optimized (เร็วสุด)`,
             explanation: 'cargo run ใช้บ่อยสุดตอนเขียนโค้ด — compile แล้วรันให้เลยในคำสั่งเดียว',
+            explanationEn: 'cargo run is used the most when coding. It compiles and runs in one command.',
           },
           {
             code: `# ดู Cargo.toml (ไฟล์ตั้งค่าโปรเจค)
@@ -321,6 +415,7 @@ edition = "2021"
 [dependencies]
 # เพิ่ม library ที่นี่ (เหมือน dependencies ใน package.json)`,
             explanation: 'Cargo.toml เหมือน package.json ของ JavaScript — บอกชื่อโปรเจค เวอร์ชัน และ dependencies',
+            explanationEn: 'Cargo.toml is like package.json in JavaScript. It tells the project name, version, and dependencies.',
           },
         ],
         keyPoints: [
@@ -329,8 +424,44 @@ edition = "2021"
           'cargo new สร้างโปรเจค, cargo run รันโปรแกรม',
           'Cargo.toml เป็นไฟล์ตั้งค่า (เหมือน package.json)',
         ],
+        keyPointsEn: [
+          'Install Rust with rustup',
+          'cargo is a package manager (like npm)',
+          'cargo new creates a project, cargo run runs it',
+          'Cargo.toml is the config file (like package.json)',
+        ],
+        contentEn: `# Installing Rust
+
+## Step 1: Install rustup
+
+rustup is the Rust manager. It is like nvm for Node.js or pyenv for Python.
+
+**Mac/Linux:**
+\`\`\`bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+\`\`\`
+
+**Windows:**
+Download from https://rustup.rs
+
+## Step 2: Check that it worked
+
+\`\`\`bash
+rustc --version    # See Rust compiler version
+cargo --version    # See Cargo (package manager) version
+\`\`\`
+
+## Tools you get
+
+- **rustc** — compiler (turns code into a program)
+- **cargo** — package manager + build tool (like npm for JS)
+- **rustup** — manages Rust versions
+
+Think of cargo as a "butler" for your Rust project. It handles everything for you.`,
         analogy: 'rustup เหมือน App Store ของ Rust — ดาวน์โหลด update ให้อัตโนมัติ / cargo เหมือนเลขาส่วนตัว — สั่ง build, run, test ได้หมด',
+        analogyEn: 'rustup is like the App Store for Rust. It downloads updates for you. cargo is like a personal assistant. It builds, runs, and tests for you.',
         funFact: 'ชื่อ "Cargo" มาจาก Rust crate (ลัง) — crate คือชื่อเรียก package ใน Rust เหมือน crate ไม้ที่ใช้ขนส่งสินค้า!',
+        funFactEn: 'The name "Cargo" comes from Rust crate (a wooden box). Crate is what we call a package in Rust!',
       },
       {
         id: '2-2',
@@ -374,6 +505,7 @@ fn main() {
     println!("อายุ {} ปี", 17);
 }`,
             explanation: 'comment ใน Rust ใช้ // หรือ /* */ เหมือนภาษา C, Java, JavaScript',
+            explanationEn: 'Comments in Rust use // or /* */ just like C, Java, and JavaScript.',
             output: 'สวัสดีชาว Rust!\nฉันชื่อ BM\nอายุ 17 ปี',
           },
           {
@@ -384,6 +516,7 @@ fn main() {
     println!("HP: {hp} / MP: {mp}", hp = 100, mp = 50);
 }`,
             explanation: '{} คือ placeholder — ใส่ค่าอะไรก็ได้เข้าไป คล้าย f-string ของ Python หรือ template literal ของ JS',
+            explanationEn: '{} is a placeholder. You can put any value inside it. It is like f-string in Python or template literal in JS.',
             output: 'ชื่อ: ซอมกิจ\n1 + 2 = 3\nHP: 100 / MP: 50',
           },
           {
@@ -400,6 +533,7 @@ fn main() {
     println!("===================");
 }`,
             explanation: '{:.1} หมายถึงแสดงทศนิยม 1 ตำแหน่ง — Rust มี formatting options เยอะมาก',
+            explanationEn: '{:.1} means show 1 decimal place. Rust has many formatting options.',
             output: '=== Player Info ===\nName: DragonSlayer69\nLevel: 42\nHP: 9001.5\n===================',
           },
         ],
@@ -409,8 +543,41 @@ fn main() {
           'ทุกบรรทัดจบด้วย ; (semicolon)',
           'String ใช้ double quotes " " เท่านั้น',
         ],
+        keyPointsEn: [
+          'fn main() is where the program starts',
+          'println! prints output, {} is a placeholder',
+          'Every line ends with ; (semicolon)',
+          'Strings use double quotes " " only',
+        ],
+        contentEn: `# Hello World — Line by Line
+
+Let us look at our first program in detail:
+
+\`\`\`rust
+fn main() {
+    println!("Hello, world!");
+}
+\`\`\`
+
+## Each part explained:
+
+- \`fn\` — keyword that says "this is a function"
+- \`main\` — the function name (program starting point)
+- \`()\` — parameters (none right now)
+- \`{ }\` — the body of the function
+- \`println!\` — a macro for printing output
+- \`"Hello, world!"\` — a string (text)
+- \`;\` — end of statement (very important! Forget this and you get an error)
+
+## Important rules
+
+1. Every line must end with \`;\` (with some exceptions)
+2. Strings use \`".."\` (double quotes only)
+3. Rust is case-sensitive: \`Main\` is not the same as \`main\``,
         analogy: 'fn main() เหมือน spawn point ในเกม — ทุกครั้งที่เริ่มเกม ตัวละครจะเริ่มที่นี่เสมอ',
+        analogyEn: 'fn main() is like a spawn point in a game. Every time you start the game, your character always starts here.',
         funFact: '"Hello, World!" ถูกใช้ครั้งแรกในหนังสือ "The C Programming Language" ปี 1978 — เก่ากว่าพ่อแม่หลายคนเลย!',
+        funFactEn: '"Hello, World!" was first used in the book "The C Programming Language" in 1978. That is older than many parents!',
       },
     ],
     quiz: {
@@ -419,9 +586,12 @@ fn main() {
           id: 'q2-1',
           type: 'multiple-choice',
           question: 'คำสั่งไหนใช้สร้างโปรเจค Rust ใหม่?',
+          questionEn: 'Which command creates a new Rust project?',
           options: ['rust new myapp', 'cargo new myapp', 'rustup new myapp', 'rustc new myapp'],
+          optionsEn: ['rust new myapp', 'cargo new myapp', 'rustup new myapp', 'rustc new myapp'],
           correctAnswer: 1,
           explanation: 'cargo new ใช้สร้างโปรเจคใหม่ — cargo เป็น build tool/package manager ของ Rust',
+          explanationEn: 'cargo new creates a new project. cargo is the build tool and package manager for Rust.',
           difficulty: 1,
           relatedModules: [2],
           timeEstimate: 8,
@@ -430,9 +600,12 @@ fn main() {
           id: 'q2-2',
           type: 'multiple-choice',
           question: 'ไฟล์ Cargo.toml เปรียบเทียบได้กับอะไรใน JavaScript?',
+          questionEn: 'What is Cargo.toml similar to in JavaScript?',
           options: ['index.js', 'package.json', '.gitignore', 'node_modules'],
+          optionsEn: ['index.js', 'package.json', '.gitignore', 'node_modules'],
           correctAnswer: 1,
           explanation: 'Cargo.toml เก็บข้อมูลโปรเจค + dependencies เหมือน package.json',
+          explanationEn: 'Cargo.toml stores project info and dependencies, just like package.json.',
           difficulty: 1,
           relatedModules: [2, 1],
           timeEstimate: 10,
@@ -441,8 +614,10 @@ fn main() {
           id: 'q2-3',
           type: 'code-completion',
           question: 'เติมโค้ดให้แสดงผล "HP: 100"\n\nfn main() {\n    let hp = 100;\n    println!("HP: ___", hp);\n}',
+          questionEn: 'Fill in the code to display "HP: 100"\n\nfn main() {\n    let hp = 100;\n    println!("HP: ___", hp);\n}',
           correctAnswer: '{}',
           explanation: '{} เป็น placeholder ใน println! สำหรับแทนค่าตัวแปร',
+          explanationEn: '{} is a placeholder in println! that gets replaced with a variable value.',
           difficulty: 1,
           relatedModules: [2],
           timeEstimate: 12,
@@ -451,20 +626,26 @@ fn main() {
           id: 'q2-4',
           type: 'true-false',
           question: 'ใน Rust สามารถใช้ single quotes สำหรับ string ได้ เช่น println!(\'hello\')',
+          questionEn: "In Rust, you can use single quotes for strings like println!('hello')",
           correctAnswer: 'false',
           explanation: "Single quotes ใน Rust ใช้สำหรับ char (ตัวอักษรตัวเดียว) เท่านั้น เช่น 'a' — String ต้องใช้ double quotes",
+          explanationEn: "Single quotes in Rust are only for char (a single character) like 'a'. Strings must use double quotes.",
           difficulty: 2,
           relatedModules: [2],
           hints: ['ลองนึกถึง char vs String — ต่างกันยังไง?'],
+          hintsEn: ['Think about char vs String. How are they different?'],
           timeEstimate: 12,
         },
         {
           id: 'q2-5',
           type: 'multiple-choice',
           question: 'คำสั่งไหน compile + รันโปรแกรม Rust ในคำสั่งเดียว?',
+          questionEn: 'Which command compiles and runs a Rust program in one step?',
           options: ['cargo build', 'cargo run', 'cargo check', 'cargo start'],
+          optionsEn: ['cargo build', 'cargo run', 'cargo check', 'cargo start'],
           correctAnswer: 1,
           explanation: 'cargo run = build + run ในคำสั่งเดียว สะดวกมากตอนพัฒนา',
+          explanationEn: 'cargo run = build + run in one command. Very handy when coding.',
           difficulty: 1,
           relatedModules: [2],
           timeEstimate: 8,
@@ -473,8 +654,10 @@ fn main() {
           id: 'q2-6',
           type: 'code-completion',
           question: 'เติมให้ถูก:\n\n___ main() {\n    println!("Game Start!");\n}',
+          questionEn: 'Fill in the blank:\n\n___ main() {\n    println!("Game Start!");\n}',
           correctAnswer: 'fn',
           explanation: 'fn เป็น keyword สำหรับประกาศ function ใน Rust',
+          explanationEn: 'fn is the keyword for declaring a function in Rust.',
           difficulty: 1,
           relatedModules: [2, 1],
           timeEstimate: 8,
@@ -483,9 +666,12 @@ fn main() {
           id: 'q2-7',
           type: 'ordering',
           question: 'เรียงลำดับขั้นตอนการสร้างโปรแกรม Rust ตั้งแต่เริ่มต้น',
+          questionEn: 'Order the steps to create a Rust program from scratch',
           options: ['cargo run', 'cargo new myapp', 'เขียนโค้ดใน src/main.rs', 'ติดตั้ง rustup'],
+          optionsEn: ['cargo run', 'cargo new myapp', 'Write code in src/main.rs', 'Install rustup'],
           correctAnswer: 'ติดตั้ง rustup,cargo new myapp,เขียนโค้ดใน src/main.rs,cargo run',
           explanation: 'ติดตั้ง > สร้างโปรเจค > เขียนโค้ด > รัน — เป็นลำดับพื้นฐาน',
+          explanationEn: 'Install > Create project > Write code > Run. This is the basic order.',
           difficulty: 1,
           relatedModules: [2],
           timeEstimate: 15,
@@ -548,6 +734,7 @@ Rust ยอมให้ประกาศตัวแปรชื่อเดิ
 }`,
             explanation: 'ตัวแปรปกติ (let) เปลี่ยนค่าไม่ได้ ต้องใส่ mut ถ้าจะเปลี่ยน',
             output: 'ShadowNinja: 150 points',
+            explanationEn: 'Normal variables (let) cannot change. You must add mut if you want to change them.',
           },
           {
             code: `fn main() {
@@ -565,6 +752,7 @@ Rust ยอมให้ประกาศตัวแปรชื่อเดิ
 }`,
             explanation: 'Shadowing ต่างจาก mut ตรงที่สามารถเปลี่ยน type ได้ด้วย — สร้างตัวแปรใหม่ที่บังตัวเก่า',
             output: 'x = 12\nspaces = 3',
+            explanationEn: 'Shadowing is different from mut because it can change the type too. It creates a new variable that hides the old one.',
           },
           {
             code: `fn main() {
@@ -582,6 +770,7 @@ Rust ยอมให้ประกาศตัวแปรชื่อเดิ
 }`,
             explanation: 'const เป็นค่าคงที่แท้ๆ ที่ไม่มีวันเปลี่ยน — ต้องระบุ type และใช้ตัวพิมพ์ใหญ่',
             output: 'Rust Quest - Max HP: 9999',
+            explanationEn: 'const is a true constant that never changes. You must specify the type and use UPPERCASE letters.',
           },
         ],
         keyPoints: [
@@ -590,8 +779,36 @@ Rust ยอมให้ประกาศตัวแปรชื่อเดิ
           'Shadowing คือประกาศ let ชื่อซ้ำ — เปลี่ยน type ได้',
           'const ต้องระบุ type และใช้ SCREAMING_SNAKE_CASE',
         ],
+        keyPointsEn: [
+          'Rust variables are immutable (cannot change) by default',
+          'Add mut to let a variable change its value',
+          'Shadowing means declaring let with the same name again. It can even change the type',
+          'const must have a type and uses SCREAMING_SNAKE_CASE',
+        ],
+        contentEn: `# Variables in Rust
+
+## let — Create a variable
+
+In Rust, variables are **immutable (cannot change)** by default!
+
+Think of it like writing with a pen. Once you write, you cannot erase it.
+
+## mut — Make it changeable
+
+If you want to change a value, you need to say \`mut\` (mutable). It is like writing with a pencil. You can erase it.
+
+## Why does Rust use immutable by default?
+
+Because if variables cannot change, there are fewer bugs and programs are safer.
+Think of it like exam rules. You cannot change your answer after submitting, unless you ask permission first (mut).
+
+## Shadowing — Re-declare a variable with the same name
+
+Rust lets you declare a variable with the same name again. The old one gets "hidden" (shadowed).`,
         analogy: 'let เหมือนเขียนด้วยปากกา (ลบไม่ได้) / let mut เหมือนเขียนด้วยดินสอ (ลบได้) / const เหมือนสักลาย (ถาวร 100%)',
+        analogyEn: 'let is like writing with a pen (cannot erase). let mut is like writing with a pencil (can erase). const is like a tattoo (permanent 100%).',
         funFact: 'Rust เป็นหนึ่งในไม่กี่ภาษาที่ให้ตัวแปรเป็น immutable โดย default — ภาษาอื่นส่วนใหญ่ให้ mutable เป็น default',
+        funFactEn: 'Rust is one of very few languages that makes variables immutable by default. Most other languages make them mutable by default.',
       },
       {
         id: '3-2',
@@ -643,6 +860,7 @@ Rust เป็น **statically typed** — ต้องรู้ type ของ�
 }`,
             explanation: 'Rust มี type inference ที่ฉลาด — ส่วนใหญ่ไม่ต้องเขียน type เอง แต่เขียนได้ถ้าอยากชัดเจน',
             output: 'HP: 100 | MP: 50 | DMG: 25\nGold: 999999999 | Crit: 75%',
+            explanationEn: 'Rust has smart type inference. You usually do not need to write the type yourself, but you can if you want to be clear.',
           },
           {
             code: `fn main() {
@@ -665,6 +883,7 @@ Rust เป็น **statically typed** — ต้องรู้ type ของ�
 }`,
             explanation: 'char ใน Rust รองรับ Unicode เต็มรูปแบบ — ใช้ภาษาไทยหรือ emoji ได้เลย!',
             output: 'true A 🦀 ก\nสวัสดี Rust',
+            explanationEn: 'char in Rust supports full Unicode. You can use Thai characters or emoji!',
           },
           {
             code: `fn main() {
@@ -682,6 +901,7 @@ Rust เป็น **statically typed** — ต้องรู้ type ของ�
     println!("Zeros: {:?}", zeros);
 }`,
             explanation: 'Tuple ผสม type ได้ / Array ต้อง type เดียวกัน ขนาดตายตัว (จะเรียน Vec ที่ยืดหดได้ทีหลัง)',
+            explanationEn: 'Tuples can mix types. Arrays must be the same type with a fixed size. We will learn Vec (resizable) later.',
             output: 'Class: Warrior, Level: 50, Crit: 0.8\nLeader: Warrior\nParty size: 3\nZeros: [0, 0, 0, 0, 0]',
           },
           {
@@ -702,6 +922,7 @@ Rust เป็น **statically typed** — ต้องรู้ type ของ�
 }`,
             explanation: 'Rust เข้มงวดมากเรื่อง type — จะบวก i32 กับ f64 ตรงๆ ไม่ได้ ต้อง cast ก่อน',
             output: '10 + 3.14 = 13.14',
+            explanationEn: 'Rust is very strict about types. You cannot add i32 and f64 directly. You must cast first.',
           },
         ],
         keyPoints: [
@@ -711,8 +932,46 @@ Rust เป็น **statically typed** — ต้องรู้ type ของ�
           'Rust ไม่แปลง type ให้อัตโนมัติ ต้องใช้ as',
           'Tuple ผสม type ได้, Array ต้อง type เดียว + ขนาดคงที่',
         ],
+        keyPointsEn: [
+          'i32 is the default integer, f64 is the default float',
+          'u = unsigned (no negatives), i = signed (can be negative)',
+          'char uses single quotes, String uses double quotes',
+          'Rust does not convert types automatically. You must use as',
+          'Tuples can mix types, Arrays must be the same type with a fixed size',
+        ],
+        contentEn: `# Data Types in Rust
+
+Rust is **statically typed**. Every variable must have a known type at compile time.
+But most of the time, Rust can "guess" the type for you (type inference).
+
+## Number Types
+
+### Integer (whole numbers)
+| Type | Size | Range |
+|------|------|-------|
+| i8 | 8-bit | -128 to 127 |
+| i16 | 16-bit | -32,768 to 32,767 |
+| i32 | 32-bit | About +/- 2 billion |
+| i64 | 64-bit | Very large |
+| u8 | 8-bit | 0 to 255 |
+| u32 | 32-bit | 0 to about 4 billion |
+
+- \`i\` = signed (can be negative), \`u\` = unsigned (no negatives)
+- **i32 is the default** if you do not specify
+
+### Float (decimals)
+- f32 — 32-bit decimal
+- **f64 — 64-bit decimal (default)**
+
+## Others
+- **bool** — true/false
+- **char** — a single character (uses single quotes)
+- **String** — text (owned)
+- **&str** — text (borrowed)`,
         analogy: 'Type system ของ Rust เหมือนกล่องใส่ของ — กล่อง i32 ใส่ได้แค่เลขจำนวนเต็ม กล่อง String ใส่ได้แค่ข้อความ ถ้าจะย้ายของข้ามกล่อง ต้องแปลงให้ตรง type ก่อน',
+        analogyEn: 'The type system in Rust is like labeled boxes. An i32 box can only hold whole numbers. A String box can only hold text. To move things between boxes, you must convert to the right type first.',
         funFact: 'Rust มี type inference ที่ดีมาก — บางทีไม่ต้องเขียน type เลยสักตัว compiler ก็เดาได้หมด!',
+        funFactEn: 'Rust has great type inference. Sometimes you do not need to write any type at all. The compiler can guess everything!',
       },
     ],
     quiz: {
@@ -722,21 +981,26 @@ Rust เป็น **statically typed** — ต้องรู้ type ของ�
           type: 'multiple-choice',
           question: 'ตัวแปรใน Rust เป็นอะไรโดย default?',
           options: ['mutable', 'immutable', 'constant', 'static'],
+          questionEn: 'What are variables in Rust by default?',
+          optionsEn: ['mutable', 'immutable', 'constant', 'static'],
           correctAnswer: 1,
           explanation: 'ตัวแปรใน Rust เป็น immutable (เปลี่ยนค่าไม่ได้) โดย default ต้องใส่ mut ถ้าจะเปลี่ยน',
           difficulty: 1,
           relatedModules: [3],
           timeEstimate: 8,
+          explanationEn: 'Variables in Rust are immutable (cannot change) by default. You must add mut to change them.',
         },
         {
           id: 'q3-2',
           type: 'code-completion',
           question: 'แก้โค้ดให้ทำงานได้:\n\nlet ___ score = 0;\nscore = 100;',
+          questionEn: 'Fix the code to make it work:\n\nlet ___ score = 0;\nscore = 100;',
           correctAnswer: 'mut',
           explanation: 'ต้องใส่ mut เพื่อให้ตัวแปร score เปลี่ยนค่าได้',
           difficulty: 1,
           relatedModules: [3],
           timeEstimate: 10,
+          explanationEn: 'You must add mut so the variable score can change its value.',
         },
         {
           id: 'q3-3',
@@ -748,43 +1012,59 @@ Rust เป็น **statically typed** — ต้องรู้ type ของ�
             'i32 เป็น integer u32 เป็น unsigned float',
             'ไม่ต่างกัน',
           ],
+          questionEn: 'How are i32 and u32 different?',
+          optionsEn: [
+            'Different size (i32 is bigger)',
+            'i32 can store negatives, u32 cannot',
+            'i32 is integer, u32 is unsigned float',
+            'No difference',
+          ],
           correctAnswer: 1,
           explanation: 'i = signed (มีลบ) / u = unsigned (0 ขึ้นไปเท่านั้น) — ทั้งคู่ 32-bit เท่ากัน',
           difficulty: 1,
           relatedModules: [3],
           timeEstimate: 12,
+          explanationEn: 'i = signed (can be negative). u = unsigned (0 and above only). Both are 32-bit.',
         },
         {
           id: 'q3-4',
           type: 'true-false',
           question: "char ใน Rust ใช้ double quotes เช่น let c = \"A\";",
+          questionEn: 'char in Rust uses double quotes like let c = "A";',
           correctAnswer: 'false',
           explanation: "char ใช้ single quotes เช่น 'A' — double quotes สำหรับ string (&str)",
           difficulty: 1,
           relatedModules: [3],
           timeEstimate: 8,
+          explanationEn: "char uses single quotes like 'A'. Double quotes are for strings (&str).",
         },
         {
           id: 'q3-5',
           type: 'multiple-choice',
           question: 'โค้ดนี้ผลลัพธ์คืออะไร?\n\nlet x = 5;\nlet x = x + 1;\nlet x = x * 2;\nprintln!("{}", x);',
           options: ['5', '6', '10', '12'],
+          questionEn: 'What does this code output?\n\nlet x = 5;\nlet x = x + 1;\nlet x = x * 2;\nprintln!("{}", x);',
+          optionsEn: ['5', '6', '10', '12'],
           correctAnswer: 3,
           explanation: 'Shadowing: x = 5 → x = 5+1 = 6 → x = 6*2 = 12',
           difficulty: 2,
           relatedModules: [3],
           hints: ['ลองคำนวณทีละบรรทัด — shadowing คือการสร้างตัวแปรใหม่ทุกครั้ง'],
+          explanationEn: 'Shadowing: x = 5, then x = 5+1 = 6, then x = 6*2 = 12.',
+          hintsEn: ['Calculate line by line. Shadowing creates a new variable each time.'],
           timeEstimate: 15,
         },
         {
           id: 'q3-6',
           type: 'true-false',
           question: 'Rust สามารถบวก i32 กับ f64 ได้ตรงๆ เช่น let x: i32 = 5; let y: f64 = 3.0; let z = x + y;',
+          questionEn: 'Rust can add i32 and f64 directly like let x: i32 = 5; let y: f64 = 3.0; let z = x + y;',
           correctAnswer: 'false',
           explanation: 'Rust ไม่แปลง type ให้อัตโนมัติ — ต้องใช้ as เช่น x as f64 + y',
           difficulty: 2,
           relatedModules: [3],
           timeEstimate: 10,
+          explanationEn: 'Rust does not convert types automatically. You must use as, like x as f64 + y.',
         },
         {
           id: 'q3-7',
@@ -796,22 +1076,34 @@ Rust เป็น **statically typed** — ต้องรู้ type ของ�
             'เป็นสัญลักษณ์บอกว่าจะ panic ถ้าผิด type',
             'ไม่มีความเกี่ยวข้องกับ type system',
           ],
+          questionEn: 'From modules 1-3: Why does println! have an ! and why is it important for the type system?',
+          optionsEn: [
+            'It is a macro that accepts multiple types without generics',
+            'It is a special function that runs faster',
+            'It is a symbol meaning it will panic on wrong type',
+            'It has nothing to do with the type system',
+          ],
           correctAnswer: 0,
           explanation: 'println! เป็น macro ที่ตรวจ type ของ {} ตอน compile time — ทำให้ใส่ i32, f64, String ปนกันใน format string ได้',
           difficulty: 3,
           relatedModules: [1, 2, 3],
           hints: ['ลองคิดว่าถ้า println เป็น function ธรรมดา มันจะรับ argument กี่ตัวและ type อะไร?'],
+          explanationEn: 'println! is a macro that checks the type of {} at compile time. This lets you mix i32, f64, and String in a format string.',
+          hintsEn: ['Think about this: if println were a normal function, how many arguments and what types would it accept?'],
           timeEstimate: 20,
         },
         {
           id: 'q3-8',
           type: 'code-completion',
           question: 'สร้าง array ของ HP ปาร์ตี้ 4 คน ค่าเริ่มต้น 100 ทุกคน:\n\nlet party_hp: [i32; 4] = ___;',
+          questionEn: 'Create an array of HP for 4 party members, all starting at 100:\n\nlet party_hp: [i32; 4] = ___;',
           correctAnswer: '[100; 4]',
           explanation: '[value; count] สร้าง array ที่มีค่า value ซ้ำจำนวน count ตัว',
           difficulty: 2,
           relatedModules: [3],
           hints: ['Rust มี syntax พิเศษสำหรับสร้าง array ซ้ำค่า: [ค่า; จำนวน]'],
+          explanationEn: '[value; count] creates an array with value repeated count times.',
+          hintsEn: ['Rust has a special syntax to create arrays with repeated values: [value; count]'],
           timeEstimate: 15,
         },
       ],
@@ -863,6 +1155,7 @@ fn main() {
     println!("สวัสดี {}! ยินดีต้อนรับสู่ Rust!", name);
 }`,
             explanation: 'read_line ต้องการ &mut String — เพราะมันจะ "เขียน" ข้อมูลลงในตัวแปร name',
+            explanationEn: 'read_line needs &mut String because it will "write" data into the name variable.',
             output: 'ชื่อเล่นอะไร?\n> BM\nสวัสดี BM! ยินดีต้อนรับสู่ Rust!',
           },
           {
@@ -881,6 +1174,7 @@ fn main() {
     println!("โจมตี {} x2 = {} damage!", attack, damage);
 }`,
             explanation: 'parse() แปลง String เป็น type อื่น — Rust จะดูจาก type annotation (: i32) ว่าต้องแปลงเป็นอะไร',
+            explanationEn: 'parse() converts a String to another type. Rust looks at the type annotation (: i32) to know what to convert to.',
             output: 'ใส่พลังโจมตี:\n> 50\nโจมตี 50 x2 = 100 damage!',
           },
           {
@@ -908,6 +1202,7 @@ fn main() {
     println!("==================");
 }`,
             explanation: 'unwrap_or(1) หมายถึง "ถ้าแปลงไม่ได้ ใช้ค่า 1 แทน" — ปลอดภัยกว่า unwrap() เฉยๆ',
+            explanationEn: 'unwrap_or(1) means "if conversion fails, use 1 instead." Safer than just unwrap().',
             output: '=== สร้างตัวละคร ===\nชื่อตัวละคร:\n> Ferris\nLevel (1-99):\n> 42\n\n=== Ferris ===\nLevel: 42\nHP:    4250\n==================',
           },
         ],
@@ -917,8 +1212,27 @@ fn main() {
           'trim() ลบ whitespace/newline ท้ายบรรทัด',
           'unwrap_or(default) ปลอดภัยกว่า unwrap()',
         ],
+        keyPointsEn: [
+          'Use std::io::stdin().read_line() to get input',
+          'Input is always a String. You must parse() to get a number',
+          'trim() removes whitespace and newline at the end',
+          'unwrap_or(default) is safer than unwrap()',
+        ],
+        contentEn: `# stdin — Getting input from the keyboard
+
+Rust uses \`std::io\` for input. It is not as easy as Python (input()) but much safer.
+
+## Steps:
+1. Create an empty String to store input
+2. Call \`stdin().read_line()\`
+3. \`trim()\` to remove the newline at the end
+4. Convert the type if needed (like String to i32)
+
+It is like ordering food: create a plate (String) -> take the order (read_line) -> remove what you do not need (trim) -> serve in the format you want (parse).`,
         analogy: 'read_line เหมือนรับออเดอร์ลูกค้า — ได้มาเป็นกระดาษ (String) ต้องอ่านแปลเป็นสิ่งที่ต้องการ (parse)',
+        analogyEn: 'read_line is like taking a customer order. You get it on paper (String) and must read and convert it into what you need (parse).',
         funFact: 'Rust บังคับให้จัดการ error ทุกครั้ง — แม้แต่ read_line ก็ return Result เพราะอาจเกิด error ได้ (เช่นคอมหน่วยความจำเต็ม)',
+        funFactEn: 'Rust forces you to handle errors every time. Even read_line returns a Result because errors can happen (like running out of memory).',
       },
       {
         id: '4-2',
@@ -954,6 +1268,7 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
         name = name, hp = hp, crit = crit * 100.0);
 }`,
             explanation: 'format specifier อยู่หลัง : ใน {} — ควบคุม alignment, width, precision ได้หมด',
+            explanationEn: 'Format specifiers go after : inside {}. You can control alignment, width, and precision.',
             output: 'HP: 1234\nHP:       1234\nHP: 00001234\nCrit: 56.7%\nFerris has 1234 HP and 57% crit',
           },
           {
@@ -968,6 +1283,7 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
     println!("{:=^40}", "");
 }`,
             explanation: 'ใช้ {:=^40} เพื่อเติม = ทั้งสองข้างให้ครบ 40 ตัวอักษร สร้างกรอบสวยๆ',
+            explanationEn: 'Use {:=^40} to fill both sides with = to make 40 characters total. Creates a nice border.',
             output: '============== SCOREBOARD ==============\nPlayer               Score      Level\n----------------------------------------\nxXDarkLordXx         99999         99\nCuteCat42            85420         87\nRustNewbie            1234          5\n========================================',
           },
           {
@@ -986,6 +1302,7 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
     eprintln!("[DEBUG] Game loaded!");
 }`,
             explanation: '{:?} คือ Debug format — ดูโครงสร้างข้อมูลแบบละเอียด เหมือน console.log ใน JS',
+            explanationEn: '{:?} is the Debug format. It shows data structure details, like console.log in JS.',
             output: 'Party: ["Warrior", "Mage", "Healer"]\nStats: (100, 50, 0.75)\nParty (pretty):\n[\n    "Warrior",\n    "Mage",\n    "Healer",\n]\n[DEBUG] Game loaded!',
           },
         ],
@@ -995,7 +1312,27 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
           'eprintln! แสดงผลไป stderr (ใช้สำหรับ debug)',
           'Named parameters ทำให้ format string อ่านง่ายขึ้น',
         ],
+        keyPointsEn: [
+          'println! uses {} for Display, {:?} for Debug',
+          'Format specifiers: {:.2} decimals, {:>10} right-align, {:0>5} pad with zeros',
+          'eprintln! outputs to stderr (used for debugging)',
+          'Named parameters make format strings easier to read',
+        ],
+        contentEn: `# println! and format! — Output tools
+
+Rust has powerful formatting using \`{}\` as the main placeholder with format specifiers.
+
+## Common format specifiers:
+- \`{}\` — normal output (Display)
+- \`{:?}\` — debug mode (see structure)
+- \`{:#?}\` — pretty debug (formatted nicely)
+- \`{:.2}\` — 2 decimal places
+- \`{:>10}\` — right-align, width 10
+- \`{:<10}\` — left-align, width 10
+- \`{:^10}\` — center, width 10
+- \`{:0>5}\` — pad with zeros to 5 digits`,
         analogy: 'println! เหมือน Instagram filter — ข้อมูลเดียวกัน แต่ใส่ format ต่างกัน ออกมาหน้าตาต่างกัน',
+        analogyEn: 'println! is like an Instagram filter. Same data, different format, different look.',
       },
     ],
     quiz: {
@@ -1004,11 +1341,13 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
           id: 'q4-1',
           type: 'code-completion',
           question: 'เติมโค้ดให้รับ input จากผู้ใช้:\n\nuse std::io;\nlet mut name = String::new();\nio::stdin().___(&mut name).expect("error");',
+          questionEn: 'Fill in the code to get input from the user:\n\nuse std::io;\nlet mut name = String::new();\nio::stdin().___(&mut name).expect("error");',
           correctAnswer: 'read_line',
           explanation: 'read_line อ่านข้อมูลจาก stdin ทีละบรรทัด',
           difficulty: 1,
           relatedModules: [4],
           timeEstimate: 10,
+          explanationEn: 'read_line reads data from stdin one line at a time.',
         },
         {
           id: 'q4-2',
@@ -1020,42 +1359,57 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
             'เพราะ Rust บังคับให้ trim ก่อน parse',
             'ไม่จำเป็นต้อง trim',
           ],
+          questionEn: 'Why do you need trim() after read_line?',
+          optionsEn: [
+            'Because read_line adds spaces at the front',
+            'Because read_line adds \\n (newline) at the end',
+            'Because Rust requires trim before parse',
+            'trim is not necessary',
+          ],
           correctAnswer: 1,
           explanation: 'เมื่อผู้ใช้กด Enter ตัว \\n จะติดมากับ input ด้วย — trim() ลบออก',
           difficulty: 1,
           relatedModules: [4],
           timeEstimate: 10,
+          explanationEn: 'When the user presses Enter, \\n comes with the input. trim() removes it.',
         },
         {
           id: 'q4-3',
           type: 'code-completion',
           question: 'แปลง String เป็น i32:\n\nlet num: i32 = input.trim().___().expect("ไม่ใช่ตัวเลข");',
+          questionEn: 'Convert String to i32:\n\nlet num: i32 = input.trim().___().expect("not a number");',
           correctAnswer: 'parse',
           explanation: 'parse() แปลง String เป็น type ที่ระบุ — Rust ดูจาก type annotation ว่าต้องแปลงเป็นอะไร',
           difficulty: 1,
           relatedModules: [4, 3],
           timeEstimate: 10,
+          explanationEn: 'parse() converts String to the specified type. Rust looks at the type annotation to know what to convert to.',
         },
         {
           id: 'q4-4',
           type: 'multiple-choice',
           question: 'format specifier ไหนแสดงทศนิยม 2 ตำแหน่ง?',
           options: ['{:2}', '{:.2}', '{:#2}', '{:02}'],
+          questionEn: 'Which format specifier shows 2 decimal places?',
+          optionsEn: ['{:2}', '{:.2}', '{:#2}', '{:02}'],
           correctAnswer: 1,
           explanation: '{:.2} = ทศนิยม 2 ตำแหน่ง / {:2} = ความกว้างอย่างน้อย 2 ตัวอักษร',
           difficulty: 2,
           relatedModules: [4],
           timeEstimate: 12,
+          explanationEn: '{:.2} = 2 decimal places. {:2} = minimum width of 2 characters.',
         },
         {
           id: 'q4-5',
           type: 'true-false',
           question: 'read_line() อ่านข้อมูลเข้ามาเป็น type i32 เสมอ',
+          questionEn: 'read_line() always reads data as type i32',
           correctAnswer: 'false',
           explanation: 'read_line() อ่านเข้ามาเป็น String เสมอ — ถ้าจะเป็นตัวเลขต้อง parse() เอง',
           difficulty: 1,
           relatedModules: [4, 3],
           timeEstimate: 8,
+          explanationEn: 'read_line() always reads as String. You must parse() yourself to get a number.',
         },
         {
           id: 'q4-6',
@@ -1067,11 +1421,20 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
             'unwrap_or(0) เร็วกว่า',
             'unwrap() ใช้ค่า 0 แทนถ้า error',
           ],
+          questionEn: 'How is unwrap_or(0) different from unwrap()?',
+          optionsEn: [
+            'No difference',
+            'unwrap_or(0) uses 0 on error / unwrap() will panic',
+            'unwrap_or(0) is faster',
+            'unwrap() uses 0 on error',
+          ],
           correctAnswer: 1,
           explanation: 'unwrap() จะทำให้โปรแกรม crash ถ้า error / unwrap_or(default) จะใช้ค่า default แทน — ปลอดภัยกว่า',
           difficulty: 2,
           relatedModules: [4],
           hints: ['คิดว่า unwrap เหมือนแกะของขวัญ — ถ้าไม่มีของข้างในล่ะ?'],
+          explanationEn: 'unwrap() will crash the program on error. unwrap_or(default) uses the default value instead. Safer.',
+          hintsEn: ['Think of unwrap as opening a gift. What if there is nothing inside?'],
           timeEstimate: 15,
         },
       ],
@@ -1126,6 +1489,7 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
 }`,
             explanation: 'if ใน Rust ไม่ต้องมีวงเล็บรอบเงื่อนไข (แต่ใส่ได้) — สะอาดกว่า C/Java',
             output: 'สถานะ: ใกล้ตาย!',
+            explanationEn: 'if in Rust does not need parentheses around the condition (but you can add them). Cleaner than C/Java.',
           },
           {
             code: `fn main() {
@@ -1152,6 +1516,7 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
 }`,
             explanation: 'if เป็น expression ใน Rust — assign ค่าจาก if ให้ตัวแปรได้เลย (เหมือน ternary ?: ในภาษาอื่น)',
             output: 'Veteran (Lv.25) เข้า dungeon ได้!',
+            explanationEn: 'if is an expression in Rust. You can assign a value from if to a variable (like ternary ?: in other languages).',
           },
           {
             code: `fn main() {
@@ -1171,6 +1536,7 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
     println!("สถานะกระเป๋า: {}", status);
 }`,
             explanation: 'Rust เข้มงวดกว่า JS มาก — เงื่อนไขต้องเป็น bool เท่านั้น 5 ไม่ใช่ true!',
+            explanationEn: 'Rust is much stricter than JS. Conditions must be bool only. 5 is not true!',
             output: 'มีของอยู่ 5 ชิ้น\nสถานะกระเป๋า: ไม่ว่าง',
           },
         ],
@@ -1180,8 +1546,28 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
           'if เป็น expression — ใช้ assign ค่าได้',
           'operators: && (and), || (or), ! (not), == != > < >= <=',
         ],
+        keyPointsEn: [
+          'if in Rust does not need parentheses but must have { }',
+          'Conditions must be bool only (no truthy/falsy)',
+          'if is an expression. You can assign values with it',
+          'Operators: && (and), || (or), ! (not), == != > < >= <=',
+        ],
+        contentEn: `# Conditions in Rust
+
+## if/else — Similar to other languages
+
+In Rust, conditions **do not need parentheses** (unlike C/Java/JS) but must have \`{ }\` always.
+
+## What is different from other languages:
+1. No parentheses around conditions (optional)
+2. Conditions must be \`bool\` only. Rust has no truthy/falsy like JS
+3. if is an **expression**. It can return a value!
+
+It is like choosing a path in an RPG game. Every choice has a clear result.`,
         analogy: 'if/else เหมือน NPC ในเกมที่ให้เลือกตัวเลือก — แต่ใน Rust ทุกตัวเลือกต้องชัดเจน ไม่มี "บางที" แบบ truthy/falsy',
+        analogyEn: 'if/else is like an NPC in a game giving you choices. But in Rust, every choice must be clear. No "maybe" like truthy/falsy.',
         funFact: 'Rust ไม่มี ternary operator (? :) เหมือนภาษาอื่น เพราะ if เป็น expression อยู่แล้ว — ทำหน้าที่เดียวกันได้เลย!',
+        funFactEn: 'Rust does not have a ternary operator (? :) like other languages. Because if is already an expression, it does the same thing!',
       },
       {
         id: '5-2',
@@ -1212,6 +1598,7 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
 }`,
             explanation: 'match เปรียบเทียบค่า weapon กับแต่ละ pattern — ตรงอันไหนก็ใช้ค่านั้น / _ คือ catch-all',
             output: 'sword: 50 damage',
+            explanationEn: 'match compares the weapon value against each pattern. Whichever matches, that value is used. _ is the catch-all.',
           },
           {
             code: `fn main() {
@@ -1239,6 +1626,7 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
     println!("วันที่ {} = {}", day, day_type);
 }`,
             explanation: '..= คือ inclusive range / | คือ "หรือ" — match ใช้กับ range และหลายค่าได้',
+            explanationEn: '..= is an inclusive range. | means "or". match works with ranges and multiple values.',
             output: 'คะแนน 85 = เกรด B\nวันที่ 6 = วันหยุด',
           },
           {
@@ -1259,6 +1647,7 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
     println!("Level {} | Premium: {} => {}", level, is_premium, access);
 }`,
             explanation: 'match กับ tuple ช่วยตรวจหลายเงื่อนไขพร้อมกัน — สะอาดกว่า if/else ซ้อนกัน',
+            explanationEn: 'match with tuples checks multiple conditions at once. Cleaner than nested if/else.',
             output: 'Level 15 | Premium: true => Pro Dungeon + Bonus',
           },
         ],
@@ -1268,8 +1657,25 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
           'match เป็น expression — assign ค่าได้',
           'ใช้ ..= สำหรับ range, | สำหรับ "หรือ"',
         ],
+        keyPointsEn: [
+          'match must be exhaustive (cover every case)',
+          'Use _ as catch-all (like default)',
+          'match is an expression. You can assign values',
+          'Use ..= for ranges, | for "or"',
+        ],
+        contentEn: `# match — switch on steroids
+
+\`match\` in Rust is like switch in other languages, but much more powerful!
+
+## Important rules:
+1. **Must cover every case** (exhaustive). Otherwise it will not compile
+2. Use \`_\` as a "catch-all" (like default in switch)
+3. match is an expression. It can return a value
+4. No need for break like switch (no fall-through)`,
         analogy: 'match เหมือนเครื่องคัดแยกอัตโนมัติที่ไปรษณีย์ — จดหมายเข้ามา ดู pattern แล้วส่งไปถังที่ถูกต้อง ต้องมีถังรับทุกกรณี ไม่งั้นจดหมายหล่นพื้น!',
+        analogyEn: 'match is like an automatic mail sorter at the post office. Mail comes in, it checks the pattern, sends it to the right bin. There must be a bin for every case or mail falls on the floor!',
         funFact: 'Pattern matching ใน Rust ได้แรงบันดาลใจจากภาษา functional อย่าง ML และ Haskell — มันทรงพลังมากจนหลายภาษาเริ่มก็อปไปใช้!',
+        funFactEn: 'Pattern matching in Rust was inspired by functional languages like ML and Haskell. It is so powerful that many languages have started copying it!',
       },
     ],
     quiz: {
@@ -1278,21 +1684,25 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
           id: 'q5-1',
           type: 'true-false',
           question: 'ใน Rust เงื่อนไข if สามารถใช้ตัวเลขได้ เช่น if 1 { ... }',
+          questionEn: 'In Rust, if conditions can use numbers like if 1 { ... }',
           correctAnswer: 'false',
           explanation: 'Rust ไม่มี truthy/falsy — เงื่อนไขต้องเป็น bool เท่านั้น ต้องเขียน if 1 > 0 { ... }',
           difficulty: 1,
           relatedModules: [5, 3],
           timeEstimate: 8,
+          explanationEn: 'Rust has no truthy/falsy. Conditions must be bool only. Write if 1 > 0 { ... }.',
         },
         {
           id: 'q5-2',
           type: 'code-completion',
           question: 'ใช้ if expression assign ค่า:\n\nlet status = ___ hp > 0 { "alive" } else { "dead" };',
+          questionEn: 'Use if expression to assign a value:\n\nlet status = ___ hp > 0 { "alive" } else { "dead" };',
           correctAnswer: 'if',
           explanation: 'if เป็น expression ใน Rust — ใช้ assign ค่าให้ตัวแปรได้เลย',
           difficulty: 1,
           relatedModules: [5],
           timeEstimate: 8,
+          explanationEn: 'if is an expression in Rust. You can assign a value to a variable with it.',
         },
         {
           id: 'q5-3',
@@ -1304,43 +1714,60 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
             'match ใช้ได้เฉพาะกับ integer',
             'match ต้อง break ทุก case',
           ],
+          questionEn: 'How is match different from switch in other languages?',
+          optionsEn: [
+            'match is slower than switch',
+            'match must cover every case (exhaustive)',
+            'match only works with integers',
+            'match needs break for every case',
+          ],
           correctAnswer: 1,
           explanation: 'match ต้อง exhaustive — ครอบคลุมทุกกรณีที่เป็นไปได้ ถ้าไม่ครบ compile ไม่ผ่าน',
           difficulty: 2,
           relatedModules: [5],
           timeEstimate: 12,
+          explanationEn: 'match must be exhaustive. It must cover every possible case. If not complete, it will not compile.',
         },
         {
           id: 'q5-4',
           type: 'multiple-choice',
           question: 'โค้ดนี้ผลลัพธ์คืออะไร?\n\nlet x = 5;\nlet y = match x {\n    1 => 10,\n    5 => 50,\n    _ => 0,\n};\nprintln!("{}", y);',
           options: ['10', '50', '0', 'Error'],
+          questionEn: 'What does this code output?\n\nlet x = 5;\nlet y = match x {\n    1 => 10,\n    5 => 50,\n    _ => 0,\n};\nprintln!("{}", y);',
+          optionsEn: ['10', '50', '0', 'Error'],
           correctAnswer: 1,
           explanation: 'x = 5 ตรงกับ pattern 5 => 50 ดังนั้น y = 50',
           difficulty: 1,
           relatedModules: [5],
           timeEstimate: 10,
+          explanationEn: 'x = 5 matches the pattern 5 => 50 so y = 50.',
         },
         {
           id: 'q5-5',
           type: 'code-completion',
           question: 'ใช้ match กับ range:\n\nlet grade = match score {\n    90___100 => "A",\n    _ => "Other",\n};',
+          questionEn: 'Use match with a range:\n\nlet grade = match score {\n    90___100 => "A",\n    _ => "Other",\n};',
           correctAnswer: '..=',
           explanation: '..= คือ inclusive range ใน match: 90..=100 หมายถึง 90 ถึง 100 (รวม 100)',
           difficulty: 2,
           relatedModules: [5],
           hints: ['Rust ใช้ ..= สำหรับ inclusive range (รวมค่าขอบบน)'],
+          explanationEn: '..= is an inclusive range in match: 90..=100 means 90 to 100 (including 100).',
+          hintsEn: ['Rust uses ..= for inclusive ranges (includes the upper bound)'],
           timeEstimate: 12,
         },
         {
           id: 'q5-6',
           type: 'true-false',
           question: 'if expression ใน Rust ต้องมี else เสมอเมื่อใช้ assign ค่าให้ตัวแปร',
+          questionEn: 'if expression in Rust must always have else when assigning to a variable',
           correctAnswer: 'true',
           explanation: 'ถ้าใช้ if เป็น expression (let x = if ...) ต้องมี else เสมอ เพราะต้องมีค่า return ทุกกรณี',
           difficulty: 2,
           relatedModules: [5, 3],
           hints: ['คิดว่าถ้าไม่มี else แล้ว false case จะ return อะไร?'],
+          explanationEn: 'When using if as an expression (let x = if ...) you must always have else because every case needs a return value.',
+          hintsEn: ['Think about it: if there is no else, what would the false case return?'],
           timeEstimate: 12,
         },
         {
@@ -1353,11 +1780,20 @@ Rust มี formatting ที่ทรงพลังมาก — ใช้ \`{
             'ไม่ได้ใส่ ; หลัง println',
             'ต้องใช้ match แทน if',
           ],
+          questionEn: '(Cumulative) From modules 2-5: What is wrong with this code?\n\nlet mut input = String::new();\nstdin().read_line(&mut input);\nlet score = input.parse::<i32>();\nif score > 90 { println!("A"); }',
+          optionsEn: [
+            'Did not use std::io',
+            'Did not trim() before parse and did not handle Result from parse',
+            'Did not add ; after println',
+            'Must use match instead of if',
+          ],
           correctAnswer: 1,
           explanation: 'parse() ต้อง trim() ก่อน (ลบ \\n) และ parse() return Result ต้อง unwrap/handle ก่อนเทียบกับ 90',
           difficulty: 3,
           relatedModules: [2, 3, 4, 5],
           hints: ['read_line มี \\n ติดมา แล้ว parse() return อะไร?'],
+          explanationEn: 'parse() needs trim() first (to remove \\n) and parse() returns Result which must be unwrapped/handled before comparing with 90.',
+          hintsEn: ['read_line has \\n attached. And what does parse() return?'],
           timeEstimate: 25,
         },
       ],
@@ -1425,6 +1861,7 @@ Rust มี loop 3 แบบ:
     println!("Result: {}", result);
 }`,
             explanation: 'loop วนไปเรื่อยๆ จนกว่าจะ break — break สามารถ return ค่าได้ด้วย!',
+            explanationEn: 'loop keeps going until you break. break can even return a value!',
             output: 'HP: 85\nHP: 70\nHP: 55\nHP: 40\nHP: 25\nHP: 10\nHP: -5\nGame Over!\nResult: 20',
           },
           {
@@ -1452,6 +1889,7 @@ Rust มี loop 3 แบบ:
     }
 }`,
             explanation: 'while วนจนเงื่อนไข false / for .. in วนแต่ละสมาชิก / 1..=5 คือ range 1 ถึง 5 / .rev() กลับลำดับ',
+            explanationEn: 'while loops until the condition is false. for .. in iterates each item. 1..=5 is range 1 to 5. .rev() reverses the order.',
             output: 'วิ่ง! Stamina: 50\nวิ่ง! Stamina: 38\nวิ่ง! Stamina: 26\nวิ่ง! Stamina: 14\nวิ่ง! Stamina: 2\nหมดแรง!\n\n=== Countdown ===\n5...\n4...\n3...\n2...\n1...\nGO!\nได้รับ: Sword\nได้รับ: Shield\nได้รับ: Potion',
           },
           {
@@ -1479,6 +1917,7 @@ Rust มี loop 3 แบบ:
     }
 }`,
             explanation: "break ออกจาก loop / continue ข้ามไปรอบถัดไป / 'outer: label ใช้ break loop ข้างนอกจาก loop ข้างใน",
+            explanationEn: "break exits the loop. continue skips to the next round. 'outer: label lets you break an outer loop from an inner loop.",
             output: '1\n3\n5\n7 — เลขนำโชค! หยุด!\nBreak at (0, 5)',
           },
           {
@@ -1500,6 +1939,7 @@ Rust มี loop 3 แบบ:
     println!();
 }`,
             explanation: 'enumerate() ให้ (index, value) / step_by(n) ข้ามทีละ n — ใช้ iter() กับ array ก่อน enumerate',
+            explanationEn: 'enumerate() gives (index, value). step_by(n) skips by n. Use iter() on arrays before enumerate.',
             output: '1. ลูกอม\n2. ก่อนฤดูฝน\n3. แสนรัก\n0 3 6 9',
           },
         ],
@@ -1510,8 +1950,33 @@ Rust มี loop 3 แบบ:
           "break 'label ใช้ออกจาก nested loop",
           'enumerate() ได้ทั้ง index และ value',
         ],
+        keyPointsEn: [
+          'loop = infinite / while = loop until condition is false / for = loop over a collection',
+          'loop break can return a value',
+          'for i in 0..5 (exclusive) vs 0..=5 (inclusive)',
+          "break 'label exits a nested loop",
+          'enumerate() gives both index and value',
+        ],
+        contentEn: `# Loops in Rust
+
+Rust has 3 types of loops:
+
+## 1. loop — Infinite loop (must break yourself)
+Like a game loop that runs forever until you press exit.
+
+## 2. while — Loop until condition is false
+Like eating at a buffet. Eat until full (condition = not full yet).
+
+## 3. for — Loop over a count or collection
+Like handing out papers to everyone in the room. Go through each person until done.
+
+## break and continue
+- \`break\` — exit the loop immediately
+- \`continue\` — skip this round, go to the next one`,
         analogy: 'loop เหมือนเปิดเพลงซ้ำ repeat 1 — ไม่หยุดจนกดหยุดเอง / while เหมือน repeat จนแบตหมด / for เหมือนเล่น playlist จนครบทุกเพลง',
+        analogyEn: 'loop is like repeat one song. It does not stop until you press stop. while is like repeat until the battery dies. for is like playing a playlist until every song finishes.',
         funFact: 'Rust ไม่มี do-while loop เหมือน C/Java! ถ้าอยากวนอย่างน้อย 1 ครั้ง ใช้ loop { ... if condition { break; } } แทน',
+        funFactEn: 'Rust does not have do-while loop like C/Java! If you want to loop at least once, use loop { ... if condition { break; } } instead.',
       },
     ],
     quiz: {
@@ -1526,53 +1991,71 @@ Rust มี loop 3 แบบ:
             'loop ใช้กับ array เท่านั้น',
             'ไม่ต่างกัน',
           ],
+          questionEn: 'How is loop different from while?',
+          optionsEn: [
+            'loop is faster than while',
+            'loop runs forever until break / while runs until condition is false',
+            'loop only works with arrays',
+            'No difference',
+          ],
           correctAnswer: 1,
           explanation: 'loop ไม่มีเงื่อนไข วนตลอดจนกว่าจะ break / while มีเงื่อนไขตรวจทุกรอบ',
           difficulty: 1,
           relatedModules: [6],
           timeEstimate: 10,
+          explanationEn: 'loop has no condition and runs forever until break. while checks a condition every round.',
         },
         {
           id: 'q6-2',
           type: 'code-completion',
           question: 'วน loop แสดงเลข 1 ถึง 5 (รวม 5):\n\nfor i in 1___5 {\n    println!("{}", i);\n}',
+          questionEn: 'Loop to show numbers 1 to 5 (including 5):\n\nfor i in 1___5 {\n    println!("{}", i);\n}',
           correctAnswer: '..=',
           explanation: '1..=5 คือ inclusive range = 1, 2, 3, 4, 5 / ถ้าใช้ 1..5 จะได้แค่ 1, 2, 3, 4',
           difficulty: 1,
           relatedModules: [6],
           timeEstimate: 10,
+          explanationEn: '1..=5 is an inclusive range = 1, 2, 3, 4, 5. If you use 1..5 you only get 1, 2, 3, 4.',
         },
         {
           id: 'q6-3',
           type: 'multiple-choice',
           question: 'คำสั่งไหนข้ามรอบปัจจุบันไปรอบถัดไปใน loop?',
           options: ['break', 'continue', 'skip', 'next'],
+          questionEn: 'Which command skips the current round to the next one in a loop?',
+          optionsEn: ['break', 'continue', 'skip', 'next'],
           correctAnswer: 1,
           explanation: 'continue ข้ามรอบปัจจุบัน / break ออกจาก loop เลย',
           difficulty: 1,
           relatedModules: [6],
           timeEstimate: 8,
+          explanationEn: 'continue skips the current round. break exits the loop.',
         },
         {
           id: 'q6-4',
           type: 'multiple-choice',
           question: 'โค้ดนี้ result มีค่าเท่าไหร่?\n\nlet mut i = 0;\nlet result = loop {\n    i += 1;\n    if i == 5 { break i * 10; }\n};',
           options: ['5', '10', '50', 'Error'],
+          questionEn: 'What value does result have?\n\nlet mut i = 0;\nlet result = loop {\n    i += 1;\n    if i == 5 { break i * 10; }\n};',
+          optionsEn: ['5', '10', '50', 'Error'],
           correctAnswer: 2,
           explanation: 'loop วนจน i == 5 แล้ว break i * 10 = 50 — loop return ค่าผ่าน break ได้',
           difficulty: 2,
           relatedModules: [6],
           timeEstimate: 15,
+          explanationEn: 'loop runs until i == 5 then break i * 10 = 50. loop can return a value through break.',
         },
         {
           id: 'q6-5',
           type: 'true-false',
           question: 'for i in 0..5 จะวน 5 รอบ (0, 1, 2, 3, 4)',
+          questionEn: 'for i in 0..5 will loop 5 times (0, 1, 2, 3, 4)',
           correctAnswer: 'true',
           explanation: '0..5 คือ exclusive range = 0, 1, 2, 3, 4 (ไม่รวม 5) รวม 5 รอบ',
           difficulty: 1,
           relatedModules: [6],
           timeEstimate: 8,
+          explanationEn: '0..5 is an exclusive range = 0, 1, 2, 3, 4 (not including 5). Total 5 rounds.',
         },
         {
           id: 'q6-6',
@@ -1584,11 +2067,19 @@ Rust มี loop 3 แบบ:
             'while input != "" { ... }',
             'ข้อ 2 และ 3 ถูกทั้งคู่',
           ],
+          questionEn: '(Cumulative) If Rust has no truthy/falsy, how do you check for an empty String in a while loop?',
+          optionsEn: [
+            'while input { ... }',
+            'while !input.is_empty() { ... }',
+            'while input != "" { ... }',
+            'Both options 2 and 3 are correct',
+          ],
           correctAnswer: 3,
           explanation: 'ทั้ง !input.is_empty() และ input != "" ใช้ได้ — สำคัญคือต้องเป็น bool ไม่ใช่ String ตรงๆ',
           difficulty: 2,
           relatedModules: [3, 5, 6],
           timeEstimate: 15,
+          explanationEn: 'Both !input.is_empty() and input != "" work. The key is it must be bool, not String directly.',
         },
       ],
       passingScore: 70,
@@ -1657,6 +2148,7 @@ fn main() {
     show_hp_bar(75, 100);
 }`,
             explanation: 'ไม่มี ; ท้ายบรรทัด = expression = return ค่าอัตโนมัติ ไม่ต้องเขียน return',
+            explanationEn: 'No ; at the end of a line = expression = automatic return value. You do not need to write return.',
             output: 'Damage: 50\n[#######---] 75%',
           },
           {
@@ -1683,6 +2175,7 @@ fn main() {
     println!("{} Lv.{} Crit: {:.0}%", class, level, crit * 100.0);
 }`,
             explanation: 'ระวัง ; ดีๆ — มี ; = statement (ไม่มีค่า) / ไม่มี ; = expression (มีค่า return)!',
+            explanationEn: 'Watch the ; carefully. With ; = statement (no value). Without ; = expression (has a return value)!',
             output: '3 + 7 = 10\nWarrior Lv.50 Crit: 85%',
           },
           {
@@ -1708,6 +2201,7 @@ fn main() {
     level_up_message("Ferris", 9, 10);
 }`,
             explanation: 'ฟังก์ชันทำให้โค้ดอ่านง่าย ใช้ซ้ำได้ — สร้าง helper functions เยอะๆ ดีต่อการ maintain',
+            explanationEn: 'Functions make code easier to read and reuse. Create many helper functions for easier maintenance.',
             output: 'HP (clamped): 100\n=========================\n  Ferris Level Up!\n  9 -> 10\n  HP +100\n=========================',
           },
         ],
@@ -1718,8 +2212,37 @@ fn main() {
           'ไม่มี ; = expression = return อัตโนมัติ',
           'Tuple ใช้ return หลายค่าได้',
         ],
+        keyPointsEn: [
+          'fn name(param: Type) -> ReturnType { ... }',
+          'Function names use snake_case',
+          'You must specify the type of every parameter',
+          'No ; = expression = automatic return',
+          'Tuples can return multiple values',
+        ],
+        contentEn: `# Functions in Rust
+
+## Basic syntax:
+\`\`\`rust
+fn function_name(param: Type) -> ReturnType {
+    // body
+}
+\`\`\`
+
+## Important rules:
+1. Function names use **snake_case** (lowercase + underscore)
+2. **Must specify the type** of every parameter
+3. Return type uses \`->\`
+4. No return type = returns unit type \`()\` (like void)
+5. **The last line without ;** is automatically the return value!
+
+## Expression vs Statement
+- **Expression** — has a return value (like 5 + 3, if x > 0 { 1 } else { 0 })
+- **Statement** — no return value (like let x = 5;)
+- A line without \`;\` = expression = automatic return`,
         analogy: 'ฟังก์ชันเหมือนสูตรอาหาร — บอกวัตถุดิบที่ต้องใช้ (parameters) วิธีทำ (body) และได้อาหารออกมา (return value)',
+        analogyEn: 'Functions are like recipes. They list ingredients needed (parameters), cooking steps (body), and the dish you get (return value).',
         funFact: 'Rust ไม่มี function overloading (ฟังก์ชันชื่อเดียวกัน parameter ต่างกัน) เหมือน Java/C++ — ใช้ generics หรือ trait แทน!',
+        funFactEn: 'Rust does not have function overloading (same name, different parameters) like Java/C++. Use generics or traits instead!',
       },
     ],
     quiz: {
@@ -1728,21 +2251,26 @@ fn main() {
           id: 'q7-1',
           type: 'code-completion',
           question: 'เติมให้ฟังก์ชัน return ค่า:\n\nfn double(x: i32) -> i32 {\n    x ___ 2\n}',
+          questionEn: 'Fill in to make the function return a value:\n\nfn double(x: i32) -> i32 {\n    x ___ 2\n}',
           correctAnswer: '*',
           explanation: 'x * 2 ไม่มี ; ท้ายบรรทัด = expression = return x * 2 อัตโนมัติ',
           difficulty: 1,
           relatedModules: [7],
           timeEstimate: 8,
+          explanationEn: 'x * 2 has no ; at the end = expression = automatically returns x * 2.',
         },
         {
           id: 'q7-2',
           type: 'true-false',
           question: 'ฟังก์ชันนี้ compile ได้:\n\nfn greet(name: &str) -> String {\n    format!("Hello {}", name);\n}',
+          questionEn: 'This function compiles successfully:\n\nfn greet(name: &str) -> String {\n    format!("Hello {}", name);\n}',
           correctAnswer: 'false',
           explanation: 'มี ; ท้าย format! ทำให้เป็น statement (return ()) แต่ฟังก์ชันบอกว่า return String — ลบ ; ออกถึงจะ compile ได้',
           difficulty: 2,
           relatedModules: [7],
           hints: ['สังเกต ; ท้ายบรรทัด — มันเปลี่ยน expression เป็น statement'],
+          explanationEn: 'The ; after format! makes it a statement (returns ()) but the function says it returns String. Remove ; to compile.',
+          hintsEn: ['Notice the ; at the end. It changes an expression into a statement.'],
           timeEstimate: 15,
         },
         {
@@ -1750,43 +2278,54 @@ fn main() {
           type: 'multiple-choice',
           question: 'Rust ตั้งชื่อฟังก์ชันแบบไหน?',
           options: ['camelCase', 'PascalCase', 'snake_case', 'SCREAMING_CASE'],
+          questionEn: 'What naming convention does Rust use for functions?',
+          optionsEn: ['camelCase', 'PascalCase', 'snake_case', 'SCREAMING_CASE'],
           correctAnswer: 2,
           explanation: 'ฟังก์ชันและตัวแปรใช้ snake_case / Struct/Enum ใช้ PascalCase / Constant ใช้ SCREAMING_CASE',
           difficulty: 1,
           relatedModules: [7, 3],
           timeEstimate: 8,
+          explanationEn: 'Functions and variables use snake_case. Structs/Enums use PascalCase. Constants use SCREAMING_CASE.',
         },
         {
           id: 'q7-4',
           type: 'multiple-choice',
           question: 'ฟังก์ชันที่ไม่มี -> ReturnType จะ return อะไร?',
           options: ['null', 'undefined', 'unit type ()', '0'],
+          questionEn: 'What does a function without -> ReturnType return?',
+          optionsEn: ['null', 'undefined', 'unit type ()', '0'],
           correctAnswer: 2,
           explanation: 'ฟังก์ชันที่ไม่ระบุ return type จะ return () (unit type) — เหมือน void ในภาษาอื่น',
           difficulty: 2,
           relatedModules: [7],
           timeEstimate: 10,
+          explanationEn: 'A function without a return type returns () (unit type), like void in other languages.',
         },
         {
           id: 'q7-5',
           type: 'code-completion',
           question: 'Destructure tuple จากฟังก์ชัน:\n\nfn stats() -> (i32, i32) { (100, 50) }\n\nlet (hp, ___) = stats();',
+          questionEn: 'Destructure tuple from a function:\n\nfn stats() -> (i32, i32) { (100, 50) }\n\nlet (hp, ___) = stats();',
           correctAnswer: 'mp',
           explanation: 'Destructuring tuple ใช้ let (a, b) = tuple — ตั้งชื่ออะไรก็ได้',
           difficulty: 1,
           relatedModules: [7, 3],
           timeEstimate: 10,
+          explanationEn: 'Destructuring a tuple uses let (a, b) = tuple. You can name them anything.',
         },
         {
           id: 'q7-6',
           type: 'multiple-choice',
           question: '(สะสม) เมื่อเขียน for i in 0..5 { ... } ตัว i มี type อะไร?',
           options: ['i32', 'u32', 'usize', 'Rust เดาให้ตาม context'],
+          questionEn: '(Cumulative) When you write for i in 0..5 { ... }, what type is i?',
+          optionsEn: ['i32', 'u32', 'usize', 'Rust infers based on context'],
           correctAnswer: 3,
           explanation: 'Rust ใช้ type inference — ถ้าใช้ i กับ i32 จะเป็น i32 ถ้าใช้เป็น index จะเป็น usize',
           difficulty: 2,
           relatedModules: [3, 6, 7],
           timeEstimate: 15,
+          explanationEn: 'Rust uses type inference. If i is used with i32 it becomes i32. If used as an index it becomes usize.',
         },
       ],
       passingScore: 70,
@@ -1844,6 +2383,7 @@ Ownership เป็นแนวคิดที่ทำให้ Rust ปลอ�
     println!("{}", s2);    // OK! s2 เป็นเจ้าของ
 }`,
             explanation: 'i32 อยู่บน stack = copy ได้ / String อยู่บน heap = move เจ้าของ (ตัวเก่าใช้ไม่ได้)',
+            explanationEn: 'i32 lives on the stack = can copy. String lives on the heap = moves ownership (the old one cannot be used).',
             output: 'x=42, y=42\nhello',
           },
           {
@@ -1865,6 +2405,7 @@ fn main() {
     println!("num ยังอยู่: {}", num);  // OK! เป็น copy
 }`,
             explanation: 'ส่ง String เข้าฟังก์ชัน = move ownership / ส่ง i32 = copy (ตัวเดิมยังใช้ได้)',
+            explanationEn: 'Passing String to a function = move ownership. Passing i32 = copy (original still works).',
             output: 'ฉันได้รับ: สวัสดี\nก็อปปี้: 42\nnum ยังอยู่: 42',
           },
           {
@@ -1885,6 +2426,7 @@ fn give_back(s: String) -> String {
     s  // return ownership กลับ
 }`,
             explanation: 'clone() สร้าง deep copy ของ heap data — ใช้เมื่อจำเป็นต้องเก็บตัวเดิมไว้ (แต่ต้อง borrow จะดีกว่า)',
+            explanationEn: 'clone() creates a deep copy of heap data. Use when you need to keep the original (but borrowing is usually better).',
             output: 's1: Dragon Slayer\ns2: Dragon Slayer\nถือไว้ก่อน... Magic Sword\nได้คืน: Magic Sword',
           },
         ],
@@ -1895,8 +2437,36 @@ fn give_back(s: String) -> String {
           'clone() สร้างสำเนาจริงๆ แต่ช้ากว่า (ใช้เท่าที่จำเป็น)',
           'เมื่อ owner out of scope ค่าจะถูกทำลายอัตโนมัติ',
         ],
+        keyPointsEn: [
+          'Every value has one owner. After move, the original cannot be used',
+          'Stack types (i32, bool, char) = automatic copy',
+          'Heap types (String, Vec) = move ownership',
+          'clone() creates a real copy but is slower (use only when needed)',
+          'When the owner goes out of scope, the value is automatically destroyed',
+        ],
+        contentEn: `# Ownership — The Heart of Rust
+
+Ownership is the concept that makes Rust safe without a garbage collector.
+
+## 3 Rules:
+1. **Every value has only one owner**
+2. **When the owner goes away (out of scope), the value is destroyed**
+3. **At any time, there can be only one owner**
+
+## Think of it this way:
+- Every value is a "real thing," not a "copy"
+- If you hand your phone to a friend, you no longer have it (move)
+- This is different from JS/Python where references are copied freely
+
+## Stack vs Heap
+- **Stack**: Fast, fixed size (i32, bool, char, tuples)
+- **Heap**: Slower, flexible size (String, Vec)
+
+Stack data is **copied** automatically. Heap data is **moved**.`,
         analogy: 'Ownership เหมือนกฎใน Minecraft — ไอเทมแต่ละชิ้นอยู่ใน inventory ได้แค่คนเดียว / ถ้าโยนให้เพื่อน มันก็หายจาก inventory เรา / clone เหมือน copy item ด้วย creative mode',
+        analogyEn: 'Ownership is like a Minecraft rule. Each item can only be in one inventory. If you throw it to a friend, it disappears from yours. clone is like copying an item in creative mode.',
         funFact: 'ระบบ Ownership ทำให้ Rust ไม่ต้องมี garbage collector แต่ยังปลอดภัยเท่า Java — เป็น zero-cost abstraction จริงๆ!',
+        funFactEn: 'The ownership system lets Rust skip the garbage collector while being as safe as Java. A true zero-cost abstraction!',
       },
     ],
     quiz: {
@@ -1911,21 +2481,31 @@ fn give_back(s: String) -> String {
             'owner ไม่สำคัญ Rust จัดการเอง',
             'ค่าทุกตัวถูกทำลายเมื่อโปรแกรมจบ',
           ],
+          questionEn: 'Which ownership rule is correct?',
+          optionsEn: [
+            'A value can have multiple owners',
+            'A value can only have one owner',
+            'Ownership does not matter, Rust handles it',
+            'All values are destroyed when the program ends',
+          ],
           correctAnswer: 1,
           explanation: 'กฎสำคัญ: ทุกค่ามี owner ได้แค่คนเดียว ณ เวลาใดเวลาหนึ่ง',
           difficulty: 1,
           relatedModules: [8],
           timeEstimate: 8,
+          explanationEn: 'Key rule: every value can only have one owner at any given time.',
         },
         {
           id: 'q8-2',
           type: 'true-false',
           question: 'โค้ดนี้ compile ได้:\nlet s1 = String::from("hi");\nlet s2 = s1;\nprintln!("{}", s1);',
+          questionEn: 'This code compiles:\nlet s1 = String::from("hi");\nlet s2 = s1;\nprintln!("{}", s1);',
           correctAnswer: 'false',
           explanation: 's1 ถูก move ไป s2 แล้ว — ใช้ s1 อีกไม่ได้ (ownership ย้ายไปแล้ว)',
           difficulty: 1,
           relatedModules: [8],
           timeEstimate: 10,
+          explanationEn: 's1 was moved to s2. You cannot use s1 anymore (ownership was transferred).',
         },
         {
           id: 'q8-3',
@@ -1937,31 +2517,43 @@ fn give_back(s: String) -> String {
             'i32 เป็น primitive type ไม่มี ownership',
             'Bug ของ Rust',
           ],
+          questionEn: 'Why can i32 be assigned to another variable and the original still works, but String cannot?',
+          optionsEn: [
+            'i32 uses reference counting',
+            'i32 lives on the stack so it copies automatically / String lives on the heap so it moves',
+            'i32 is a primitive type without ownership',
+            'It is a Rust bug',
+          ],
           correctAnswer: 1,
           explanation: 'Stack types (i32, bool, char) implement Copy trait จึง copy อัตโนมัติ / Heap types ต้อง move หรือ clone',
           difficulty: 2,
           relatedModules: [8, 3],
           timeEstimate: 15,
+          explanationEn: 'Stack types (i32, bool, char) implement the Copy trait so they copy automatically. Heap types must move or clone.',
         },
         {
           id: 'q8-4',
           type: 'code-completion',
           question: 'ทำให้โค้ดนี้ compile ได้โดยไม่ move:\nlet s1 = String::from("hi");\nlet s2 = s1.___();\nprintln!("{} {}", s1, s2);',
+          questionEn: 'Make this code compile without moving:\nlet s1 = String::from("hi");\nlet s2 = s1.___();\nprintln!("{} {}", s1, s2);',
           correctAnswer: 'clone',
           explanation: 'clone() สร้าง deep copy ทำให้ s1 ยังอยู่ — s2 เป็นสำเนาใหม่',
           difficulty: 1,
           relatedModules: [8],
           timeEstimate: 10,
+          explanationEn: 'clone() creates a deep copy so s1 still exists. s2 is a new copy.',
         },
         {
           id: 'q8-5',
           type: 'true-false',
           question: 'ส่ง String เข้าฟังก์ชันเท่ากับ move ownership ไปให้ฟังก์ชันนั้น',
+          questionEn: 'Passing a String to a function is the same as moving ownership to that function',
           correctAnswer: 'true',
           explanation: 'ส่ง String เข้าฟังก์ชัน = move ownership ตัวเดิมใช้ไม่ได้แล้ว (เว้นแต่จะ return กลับ)',
           difficulty: 1,
           relatedModules: [8, 7],
           timeEstimate: 8,
+          explanationEn: 'Passing String to a function = move ownership. The original cannot be used anymore (unless returned back).',
         },
         {
           id: 'q8-6',
@@ -1973,11 +2565,19 @@ fn give_back(s: String) -> String {
             'เพราะ Rust ปล่อยให้ memory leak',
             'เพราะ Rust ใช้ reference counting แทน',
           ],
+          questionEn: '(Cumulative) Why does Rust not have a garbage collector?',
+          optionsEn: [
+            'Because Rust has no heap',
+            'Because the ownership system knows when data will be destroyed at compile time',
+            'Because Rust allows memory leaks',
+            'Because Rust uses reference counting instead',
+          ],
           correctAnswer: 1,
           explanation: 'Ownership + Scope ทำให้ compiler รู้ว่า memory จะถูก free เมื่อไหร่ — ไม่ต้องมี GC วิ่งตามเก็บ',
           difficulty: 2,
           relatedModules: [1, 8],
           timeEstimate: 15,
+          explanationEn: 'Ownership + Scope lets the compiler know when memory will be freed. No GC needed to chase after it.',
         },
       ],
       passingScore: 70,
@@ -2028,6 +2628,7 @@ fn main() {
     println!("ยังใช้ได้: {}", player);  // OK! ไม่ได้ move
 }`,
             explanation: '& คือ borrow — ส่ง reference แทนการ move ownership ทำให้ตัวเดิมยังใช้ได้',
+            explanationEn: '& is borrow. Send a reference instead of moving ownership. The original can still be used.',
             output: 'ชื่อ: ShadowBlade\nยังใช้ได้: ShadowBlade',
           },
           {
@@ -2050,6 +2651,7 @@ fn main() {
     // let r4 = &mut hero;  // ERROR!
 }`,
             explanation: '&mut ยืมแก้ไข — ได้แค่ตัวเดียว / ห้ามมี & กับ &mut พร้อมกัน (ป้องกัน data race)',
+            explanationEn: '&mut borrows for editing. Only one allowed. You cannot have & and &mut at the same time (prevents data race).',
             output: 'Ferris the Brave\nFerris the Brave, Ferris the Brave',
           },
           {
@@ -2074,6 +2676,7 @@ fn main() {
     println!("Bag: {:?}", bag);
 }`,
             explanation: 'ส่ง &Vec อ่านอย่างเดียว / ส่ง &mut Vec ถ้าจะแก้ — ออกแบบให้ชัดเจนว่าฟังก์ชันไหนแก้ข้อมูล',
+            explanationEn: 'Pass &Vec to read only. Pass &mut Vec to modify. This makes it clear which functions change data.',
             output: 'มี 2 ชิ้น\nมี 3 ชิ้น\nBag: ["Sword", "Shield", "Potion"]',
           },
         ],
@@ -2083,8 +2686,31 @@ fn main() {
           'borrow ไม่ย้าย ownership — ตัวเดิมยังใช้ได้',
           'ฟังก์ชันที่รับ &T จะแก้ข้อมูลไม่ได้ ปลอดภัย',
         ],
+        keyPointsEn: [
+          '& = shared reference (borrow to read) / &mut = mutable reference (borrow to edit)',
+          'Many & at once OR one &mut, but not both at the same time',
+          'Borrowing does not move ownership. The original still works',
+          'Functions that take &T cannot modify data. Safe.',
+        ],
+        contentEn: `# Borrowing — Borrow without taking
+
+Instead of moving ownership (taking it away), you can "borrow" it.
+
+## 2 types:
+1. **&T** — shared reference (borrow to read). Many can borrow at once
+2. **&mut T** — mutable reference (borrow to edit). Only one at a time
+
+## Borrowing rules:
+- At any time: **many &T** or **one &mut T** (never both)
+- References must live longer than the data they borrow
+
+Like borrowing a book from the library:
+- Read only (&) = anyone can read at the same time
+- Borrow to write (&mut) = only one person, otherwise they overwrite each other`,
         analogy: '& เหมือนดูเมนูอาหารบนโต๊ะ — ดูพร้อมกันหลายคนได้ / &mut เหมือนเขียนบนกระดาน — เขียนได้ทีละคน ไม่งั้นเละ',
+        analogyEn: '& is like looking at a restaurant menu on the table. Many people can look at once. &mut is like writing on a whiteboard. Only one person at a time, or it gets messy.',
         funFact: 'กฎ Borrowing ป้องกัน data race ตั้งแต่ตอน compile — ภาษาอื่นต้องรอ crash ตอน runtime ถึงจะรู้!',
+        funFactEn: 'Borrowing rules prevent data races at compile time. Other languages must wait for a runtime crash to find out!',
       },
     ],
     quiz: {
@@ -2099,31 +2725,43 @@ fn main() {
             '& ใช้กับ Stack / &mut ใช้กับ Heap',
             'ไม่ต่างกัน',
           ],
+          questionEn: 'How are & and &mut different?',
+          optionsEn: [
+            '& is faster than &mut',
+            '& is read only / &mut can read and modify',
+            '& is for Stack / &mut is for Heap',
+            'No difference',
+          ],
           correctAnswer: 1,
           explanation: '& = shared reference (อ่านอย่างเดียว) / &mut = mutable reference (อ่าน+แก้ไข)',
           difficulty: 1,
           relatedModules: [9],
           timeEstimate: 8,
+          explanationEn: '& = shared reference (read only). &mut = mutable reference (read and modify).',
         },
         {
           id: 'q9-2',
           type: 'true-false',
           question: 'สามารถมี &String และ &mut String ชี้ไปที่ข้อมูลเดียวกันพร้อมกันได้',
+          questionEn: 'You can have &String and &mut String pointing to the same data at the same time',
           correctAnswer: 'false',
           explanation: 'กฎ Borrowing: ณ เวลาใดเวลาหนึ่ง มีได้แค่ หลาย & หรือ 1 &mut ไม่มีทั้งสองพร้อมกัน',
           difficulty: 2,
           relatedModules: [9],
           timeEstimate: 10,
+          explanationEn: 'Borrowing rule: At any given time, you can have many & or one &mut, but never both.',
         },
         {
           id: 'q9-3',
           type: 'code-completion',
           question: 'เติมให้ฟังก์ชันรับ borrow แทน move:\n\nfn greet(name: ___String) {\n    println!("Hi {}", name);\n}',
+          questionEn: 'Fill in to make the function borrow instead of move:\n\nfn greet(name: ___String) {\n    println!("Hi {}", name);\n}',
           correctAnswer: '&',
           explanation: '& ก่อน type หมายถึง borrow (ยืมมาอ่าน) — ไม่ move ownership',
           difficulty: 1,
           relatedModules: [9, 7],
           timeEstimate: 8,
+          explanationEn: '& before the type means borrow (read only). Does not move ownership.',
         },
         {
           id: 'q9-4',
@@ -2135,22 +2773,33 @@ fn main() {
             'i32 ใช้ reference counting',
             'i32 อยู่บน heap เลยไม่ move',
           ],
+          questionEn: '(Cumulative) Why does i32 not need borrowing and the original still works?',
+          optionsEn: [
+            'i32 has no ownership',
+            'i32 implements Copy trait so it copies automatically on assign',
+            'i32 uses reference counting',
+            'i32 lives on heap so it does not move',
+          ],
           correctAnswer: 1,
           explanation: 'Types ที่ implement Copy trait (i32, bool, char) จะ copy อัตโนมัติ ไม่ต้อง borrow',
           difficulty: 2,
           relatedModules: [3, 8, 9],
           hints: ['ย้อนดูเรื่อง Stack vs Heap จากโมดูล 8'],
+          explanationEn: 'Types that implement the Copy trait (i32, bool, char) copy automatically. No borrowing needed.',
+          hintsEn: ['Review Stack vs Heap from module 8.'],
           timeEstimate: 15,
         },
         {
           id: 'q9-5',
           type: 'true-false',
           question: 'Borrowing ป้องกัน data race ได้ตั้งแต่ตอน compile',
+          questionEn: 'Borrowing prevents data races at compile time',
           correctAnswer: 'true',
           explanation: 'กฎ borrowing ทำให้ compiler ตรวจจับ data race ตอน compile — ไม่ต้องรอ runtime',
           difficulty: 1,
           relatedModules: [9, 1],
           timeEstimate: 8,
+          explanationEn: 'Borrowing rules let the compiler catch data races at compile time. No waiting for runtime.',
         },
       ],
       passingScore: 70,
@@ -2213,6 +2862,7 @@ fn main() {
     println!("{} {} {}", s, s2, r);
 }`,
             explanation: '&str เหมือนป้ายบอกทาง (ชี้ไปที่ข้อความ) / String เหมือนกระดาษที่เราเป็นเจ้าของ (เขียนเพิ่มได้)',
+            explanationEn: '&str is like a road sign (points to text). String is like paper you own (you can write more on it).',
             output: 'สวัสดี Ferris the Crab\nhello hi hello',
           },
           {
@@ -2239,6 +2889,7 @@ fn main() {
     println!("upper: {}", msg.to_uppercase());
 }`,
             explanation: 'ฟังก์ชันที่รับ &str ยืดหยุ่นกว่า — รับทั้ง String (ผ่าน &) และ &str ได้',
+            explanationEn: 'Functions that take &str are more flexible. They accept both String (through &) and &str.',
             output: 'Hello, BM!\nHello, Nat!\nRust is fun\nlength: 11\nempty: false\ncontains \'fun\': true\nupper: RUST IS FUN',
           },
           {
@@ -2265,6 +2916,7 @@ fn main() {
     println!("{}", z);
 }`,
             explanation: 'format! สร้าง String ใหม่โดยไม่ move อะไร — ปลอดภัยกว่าใช้ + / ใช้ + แล้วตัวซ้ายจะถูก move',
+            explanationEn: 'format! creates a new String without moving anything. Safer than +. Using + moves the left side.',
             output: 'Dark Knight Lv.99\nHello World\nHello World',
           },
         ],
@@ -2275,8 +2927,38 @@ fn main() {
           'format! ดีกว่า + สำหรับ concatenation (ไม่ move)',
           '.to_string() หรือ String::from() แปลง &str -> String',
         ],
+        keyPointsEn: [
+          'String = owned, editable, heap / &str = borrowed, read-only',
+          'Function parameters should use &str (more flexible)',
+          'Struct fields should use String (owns the data)',
+          'format! is better than + for concatenation (no move)',
+          '.to_string() or String::from() converts &str -> String',
+        ],
+        contentEn: `# String vs &str
+
+This is one of the most confusing things for Rust beginners!
+
+## String (owned string)
+- Lives on the **heap**
+- **Can be changed** (if mut)
+- **Owns the data**
+- Size can grow and shrink
+
+## &str (string slice)
+- May live on stack, heap, or binary
+- **Read only** (look but do not touch)
+- Just a "view" of data
+- Fixed size
+
+## Simple rules:
+- \`"hello"\` = &str (string literal)
+- \`String::from("hello")\` = String
+- Function parameters: use **&str** (more flexible)
+- Struct fields: use **String** (owns the data)`,
         analogy: 'String เหมือนสมุดโน้ตของเราเอง — เขียนเพิ่มได้ ลบได้ / &str เหมือนอ่านสมุดโน้ตคนอื่น — ดูได้แต่แก้ไม่ได้',
+        analogyEn: 'String is like your own notebook. You can write and erase. &str is like reading someone else\'s notebook. You can look but cannot change it.',
         funFact: 'String ใน Rust เป็น UTF-8 เสมอ — ภาษาไทย emoji ใส่ได้หมด! แต่ระวัง: "ก".len() = 3 ไม่ใช่ 1 เพราะนับเป็น bytes',
+        funFactEn: 'String in Rust is always UTF-8. Thai characters and emoji all work! But be careful: "ก".len() = 3 not 1, because it counts bytes.',
       },
     ],
     quiz: {
@@ -2286,11 +2968,14 @@ fn main() {
           type: 'multiple-choice',
           question: '"hello" มี type อะไร?',
           options: ['String', '&str', 'str', 'char'],
+          questionEn: 'What type is "hello"?',
+          optionsEn: ['String', '&str', 'str', 'char'],
           correctAnswer: 1,
           explanation: 'String literal "hello" มี type เป็น &str (string slice) ไม่ใช่ String',
           difficulty: 1,
           relatedModules: [10],
           timeEstimate: 8,
+          explanationEn: 'String literal "hello" has the type &str (string slice), not String.',
         },
         {
           id: 'q10-2',
@@ -2302,42 +2987,58 @@ fn main() {
             '&str (ยืดหยุ่นกว่า รับทั้ง String และ &str)',
             '&String',
           ],
+          questionEn: 'What type should function parameters use for text?',
+          optionsEn: [
+            'Always String',
+            'Always &str',
+            '&str (more flexible, accepts both String and &str)',
+            '&String',
+          ],
           correctAnswer: 2,
           explanation: 'ใช้ &str เป็น parameter เพราะรับทั้ง &String และ &str ได้ — เป็น Rust idiom',
           difficulty: 2,
           relatedModules: [10, 9],
           timeEstimate: 12,
+          explanationEn: 'Use &str as a parameter because it accepts both &String and &str. This is a Rust idiom.',
         },
         {
           id: 'q10-3',
           type: 'code-completion',
           question: 'แปลง &str เป็น String:\n\nlet s: String = "hello".___();',
+          questionEn: 'Convert &str to String:\n\nlet s: String = "hello".___();',
           correctAnswer: 'to_string',
           explanation: '.to_string() แปลง &str เป็น String / อีกวิธีคือ String::from("hello")',
           difficulty: 1,
           relatedModules: [10],
           timeEstimate: 8,
+          explanationEn: '.to_string() converts &str to String. Another way is String::from("hello").',
         },
         {
           id: 'q10-4',
           type: 'true-false',
           question: 'format!("{}{}", a, b) จะ move ตัวแปร a และ b',
+          questionEn: 'format!("{}{}", a, b) will move variables a and b',
           correctAnswer: 'false',
           explanation: 'format! ไม่ move ตัวแปร — มันแค่ borrow มาสร้าง String ใหม่',
           difficulty: 2,
           relatedModules: [10, 8, 9],
           timeEstimate: 10,
+          explanationEn: 'format! does not move variables. It only borrows them to create a new String.',
         },
         {
           id: 'q10-5',
           type: 'multiple-choice',
           question: '(สะสม) "ก".len() ใน Rust ได้ค่าอะไร?',
           options: ['1', '2', '3', 'Error'],
+          questionEn: '(Cumulative) What does "ก".len() return in Rust?',
+          optionsEn: ['1', '2', '3', 'Error'],
           correctAnswer: 2,
           explanation: 'Rust String เป็น UTF-8 — ตัวอักษรไทย "ก" ใช้ 3 bytes ดังนั้น len() = 3',
           difficulty: 3,
           relatedModules: [3, 10],
           hints: ['len() นับ bytes ไม่ใช่ characters — UTF-8 ภาษาไทยใช้กี่ bytes?'],
+          explanationEn: 'Rust String is UTF-8. Thai character "ก" uses 3 bytes so len() = 3.',
+          hintsEn: ['len() counts bytes not characters. How many bytes does UTF-8 Thai use?'],
           timeEstimate: 15,
         },
       ],
@@ -2413,6 +3114,7 @@ fn main() {
     println!("{} Lv.{}", player3.name, player3.level);
 }`,
             explanation: 'struct คล้าย class ในภาษาอื่น — กำหนด field แล้วสร้าง instance / .. syntax copy field ที่เหลือ',
+            explanationEn: 'struct is similar to class in other languages. Define fields then create instances. .. syntax copies remaining fields.',
             output: 'DragonSlayer | HP: 100 | Lv.1\nShadowMage HP: 50\nCopyCat Lv.5',
           },
           {
@@ -2467,6 +3169,7 @@ fn main() {
     hero.status();
 }`,
             explanation: 'impl เพิ่ม method ให้ struct / &self = อ่านอย่างเดียว / &mut self = แก้ไขได้ / ไม่มี self = associated function',
+            explanationEn: 'impl adds methods to a struct. &self = read only. &mut self = can modify. No self = associated function.',
             output: '[Ferris] HP: 100/100 ATK: 50\n[Ferris] HP: 70/100 ATK: 50\n[Ferris] HP: 90/100 ATK: 50',
           },
           {
@@ -2502,6 +3205,7 @@ fn main() {
     println!("Clone: {:?}", slime2);
 }`,
             explanation: '#[derive(Debug, Clone)] ให้ compiler สร้าง trait implementation ให้อัตโนมัติ — ไม่ต้องเขียนเอง',
+            explanationEn: '#[derive(Debug, Clone)] lets the compiler auto-generate trait implementations. No need to write them yourself.',
             output: 'R:255 G:0 B:0\nDistance: 42.5m\nMonster { name: "Slime", hp: 20, exp_reward: 5 }\nClone: Monster { name: "Slime", hp: 20, exp_reward: 5 }',
           },
         ],
@@ -2512,8 +3216,29 @@ fn main() {
           '#[derive(Debug, Clone)] ให้ compiler สร้าง trait ให้',
           'Struct field ที่เป็นข้อความให้ใช้ String (owned)',
         ],
+        keyPointsEn: [
+          'struct = custom data type that you design',
+          'impl block adds methods to a struct',
+          '&self = read / &mut self = modify / no self = constructor',
+          '#[derive(Debug, Clone)] lets the compiler generate traits',
+          'Struct fields for text should use String (owned)',
+        ],
+        contentEn: `# Struct — Custom data boxes you design
+
+Structs are like templates for data. Define what data a thing has, then create real instances later.
+
+Like creating a character class in an RPG:
+- Define that a Player has name, hp, level
+- Then create real characters from that template
+
+## 3 types:
+1. **Named struct** — has named fields (used most often)
+2. **Tuple struct** — no field names
+3. **Unit struct** — no fields at all (used as markers)`,
         analogy: 'struct เหมือนฟอร์มสมัครเกม — กำหนดว่าต้องกรอกอะไรบ้าง (name, level, hp) / impl เหมือน skill tree — เพิ่มความสามารถให้ตัวละคร',
+        analogyEn: 'struct is like a game registration form. It says what you need to fill in (name, level, hp). impl is like a skill tree. It adds abilities to the character.',
         funFact: 'Rust ไม่มี class หรือ inheritance เหมือน OOP ทั่วไป — ใช้ struct + trait แทน ซึ่งยืดหยุ่นกว่า!',
+        funFactEn: 'Rust has no class or inheritance like traditional OOP. It uses struct + trait instead, which is more flexible!',
       },
     ],
     quiz: {
@@ -2522,32 +3247,39 @@ fn main() {
           id: 'q11-1',
           type: 'code-completion',
           question: 'สร้าง method ที่อ่านค่า hp:\n\nimpl Player {\n    fn get_hp(___) -> i32 {\n        self.hp\n    }\n}',
+          questionEn: 'Create a method that reads hp:\n\nimpl Player {\n    fn get_hp(___) -> i32 {\n        self.hp\n    }\n}',
           correctAnswer: '&self',
           explanation: '&self = borrow ตัวเอง (อ่านอย่างเดียว) — ใช้เมื่อ method ไม่ต้องแก้ไข struct',
           difficulty: 1,
           relatedModules: [11, 9],
           timeEstimate: 10,
+          explanationEn: '&self = borrow self (read only). Used when the method does not need to modify the struct.',
         },
         {
           id: 'q11-2',
           type: 'multiple-choice',
           question: 'Player::new("Ferris", 50) เรียกว่าอะไร?',
           options: ['method', 'associated function', 'static method', 'constructor'],
+          questionEn: 'What is Player::new("Ferris", 50) called?',
+          optionsEn: ['method', 'associated function', 'static method', 'constructor'],
           correctAnswer: 1,
           explanation: 'ฟังก์ชันใน impl ที่ไม่มี self parameter เรียกว่า associated function — เรียกผ่าน :: ไม่ใช่ .',
           difficulty: 2,
           relatedModules: [11],
           timeEstimate: 12,
+          explanationEn: 'A function in impl without a self parameter is called an associated function. Called with :: not .',
         },
         {
           id: 'q11-3',
           type: 'true-false',
           question: 'Struct field ควรใช้ &str แทน String เพื่อประหยัด memory',
+          questionEn: 'Struct fields should use &str instead of String to save memory',
           correctAnswer: 'false',
           explanation: 'Struct field ที่เป็นข้อความควรใช้ String (owned) เพราะ struct ต้องเป็นเจ้าของข้อมูล — ถ้าใช้ &str ต้องจัดการ lifetime',
           difficulty: 2,
           relatedModules: [10, 11],
           timeEstimate: 12,
+          explanationEn: 'Struct text fields should use String (owned) because structs need to own their data. Using &str requires managing lifetimes.',
         },
         {
           id: 'q11-4',
@@ -2559,21 +3291,31 @@ fn main() {
             'เพิ่ม breakpoint ให้ struct',
             'ทำให้ struct แสดง error ได้',
           ],
+          questionEn: 'What does #[derive(Debug)] do?',
+          optionsEn: [
+            'Enables debug mode for the program',
+            'Lets the compiler auto-generate the Debug trait for the struct so {:?} works',
+            'Adds a breakpoint to the struct',
+            'Makes the struct show errors',
+          ],
           correctAnswer: 1,
           explanation: 'derive ให้ compiler สร้าง trait implementation อัตโนมัติ — Debug ทำให้ println!("{:?}", x) ใช้ได้',
           difficulty: 1,
           relatedModules: [11],
           timeEstimate: 10,
+          explanationEn: 'derive lets the compiler auto-generate trait implementations. Debug makes println!("{:?}", x) work.',
         },
         {
           id: 'q11-5',
           type: 'code-completion',
           question: 'เติม method ที่แก้ไข struct:\n\nimpl Player {\n    fn take_damage(___ self, dmg: i32) {\n        self.hp -= dmg;\n    }\n}',
+          questionEn: 'Fill in a method that modifies the struct:\n\nimpl Player {\n    fn take_damage(___ self, dmg: i32) {\n        self.hp -= dmg;\n    }\n}',
           correctAnswer: '&mut',
           explanation: '&mut self = mutable borrow ตัวเอง — ใช้เมื่อ method ต้องแก้ไข field ของ struct',
           difficulty: 1,
           relatedModules: [11, 9],
           timeEstimate: 10,
+          explanationEn: '&mut self = mutable borrow of self. Used when the method needs to modify struct fields.',
         },
         {
           id: 'q11-6',
@@ -2585,11 +3327,20 @@ fn main() {
             'p ถูก move ทั้งหมด',
             'Compile error เพราะ .. syntax ใช้ไม่ได้',
           ],
+          questionEn: '(Cumulative) What is wrong with this code?\n\nstruct Player { name: String, hp: i32 }\nlet p = Player { name: String::from("A"), hp: 100 };\nlet p2 = Player { name: String::from("B"), ..p };\nprintln!("{}", p.hp);',
+          optionsEn: [
+            'Works fine, no problem',
+            'p.hp still works because i32 is Copy, but p.name cannot be used because String was moved',
+            'p is completely moved',
+            'Compile error because .. syntax does not work',
+          ],
           correctAnswer: 0,
           explanation: 'p.name ถูก replace ด้วย String::from("B") ใน p2 / p.hp ถูก copy (i32 เป็น Copy) — ดังนั้น println!("{}", p.hp) ใช้ได้! แต่ p.name ใช้ไม่ได้',
           difficulty: 3,
           relatedModules: [8, 9, 10, 11],
           hints: ['ดูว่า ..p copy field อะไร / field ไหน String (move) field ไหน i32 (copy)'],
+          explanationEn: 'p.name is replaced by String::from("B") in p2. p.hp is copied (i32 is Copy). So println!("{}", p.hp) works! But p.name cannot be used.',
+          hintsEn: ['Look at what ..p copies. Which fields are String (move) and which are i32 (copy)?'],
           timeEstimate: 25,
         },
       ],
@@ -2664,6 +3415,7 @@ fn main() {
     describe_attack(&Attack::Heal(50));
 }`,
             explanation: 'Enum variant เก็บ data ได้ด้วย — ทรงพลังกว่า enum ในภาษาอื่นมาก',
+            explanationEn: 'Enum variants can hold data too. Much more powerful than enums in other languages.',
             output: 'เวทมนตร์: 80 dmg (ใช้ 30 MP)\nฮีล: +50 HP',
           },
           {
@@ -2701,6 +3453,7 @@ fn main() {
     }
 }`,
             explanation: 'Option = มีหรือไม่มี (แทน null) / Result = สำเร็จหรือ error — Rust บังคับให้จัดการทุกกรณี',
+            explanationEn: 'Option = has or does not have (replaces null). Result = success or error. Rust forces you to handle every case.',
             output: 'เจอ: Ferris\nPlayer: Unknown\n10 / 3 = 3.33',
           },
           {
@@ -2727,6 +3480,7 @@ fn main() {
     println!("{:?}", doubled);  // Some(200)
 }`,
             explanation: 'if let ใช้ตรวจแค่ case เดียว ไม่ต้อง match ทั้งหมด / .map() transform ค่าข้างใน Option',
+            explanationEn: 'if let checks just one case, no need to match everything. .map() transforms the value inside Option.',
             output: 'ได้ไอเทม: Legendary Sword!\n100\n100\n0\ntrue\ntrue\nSome(200)',
           },
         ],
@@ -2737,8 +3491,31 @@ fn main() {
           'Result<T,E> = Ok(T) | Err(E) (แทน exception)',
           'if let ใช้ destructure เฉพาะ case ที่สนใจ',
         ],
+        keyPointsEn: [
+          'Enum = a type that can be one of several variants, but only one at a time',
+          'Enum variants can hold data',
+          'Option<T> = Some(T) | None (replaces null)',
+          'Result<T,E> = Ok(T) | Err(E) (replaces exceptions)',
+          'if let destructures only the case you care about',
+        ],
+        contentEn: `# Enum — Choose one
+
+Enum (enumeration) is a type with multiple "variants" but at any time can only be one variant.
+
+Like a character status: Standing | Running | Jumping | Dead. Can only be one at a time.
+
+## Option<T> — Has or does not have
+Rust has no null! Uses Option instead:
+- \`Some(value)\` — has a value
+- \`None\` — no value
+
+## Result<T, E> — Success or error
+- \`Ok(value)\` — success
+- \`Err(error)\` — error`,
         analogy: 'Enum เหมือนตู้หยอดเหรียญ gacha — ผลที่ออกมาเป็นได้หลายแบบ (SSR, SR, R, N) แต่ทีละครั้งได้แค่แบบเดียว / Option เหมือนกล่องที่อาจมีของหรือว่างเปล่า',
+        analogyEn: 'Enum is like a gacha machine. The result can be many types (SSR, SR, R, N) but only one each time. Option is like a box that may have something or be empty.',
         funFact: 'Rust ไม่มี null/nil/undefined เลย! Tony Hoare (คนสร้าง null) เรียก null ว่า "billion-dollar mistake" ของเขาเอง',
+        funFactEn: 'Rust has no null/nil/undefined at all! Tony Hoare (who created null) called null his "billion-dollar mistake."',
       },
     ],
     quiz: {
@@ -2748,63 +3525,78 @@ fn main() {
           type: 'multiple-choice',
           question: 'Rust ใช้อะไรแทน null?',
           options: ['nil', 'undefined', 'Option<T>', 'void'],
+          questionEn: 'What does Rust use instead of null?',
+          optionsEn: ['nil', 'undefined', 'Option<T>', 'void'],
           correctAnswer: 2,
           explanation: 'Rust ไม่มี null — ใช้ Option<T> ที่เป็น Some(value) หรือ None แทน',
           difficulty: 1,
           relatedModules: [12],
           timeEstimate: 8,
+          explanationEn: 'Rust has no null. It uses Option<T> which is Some(value) or None instead.',
         },
         {
           id: 'q12-2',
           type: 'code-completion',
           question: 'ตรวจ Option ด้วย if let:\n\nlet x: Option<i32> = Some(42);\n___ let Some(val) = x {\n    println!("{}", val);\n}',
+          questionEn: 'Check Option with if let:\n\nlet x: Option<i32> = Some(42);\n___ let Some(val) = x {\n    println!("{}", val);\n}',
           correctAnswer: 'if',
           explanation: 'if let Some(val) = x ทำให้เข้า block เฉพาะเมื่อ x เป็น Some',
           difficulty: 1,
           relatedModules: [12],
           timeEstimate: 8,
+          explanationEn: 'if let Some(val) = x enters the block only when x is Some.',
         },
         {
           id: 'q12-3',
           type: 'multiple-choice',
           question: 'Result<String, Error> ที่สำเร็จจะเป็น variant ไหน?',
           options: ['Some(String)', 'Ok(String)', 'Success(String)', 'Value(String)'],
+          questionEn: 'A successful Result<String, Error> will be which variant?',
+          optionsEn: ['Some(String)', 'Ok(String)', 'Success(String)', 'Value(String)'],
           correctAnswer: 1,
           explanation: 'Result ที่สำเร็จ = Ok(value) / ที่ error = Err(error)',
           difficulty: 1,
           relatedModules: [12],
           timeEstimate: 8,
+          explanationEn: 'Successful Result = Ok(value). Error = Err(error).',
         },
         {
           id: 'q12-4',
           type: 'true-false',
           question: 'Enum variant ใน Rust เก็บ data ได้ เช่น Attack::Magic { damage: 50, cost: 20 }',
+          questionEn: 'Enum variants in Rust can hold data like Attack::Magic { damage: 50, cost: 20 }',
           correctAnswer: 'true',
           explanation: 'Rust enum ทรงพลังมาก — variant เก็บ named fields, tuple data, หรือไม่มี data เลยก็ได้',
           difficulty: 1,
           relatedModules: [12],
           timeEstimate: 8,
+          explanationEn: 'Rust enums are very powerful. Variants can hold named fields, tuple data, or no data at all.',
         },
         {
           id: 'q12-5',
           type: 'multiple-choice',
           question: '(สะสม) unwrap() บน None จะเกิดอะไร?',
           options: ['return 0', 'return empty string', 'panic! (โปรแกรม crash)', 'return None'],
+          questionEn: '(Cumulative) What happens when you unwrap() on None?',
+          optionsEn: ['return 0', 'return empty string', 'panic! (program crashes)', 'return None'],
           correctAnswer: 2,
           explanation: 'unwrap() บน None จะ panic! (crash) — ควรใช้ unwrap_or(), match, หรือ if let แทน',
           difficulty: 2,
           relatedModules: [4, 12],
           timeEstimate: 10,
+          explanationEn: 'unwrap() on None will panic! (crash). Use unwrap_or(), match, or if let instead.',
         },
         {
           id: 'q12-6',
           type: 'code-completion',
           question: 'ใช้ Option method ให้ค่า default:\n\nlet hp: Option<i32> = None;\nlet value = hp.___(100);',
+          questionEn: 'Use an Option method for a default value:\n\nlet hp: Option<i32> = None;\nlet value = hp.___(100);',
           correctAnswer: 'unwrap_or',
           explanation: 'unwrap_or(default) ให้ค่า default ถ้าเป็น None — ปลอดภัยกว่า unwrap()',
           difficulty: 1,
           relatedModules: [12],
           timeEstimate: 10,
+          explanationEn: 'unwrap_or(default) gives the default value if None. Safer than unwrap().',
         },
       ],
       passingScore: 70,
@@ -2881,6 +3673,7 @@ fn main() {
     println!("First two: {} {}", first, second);
 }`,
             explanation: 'Pattern matching ใช้ได้ทั้งใน let, match, if let / .. คือ "ไม่สนที่เหลือ" / guard (if) เพิ่มเงื่อนไข',
+            explanationEn: 'Pattern matching works in let, match, if let. .. means "ignore the rest." Guard (if) adds conditions.',
             output: 'Ferris HP:42 Lv:10\nFerris: 42 HP\n1 2 3\nFirst two: 10 20',
           },
           {
@@ -2908,6 +3701,7 @@ fn main() {
     }
 }`,
             explanation: 'while let วนจนไม่ match / @ bind ค่าพร้อม match / nested pattern แกะหลายชั้นได้',
+            explanationEn: 'while let loops until no match. @ binds a value while matching. Nested patterns can unwrap multiple layers.',
             output: 'pop: 5\npop: 4\npop: 3\npop: 2\npop: 1\nstack empty!\nเกรด B (85)\nNested: 42',
           },
           {
@@ -2935,6 +3729,7 @@ fn main() {
     }
 }`,
             explanation: 'Pattern ใช้ได้แม้ใน function parameter / matches! macro ตรวจ pattern ให้ค่า bool',
+            explanationEn: 'Patterns work even in function parameters. matches! macro checks a pattern and returns bool.',
             output: '(10, 20)\n\'A\' is letter: true\n\'5\' is letter: false\nBM: 95\nNat: 88\nFerris: 100',
           },
         ],
@@ -2945,8 +3740,34 @@ fn main() {
           'Guard (if) เพิ่มเงื่อนไขใน match arm',
           'matches! macro ให้ค่า bool',
         ],
+        keyPointsEn: [
+          'Pattern matching works everywhere: match, if let, while let, let, for',
+          '_ = wildcard, .. = ignore the rest',
+          '@ binds a value while matching a pattern',
+          'Guard (if) adds conditions to match arms',
+          'matches! macro returns bool',
+        ],
+        contentEn: `# Pattern Matching — Everywhere in Rust
+
+Pattern matching is not just in match! You can use it everywhere you "unwrap" data.
+
+## Where you can use patterns:
+- \`match\` — compare multiple patterns
+- \`if let\` — compare one pattern
+- \`while let\` — loop until no match
+- \`let\` — destructure when declaring variables
+- \`for\` — destructure in loops
+- function parameters
+
+## Useful patterns:
+- \`_\` — do not care (wildcard)
+- \`..\` — do not care about the rest
+- \`@\` — bind a value while matching
+- Guard — extra conditions`,
         analogy: 'Pattern matching เหมือนเครื่อง X-ray กระเป๋า — สแกนดูข้างในว่ามีอะไร แล้วจัดการตามสิ่งที่เจอ',
+        analogyEn: 'Pattern matching is like an X-ray machine for luggage. Scan what is inside and handle it based on what you find.',
         funFact: 'Rust compiler ตรวจว่า pattern ครอบคลุมทุกกรณีหรือยัง — ถ้าลืม case จะบอกเลยว่า case ไหนหายไป!',
+        funFactEn: 'The Rust compiler checks if patterns cover every case. If you forget a case, it tells you exactly which one is missing!',
       },
     ],
     quiz: {
@@ -2955,11 +3776,13 @@ fn main() {
           id: 'q13-1',
           type: 'code-completion',
           question: 'Destructure struct:\n\nlet Player { name, ___ } = &player;',
+          questionEn: 'Destructure struct:\n\nlet Player { name, ___ } = &player;',
           correctAnswer: '..',
           explanation: '.. หมายถึง "ไม่สน field ที่เหลือ" — ไม่ต้อง destructure ทุก field',
           difficulty: 1,
           relatedModules: [13, 11],
           timeEstimate: 10,
+          explanationEn: '.. means "ignore the remaining fields." You do not need to destructure every field.',
         },
         {
           id: 'q13-2',
@@ -2971,42 +3794,57 @@ fn main() {
             'Error เพราะ while ใช้กับ bool เท่านั้น',
             'วนไม่จบ',
           ],
+          questionEn: 'What does while let Some(x) = stack.pop() do?',
+          optionsEn: [
+            'Loops once',
+            'Loops until stack is empty (pop() returns None)',
+            'Error because while only works with bool',
+            'Loops forever',
+          ],
           correctAnswer: 1,
           explanation: 'while let วนจนไม่ match pattern — เมื่อ pop() return None จะหยุดวน',
           difficulty: 2,
           relatedModules: [13, 12, 6],
           timeEstimate: 12,
+          explanationEn: 'while let loops until the pattern does not match. When pop() returns None, the loop stops.',
         },
         {
           id: 'q13-3',
           type: 'code-completion',
           question: 'Bind ค่าพร้อม match:\n\nmatch score {\n    s ___ 90..=100 => println!("A: {}", s),\n    _ => {}\n}',
+          questionEn: 'Bind a value while matching:\n\nmatch score {\n    s ___ 90..=100 => println!("A: {}", s),\n    _ => {}\n}',
           correctAnswer: '@',
           explanation: '@ (at sign) bind ค่าที่ match ให้ตัวแปร — ใช้เมื่อต้องการทั้ง match range และใช้ค่า',
           difficulty: 2,
           relatedModules: [13],
           timeEstimate: 12,
+          explanationEn: '@ (at sign) binds the matched value to a variable. Use when you need both the range match and the value.',
         },
         {
           id: 'q13-4',
           type: 'true-false',
           question: 'if let ใช้ destructure ค่าจาก Option ได้โดยไม่ต้อง match ทั้งหมด',
+          questionEn: 'if let can destructure values from Option without matching everything',
           correctAnswer: 'true',
           explanation: 'if let Some(x) = option { ... } จะทำเฉพาะเมื่อ option เป็น Some — ไม่ต้องเขียน None case',
           difficulty: 1,
           relatedModules: [13, 12],
           timeEstimate: 8,
+          explanationEn: 'if let Some(x) = option { ... } runs only when option is Some. No need to write the None case.',
         },
         {
           id: 'q13-5',
           type: 'multiple-choice',
           question: '(สะสม) matches!(c, \'a\'..=\'z\' | \'A\'..=\'Z\') return อะไร?',
           options: ['Option<bool>', 'Result<bool, Error>', 'bool', 'char'],
+          questionEn: '(Cumulative) What does matches!(c, \'a\'..=\'z\' | \'A\'..=\'Z\') return?',
+          optionsEn: ['Option<bool>', 'Result<bool, Error>', 'bool', 'char'],
           correctAnswer: 2,
           explanation: 'matches! macro return bool — true ถ้า match pattern, false ถ้าไม่',
           difficulty: 2,
           relatedModules: [5, 12, 13],
           timeEstimate: 10,
+          explanationEn: 'matches! macro returns bool. true if it matches the pattern, false if not.',
         },
       ],
       passingScore: 70,
@@ -3074,6 +3912,7 @@ fn main() {
     println!("abc is error: {}", parse_and_double("abc").is_err());
 }`,
             explanation: '? ส่ง error ต่อให้ caller จัดการ — สะอาดกว่า match ทุก Result เอง',
+            explanationEn: '? passes the error to the caller to handle. Cleaner than matching every Result yourself.',
             output: 'Good: 42\nBad: -1\n21 is valid: true\nabc is error: true',
           },
           {
@@ -3104,6 +3943,7 @@ fn main() {
     println!("{:?}", result);
 }`,
             explanation: 'Box<dyn std::error::Error> รองรับ error หลาย type / ? ใช้ chain หลายอันได้',
+            explanationEn: 'Box<dyn std::error::Error> supports multiple error types. ? can be chained multiple times.',
             output: 'Error: No such file or directory (os error 2)\nErr("แปลงไม่ได้: invalid digit found in string")\nOk(42)',
           },
           {
@@ -3141,6 +3981,7 @@ fn main() {
     }
 }`,
             explanation: 'Custom error enum ทำให้ error message ชัดเจน — แต่ละ variant อธิบาย error case ต่างกัน',
+            explanationEn: 'Custom error enum makes error messages clear. Each variant describes a different error case.',
             output: 'ร่ายไม่ได้: MP ไม่พอ! ต้องการ 50 MP',
           },
         ],
@@ -3151,8 +3992,32 @@ fn main() {
           'Box<dyn Error> รองรับหลาย error type',
           'Custom error enum ทำให้ error ชัดเจนและจัดการง่าย',
         ],
+        keyPointsEn: [
+          '? operator passes errors to the caller (most commonly used)',
+          'unwrap/expect = crash on error (only use for prototyping)',
+          'unwrap_or(default) is safe. Uses the default value',
+          'Box<dyn Error> supports multiple error types',
+          'Custom error enum makes errors clear and easy to handle',
+        ],
+        contentEn: `# Error Handling — Rust has no try/catch!
+
+Rust uses Result<T, E> for error handling instead of exceptions:
+- Every error must be handled. No "forgot to catch"
+- The compiler enforces it. You cannot skip it
+
+## Ways to handle errors:
+1. **match** — handle every case yourself
+2. **unwrap()** — get the value or panic (crash)
+3. **expect("msg")** — like unwrap but with an error message
+4. **?** operator — pass the error to the caller (used most often!)
+5. **unwrap_or(default)** — use a default value on error
+
+## ? operator — The fan favorite
+\`?\` is a shorthand. When it hits an Err, it returns the error from the function immediately.`,
         analogy: '? เหมือนบอกหัวหน้า "ถ้ามีปัญหา ผมส่งต่อให้พี่จัดการนะ" / unwrap เหมือน "ผมมั่นใจว่าไม่มีปัญหา ถ้ามีก็ระเบิด" / match เหมือน "ผมจัดการทุกกรณีเอง"',
+        analogyEn: '? is like telling your boss "if there is a problem, I will pass it to you." unwrap is like "I am sure there is no problem. If there is, I will explode." match is like "I handle every case myself."',
         funFact: 'ทีม Rust เคยพิจารณาจะมี exception/try-catch แต่สุดท้ายเลือก Result + ? เพราะบังคับให้จัดการ error ทุกจุด ไม่มี "ลืม catch"!',
+        funFactEn: 'The Rust team once considered adding exceptions/try-catch but chose Result + ? because it forces you to handle errors at every point. No "forgot to catch"!',
       },
     ],
     quiz: {
@@ -3167,21 +4032,31 @@ fn main() {
             'เหมือน try/catch',
             'แปลง type อัตโนมัติ',
           ],
+          questionEn: 'What does the ? operator do?',
+          optionsEn: [
+            'Checks if it is None',
+            'If Ok, extracts the value / if Err, returns the error from the function',
+            'Same as try/catch',
+            'Converts types automatically',
+          ],
           correctAnswer: 1,
           explanation: '? = ถ้า Ok จะ unwrap ค่า / ถ้า Err จะ return Err ออกจากฟังก์ชันทันที',
           difficulty: 1,
           relatedModules: [14],
           timeEstimate: 10,
+          explanationEn: '? = if Ok, unwraps the value. If Err, returns Err from the function immediately.',
         },
         {
           id: 'q14-2',
           type: 'true-false',
           question: 'ใช้ ? ใน fn main() ได้เลยโดยไม่ต้องเปลี่ยน return type',
+          questionEn: 'You can use ? in fn main() without changing the return type',
           correctAnswer: 'false',
           explanation: 'main() ปกติ return () — ถ้าจะใช้ ? ต้องเปลี่ยนเป็น fn main() -> Result<(), Error>',
           difficulty: 2,
           relatedModules: [14, 7],
           timeEstimate: 12,
+          explanationEn: 'main() normally returns (). To use ?, you must change it to fn main() -> Result<(), Error>.',
         },
         {
           id: 'q14-3',
@@ -3193,21 +4068,31 @@ fn main() {
             'unwrap_or(default)',
             'panic!("error")',
           ],
+          questionEn: 'Which is the safest?',
+          optionsEn: [
+            'unwrap()',
+            'expect("error")',
+            'unwrap_or(default)',
+            'panic!("error")',
+          ],
           correctAnswer: 2,
           explanation: 'unwrap_or(default) ไม่ crash ไม่ว่ากรณีไหน — ใช้ค่า default ถ้า error',
           difficulty: 1,
           relatedModules: [14, 12],
           timeEstimate: 10,
+          explanationEn: 'unwrap_or(default) never crashes. It uses the default value on error.',
         },
         {
           id: 'q14-4',
           type: 'code-completion',
           question: 'ใช้ ? operator:\n\nfn read(path: &str) -> Result<String, std::io::Error> {\n    let content = std::fs::read_to_string(path)___;\n    Ok(content)\n}',
+          questionEn: 'Use the ? operator:\n\nfn read(path: &str) -> Result<String, std::io::Error> {\n    let content = std::fs::read_to_string(path)___;\n    Ok(content)\n}',
           correctAnswer: '?',
           explanation: '? หลัง read_to_string(path) จะ unwrap ค่า Ok หรือ return Err ทันที',
           difficulty: 1,
           relatedModules: [14],
           timeEstimate: 10,
+          explanationEn: '? after read_to_string(path) unwraps the Ok value or returns Err immediately.',
         },
         {
           id: 'q14-5',
@@ -3219,21 +4104,31 @@ fn main() {
             'เพราะ Rust ไม่มี exception เพราะเขียนยาก',
             'ไม่มีเหตุผลพิเศษ',
           ],
+          questionEn: '(Cumulative) Why did Rust choose Result instead of try/catch?',
+          optionsEn: [
+            'Because try/catch is slower',
+            'Because Result forces error handling at every point. No "forgot to catch"',
+            'Because Rust has no exceptions because they are hard to write',
+            'No special reason',
+          ],
           correctAnswer: 1,
           explanation: 'Result เป็นส่วนหนึ่งของ type system — compiler บังคับให้จัดการ ไม่จัดการไม่ได้',
           difficulty: 2,
           relatedModules: [1, 12, 14],
           timeEstimate: 15,
+          explanationEn: 'Result is part of the type system. The compiler forces you to handle it. You cannot skip it.',
         },
         {
           id: 'q14-6',
           type: 'true-false',
           question: 'expect("msg") กับ unwrap() ต่างกันแค่ข้อความ error ที่แสดงตอน panic',
+          questionEn: 'expect("msg") and unwrap() only differ in the error message shown when panicking',
           correctAnswer: 'true',
           explanation: 'expect() = unwrap() + custom panic message — ทั้งคู่ crash ถ้า Err/None แต่ expect บอก message ที่เข้าใจง่ายกว่า',
           difficulty: 1,
           relatedModules: [14],
           timeEstimate: 8,
+          explanationEn: 'expect() = unwrap() + custom panic message. Both crash on Err/None but expect shows a more understandable message.',
         },
       ],
       passingScore: 70,
@@ -3307,6 +4202,7 @@ fn main() {
     println!("After remove: {:?}", inventory);
 }`,
             explanation: 'Vec เหมือน array ที่ขยายได้ / ใช้ vec![] สร้าง / .get() ปลอดภัยกว่า [] เพราะ return Option',
+            explanationEn: 'Vec is like an array that can grow. Use vec![] to create one. .get() is safer than [] because it returns Option.',
             output: 'Inventory: ["Sword", "Shield", "Potion"]\nFirst item: Sword\nItems: 3\nไม่มี item ที่ 99\n- Sword\n- Shield\n- Potion\nAfter remove: ["Sword", "Potion"]',
           },
           {
@@ -3340,6 +4236,7 @@ fn main() {
     println!("Total players: {}", player_scores.len());
 }`,
             explanation: 'HashMap เก็บ key-value / entry().or_insert() = insert ถ้ายังไม่มี key / ใช้ *score เพื่อแก้ค่า',
+            explanationEn: 'HashMap stores key-value pairs. entry().or_insert() = insert if key does not exist yet. Use *score to modify the value.',
             output: "BM's score: 100\nBM: 110\nNat: 95\nFerris: 88\nNewbie: 0\nTotal players: 4",
           },
           {
@@ -3376,6 +4273,7 @@ fn main() {
         has_100, all_pass, first_high, count_pass);
 }`,
             explanation: 'Iterator chain = filter().map().collect() — เหมือน array methods ใน JS แต่ lazy (ไม่ทำจนกว่าจะ collect)',
+            explanationEn: 'Iterator chain = filter().map().collect(). Like array methods in JS but lazy (nothing happens until collect).',
             output: 'High scores: [92, 100, 88, 95]\nDoubled: [90, 184, 156, 200, 110, 176, 60, 190]\nSum of adjusted: 508\nHas 100: true | All pass: false | First high: Some(92) | Pass count: 6',
           },
           {
@@ -3405,6 +4303,7 @@ fn main() {
     println!("All: {:?}", all);
 }`,
             explanation: 'HashSet เก็บค่าไม่ซ้ำ / intersection = ค่าร่วม / union = รวมทุกค่า / เหมือน Set ใน math',
+            explanationEn: 'HashSet stores unique values. intersection = common values. union = all values. Like Set in math.',
             output: 'Skills (2):\n- Fireball\n- Heal\nCommon: {"Fireball"}\nAll: {"Fireball", "Ice", "Thunder", "Heal", "Barrier"}',
           },
         ],
@@ -3415,8 +4314,35 @@ fn main() {
           'Iterator chain: .filter().map().collect() — lazy evaluation',
           '.get() return Option ปลอดภัยกว่า []',
         ],
+        keyPointsEn: [
+          'Vec<T> = dynamic array (can grow)',
+          'HashMap<K,V> = key-value store',
+          'HashSet<T> = stores unique values',
+          'Iterator chain: .filter().map().collect() — lazy evaluation',
+          '.get() returns Option, safer than []',
+        ],
+        contentEn: `# Collections — Data structures you use often
+
+## Vec<T> — Dynamic Array
+- Like an array but size can grow and shrink
+- Like ArrayList in Java or Array in JS
+- Stores data of the same type
+
+## HashMap<K, V> — Key-Value Store
+- Like Object/Map in JS or dict in Python
+- Very fast lookup by key (O(1))
+
+## HashSet<T> — Store unique values
+- Like Set in JS
+- Adding a duplicate is ignored
+
+## Iterators
+- The Rust-idiomatic way to loop through data
+- Chain methods together: .filter().map().collect()`,
         analogy: 'Vec เหมือนกระเป๋าเป้ที่ใส่ของเพิ่มได้เรื่อยๆ / HashMap เหมือนพจนานุกรม ค้นคำแล้วได้ความหมาย / HashSet เหมือนสมุดลงชื่อ — ลงซ้ำไม่นับ',
+        analogyEn: 'Vec is like a backpack where you can keep adding items. HashMap is like a dictionary where you look up a word and get the meaning. HashSet is like a sign-in sheet where signing twice does not count.',
         funFact: 'Iterator ใน Rust เป็น "zero-cost abstraction" — chain method ยาวแค่ไหน compiler ก็ optimize ให้เร็วเท่า loop มือเขียน!',
+        funFactEn: 'Iterators in Rust are a "zero-cost abstraction." No matter how long the method chain is, the compiler optimizes it to be as fast as a hand-written loop!',
       },
     ],
     quiz: {
@@ -3426,21 +4352,26 @@ fn main() {
           type: 'multiple-choice',
           question: 'vec![1, 2, 3] สร้างอะไร?',
           options: ['Array [i32; 3]', 'Vec<i32>', 'Tuple (i32, i32, i32)', 'HashMap'],
+          questionEn: 'What does vec![1, 2, 3] create?',
+          optionsEn: ['Array [i32; 3]', 'Vec<i32>', 'Tuple (i32, i32, i32)', 'HashMap'],
           correctAnswer: 1,
           explanation: 'vec! macro สร้าง Vec (dynamic array) — ต่างจาก array [] ตรงที่ขนาดยืดหดได้',
           difficulty: 1,
           relatedModules: [15, 3],
           timeEstimate: 8,
+          explanationEn: 'vec! macro creates a Vec (dynamic array). Unlike array [], Vec can grow and shrink.',
         },
         {
           id: 'q15-2',
           type: 'code-completion',
           question: 'เพิ่มค่าใน Vec:\n\nlet mut v = Vec::new();\nv.___(42);',
+          questionEn: 'Add a value to Vec:\n\nlet mut v = Vec::new();\nv.___(42);',
           correctAnswer: 'push',
           explanation: 'push() เพิ่มค่าท้าย Vec / pop() ลบค่าท้ายสุด (return Option)',
           difficulty: 1,
           relatedModules: [15],
           timeEstimate: 8,
+          explanationEn: 'push() adds to the end of Vec. pop() removes the last item (returns Option).',
         },
         {
           id: 'q15-3',
@@ -3452,21 +4383,31 @@ fn main() {
             'get(99) return 0 / v[99] return 0',
             'ทั้งคู่ panic',
           ],
+          questionEn: 'How is v.get(99) different from v[99] (if v has only 3 items)?',
+          optionsEn: [
+            'No difference, both return None',
+            'get(99) returns None / v[99] panics (crashes)',
+            'get(99) returns 0 / v[99] returns 0',
+            'Both panic',
+          ],
           correctAnswer: 1,
           explanation: '.get() return Option (None ถ้าเกิน) / [] panic ถ้า index เกิน — .get() ปลอดภัยกว่า',
           difficulty: 2,
           relatedModules: [15, 12],
           timeEstimate: 12,
+          explanationEn: '.get() returns Option (None if out of bounds). [] panics if index is out of bounds. .get() is safer.',
         },
         {
           id: 'q15-4',
           type: 'code-completion',
           question: 'กรองเฉพาะคะแนน >= 80:\n\nlet high: Vec<&i32> = scores.iter().___(|&&s| s >= 80).collect();',
+          questionEn: 'Filter only scores >= 80:\n\nlet high: Vec<&i32> = scores.iter().___(|&&s| s >= 80).collect();',
           correctAnswer: 'filter',
           explanation: 'filter() กรองเฉพาะที่ตรงเงื่อนไข — เหมือน .filter() ใน JavaScript',
           difficulty: 1,
           relatedModules: [15],
           timeEstimate: 10,
+          explanationEn: 'filter() keeps only items that match the condition. Like .filter() in JavaScript.',
         },
         {
           id: 'q15-5',
@@ -3478,21 +4419,31 @@ fn main() {
             'ใส่ค่า 0 เฉพาะถ้า key ยังไม่มี',
             'Error ถ้า key ไม่มี',
           ],
+          questionEn: 'What does HashMap::entry("key").or_insert(0) do?',
+          optionsEn: [
+            'Deletes the key',
+            'Always replaces the value with 0',
+            'Inserts 0 only if the key does not exist yet',
+            'Error if key does not exist',
+          ],
           correctAnswer: 2,
           explanation: 'entry().or_insert(0) = ถ้ามี key อยู่แล้วไม่ทำอะไร / ถ้ายังไม่มี insert ค่า 0',
           difficulty: 2,
           relatedModules: [15],
           timeEstimate: 12,
+          explanationEn: 'entry().or_insert(0) = if the key exists, do nothing. If it does not exist, insert 0.',
         },
         {
           id: 'q15-6',
           type: 'true-false',
           question: 'HashSet ยอมให้เก็บค่าซ้ำได้',
+          questionEn: 'HashSet allows storing duplicate values',
           correctAnswer: 'false',
           explanation: 'HashSet เก็บค่าไม่ซ้ำ — insert ค่าซ้ำจะถูก ignore',
           difficulty: 1,
           relatedModules: [15],
           timeEstimate: 8,
+          explanationEn: 'HashSet stores unique values. Inserting a duplicate is ignored.',
         },
         {
           id: 'q15-7',
@@ -3504,11 +4455,20 @@ fn main() {
             'เพราะ iterator ทำงาน parallel อัตโนมัติ',
             'ไม่จริง iterator ช้ากว่า',
           ],
+          questionEn: '(Cumulative) Why are iterators in Rust as fast as a normal for loop?',
+          optionsEn: [
+            'Because Rust does not optimize for loops',
+            'Because iterators are a zero-cost abstraction. The compiler optimizes them',
+            'Because iterators run in parallel automatically',
+            'Not true, iterators are slower',
+          ],
           correctAnswer: 1,
           explanation: 'Rust compiler สร้าง machine code เหมือนกันสำหรับ iterator chain และ for loop — zero-cost abstraction!',
           difficulty: 3,
           relatedModules: [1, 6, 15],
           hints: ['นึกถึง zero-cost abstraction ที่เรียนในโมดูล 1'],
+          explanationEn: 'The Rust compiler generates the same machine code for iterator chains and for loops. Zero-cost abstraction!',
+          hintsEn: ['Think about the zero-cost abstraction you learned in module 1.'],
           timeEstimate: 15,
         },
       ],
