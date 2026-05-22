@@ -18,12 +18,17 @@ export interface Lesson {
   keyPoints: string[];
   analogy?: string;
   funFact?: string;
+  contentEn?: string;
+  analogyEn?: string;
+  keyPointsEn?: string[];
+  funFactEn?: string;
 }
 
 export interface CodeExample {
   code: string;
   explanation: string;
   output?: string;
+  explanationEn?: string;
 }
 
 export interface Quiz {
@@ -44,6 +49,10 @@ export interface Question {
   relatedModules: number[];
   hints?: string[];
   timeEstimate: number;
+  questionEn?: string;
+  optionsEn?: string[];
+  explanationEn?: string;
+  hintsEn?: string[];
 }
 
 export interface QuizResult {

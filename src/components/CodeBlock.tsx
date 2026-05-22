@@ -1,3 +1,8 @@
+"use client";
+
+import { useLanguage } from "@/lib/language";
+import { ui } from "@/lib/translations";
+
 interface CodeBlockProps {
   code: string;
   output?: string;
@@ -10,6 +15,9 @@ function getPlaygroundUrl(code: string): string {
 }
 
 export default function CodeBlock({ code, output, explanation }: CodeBlockProps) {
+  const { lang } = useLanguage();
+  const t = ui[lang];
+
   return (
     <div className="my-4 rounded-lg overflow-hidden border border-gray-700">
       {/* Code */}
@@ -49,7 +57,7 @@ export default function CodeBlock({ code, output, explanation }: CodeBlockProps)
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-lg text-sm text-white transition-colors"
         >
-          &#9654; ลองรันดู
+          &#9654; {t.runIt}
         </a>
       </div>
     </div>

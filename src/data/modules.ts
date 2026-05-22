@@ -3586,6 +3586,7 @@ fn main() {
     print_stats(&m);
 }`,
             explanation: 'trait กำหนด method ที่ type ต้องมี / default implementation ใช้ได้ถ้าไม่ override / &impl Trait รับ type ใดก็ได้ที่ implement trait',
+            explanationEn: 'A trait defines required methods for a type / default implementations are used if not overridden / &impl Trait accepts any type that implements the trait',
             output: 'Garen เข้าสู่สนามรบ!\nATK: 100\n\nLux ร่ายเวทมนตร์!\nATK: 120\n',
           },
           {
@@ -3615,6 +3616,7 @@ fn main() {
     println!("Same? {}", sword == sword2);  // PartialEq
 }`,
             explanation: 'derive ให้ compiler สร้าง Debug, Clone, PartialEq / Display ต้อง implement เอง (กำหนด format)',
+            explanationEn: 'derive lets the compiler generate Debug, Clone, PartialEq automatically / Display must be implemented manually (you define the format)',
             output: 'Excalibur [*****]\nItem { name: "Excalibur", rarity: 5 }\nSame? true',
           },
         ],
@@ -3625,8 +3627,29 @@ fn main() {
           '&impl Trait ใน parameter = generic bound',
           '#[derive(...)] ให้ compiler สร้าง common traits ให้',
         ],
+        keyPointsEn: [
+          'Traits define shared behavior across types, similar to interfaces',
+          'Use impl Trait for Type to implement a trait',
+          'Default implementations are used when not overridden',
+          '&impl Trait in a parameter acts as a generic bound',
+          '#[derive(...)] lets the compiler auto-generate common trait implementations',
+        ],
+        contentEn: `# Traits — Blueprints for Behavior
+
+A trait is similar to an interface in Java/TS — it defines what methods a type must implement.
+
+Think of it this way: a trait \`Attackable\` means "every type that can attack must have an attack() method."
+
+## Common Traits:
+- \`Display\` — formatted output with {}
+- \`Debug\` — debug output with {:?}
+- \`Clone\` — create a copy
+- \`PartialEq\` — compare with ==
+- \`Default\` — default value`,
         analogy: 'trait เหมือนใบขับขี่ — บอกว่าคุณ "ขับรถได้" (implement Drivable) ไม่ว่าจะเป็นคนไทยหรือคนญี่ปุ่น (type ต่างกัน) ก็ขับได้',
+        analogyEn: 'A trait is like a driver\'s license — it certifies you "can drive" (implement Drivable) regardless of nationality (different types).',
         funFact: 'Rust ใช้ traits แทน inheritance — ไม่มี class hierarchy เหมือน Java/Python แต่ยืดหยุ่นกว่ามาก!',
+        funFactEn: 'Rust uses traits instead of inheritance — no class hierarchy like Java/Python, but far more flexible!',
       },
     ],
     quiz: {
@@ -3638,6 +3661,9 @@ fn main() {
           options: ['class', 'interface', 'abstract class', 'module'],
           correctAnswer: 1,
           explanation: 'trait คล้าย interface — กำหนดว่า type ต้องมี method อะไร',
+          questionEn: 'What is the closest equivalent to a Rust trait in other languages?',
+          optionsEn: ['class', 'interface', 'abstract class', 'module'],
+          explanationEn: 'A trait is similar to an interface — it defines what methods a type must have.',
           difficulty: 1,
           relatedModules: [16],
           timeEstimate: 8,
@@ -3648,6 +3674,8 @@ fn main() {
           question: 'Implement trait ให้ struct:\n\n___ Display for Player {\n    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {\n        write!(f, "{}", self.name)\n    }\n}',
           correctAnswer: 'impl',
           explanation: 'ใช้ impl TraitName for TypeName { ... } เพื่อ implement trait',
+          questionEn: 'Implement a trait for a struct: ___ Display for Player { ... }',
+          explanationEn: 'Use impl TraitName for TypeName { ... } to implement a trait.',
           difficulty: 1,
           relatedModules: [16, 11],
           timeEstimate: 10,
@@ -3658,6 +3686,8 @@ fn main() {
           question: '#[derive(Debug)] ทำให้ใช้ {} (Display) ใน println! ได้',
           correctAnswer: 'false',
           explanation: 'Debug ใช้ {:?} / Display ใช้ {} — derive ได้แค่ Debug, Display ต้อง implement เอง',
+          questionEn: '#[derive(Debug)] allows using {} (Display) in println!',
+          explanationEn: 'Debug uses {:?} / Display uses {} — you can only derive Debug; Display must be implemented manually.',
           difficulty: 2,
           relatedModules: [16, 4],
           timeEstimate: 10,
@@ -3674,6 +3704,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: '&impl Trait = รับ type ใดก็ได้ที่ implement trait นั้น — compiler สร้าง specialized version ให้แต่ละ type',
+          questionEn: 'What does fn print(x: &impl Display) mean?',
+          optionsEn: ['Only accepts String', 'Accepts any type that implements the Display trait', 'Only accepts references', 'Accepts a trait object'],
+          explanationEn: '&impl Trait accepts any type implementing that trait — the compiler creates a specialized version for each type.',
           difficulty: 2,
           relatedModules: [16, 9],
           timeEstimate: 12,
@@ -3690,6 +3723,10 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: '{} ต้อง Display trait / {:?} ต้อง Debug trait — Vec มีแค่ Debug ไม่มี Display',
+          questionEn: '(Cumulative) Why can String use {} in println! but Vec cannot?',
+          optionsEn: ['Vec has no data', 'String implements Display / Vec does not (use {:?} Debug instead)', 'println does not support Vec', 'Must clone Vec first'],
+          explanationEn: '{} requires Display trait / {:?} requires Debug — Vec only has Debug, not Display.',
+          hintsEn: ['How should a Vec be displayed? [1, 2, 3] or 1, 2, 3? It is ambiguous, so Display is not implemented.'],
           difficulty: 3,
           relatedModules: [3, 4, 15, 16],
           hints: ['ลองคิดว่า Vec ควรแสดงยังไง? [1, 2, 3] หรือ 1, 2, 3? ไม่ชัดเจน จึงไม่มี Display'],
@@ -3766,6 +3803,7 @@ fn main() {
     gold_chest.describe();
 }`,
             explanation: 'T เป็น generic type parameter — compiler สร้าง specialized version ให้แต่ละ type ที่ใช้จริง (monomorphization)',
+            explanationEn: 'T is a generic type parameter — the compiler creates a specialized version for each concrete type (monomorphization).',
             output: 'Largest: 100\nLast alphabetically: Rust\nChest: Excalibur x1\nChest: 1000 x5',
           },
           {
@@ -3805,6 +3843,7 @@ fn main() {
     println!("Fallback: {}", fallback);
 }`,
             explanation: 'Enum ก็ใช้ generics ได้ — เหมือน Option<T> และ Result<T,E> ที่เราใช้ทุกวัน! จริงๆ Option<T> ก็คือ enum ที่มี Some(T) กับ None',
+            explanationEn: 'Enums can use generics too — just like Option<T> and Result<T,E>! Option<T> is simply an enum with Some(T) and None.',
             output: 'ได้รับ: 500!\nได้รับ: Excalibur!\nกล่องว่างเปล่า...\nFallback: 0',
           },
           {
@@ -3840,6 +3879,7 @@ fn main() {
     pair_display("Hello", vec![1, 2, 3]);
 }`,
             explanation: 'where clause ทำให้ complex bounds อ่านง่ายขึ้นมาก — ใช้เมื่อมีหลาย generics หรือหลาย trait bounds',
+            explanationEn: 'The where clause makes complex bounds much more readable — use it with multiple generics or trait bounds.',
             output: 'Original: 42\nClone: 42\nDisplay: Hello / Debug: [1, 2, 3]',
           },
           {
@@ -3884,6 +3924,7 @@ fn main() {
     println!("Coins: {:?} ({} slots used)", wallet.items, wallet.count());
 }`,
             explanation: 'Generic struct ใช้ได้กับทุก type — Inventory<String> เก็บไอเทม / Inventory<i32> เก็บเหรียญ / โค้ดเดียวกันแต่ type ต่างกัน',
+            explanationEn: 'A generic struct works with any type — Inventory<String> stores items / Inventory<i32> stores coins / same code, different types.',
             output: 'Items: ["Sword", "Shield", "Potion"]\nFull? true\nCoins: [100, 50] (2 slots used)',
           },
         ],
@@ -3893,8 +3934,21 @@ fn main() {
           'Rust ใช้ monomorphization — ไม่มี runtime cost',
           'where clause ทำให้ complex bounds อ่านง่ายขึ้น',
         ],
+        keyPointsEn: ['Generic <T> lets code work with multiple types', 'Trait bounds (T: Trait) constrain what capabilities T must have', 'Rust uses monomorphization — zero runtime cost', 'The where clause makes complex bounds more readable'],
+        contentEn: `# Generics — Write Once, Use with Any Type
+
+Like creating a container that can hold anything — Box<Sword>, Box<Potion>, Box<Gold>
+
+## Trait Bounds
+\`T: Display\` = "T must implement Display"
+\`T: Display + Clone\` = "T must implement both Display and Clone"
+
+## where clause
+For complex trait bounds — more readable than putting them in <>`,
         analogy: 'Generics เหมือนตู้ล็อคเกอร์ — ตู้เหมือนกันหมด แต่ข้างในใส่ได้ทุกอย่าง (เสื้อผ้า หนังสือ อาหาร) — ข้อสำคัญคือกำหนดกฎว่า "ใส่ได้เฉพาะของที่มีป้ายชื่อ" (trait bound)',
+        analogyEn: 'Generics are like lockers — all identical, but you can store anything inside. The key rule: "only items with a name tag" (trait bound).',
         funFact: 'Monomorphization หมายถึง compiler สร้าง version เฉพาะของ generic function ให้แต่ละ type — ทำให้เร็วเท่าเขียน type เฉพาะเอง!',
+        funFactEn: 'Monomorphization means the compiler generates a type-specific version of each generic function — as fast as hand-written specialized code!',
       },
     ],
     quiz: {
@@ -3905,6 +3959,8 @@ fn main() {
           question: 'สร้าง generic function:\n\nfn first___T___(list: &[T]) -> &T {\n    &list[0]\n}',
           correctAnswer: '<T>',
           explanation: '<T> ประกาศ generic type parameter T',
+          questionEn: 'Create a generic function: fn first___T___(list: &[T]) -> &T',
+          explanationEn: '<T> declares a generic type parameter T.',
           difficulty: 1,
           relatedModules: [17],
           timeEstimate: 10,
@@ -3921,6 +3977,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: '+ หมายถึง "และ" — T ต้องมีทั้ง Display (แสดงผลได้) และ Clone (copy ได้)',
+          questionEn: 'What does T: Display + Clone mean?',
+          optionsEn: ['T is either Display or Clone', 'T must implement both Display and Clone', 'T must be a String', 'Display plus Clone creates a new type'],
+          explanationEn: '+ means "and" — T must have both Display and Clone.',
           difficulty: 2,
           relatedModules: [17, 16],
           timeEstimate: 12,
@@ -3931,6 +3990,8 @@ fn main() {
           question: 'Generics ใน Rust มี runtime cost เพิ่มเติม',
           correctAnswer: 'false',
           explanation: 'Rust ใช้ monomorphization — compiler สร้าง specialized code ให้ ไม่มี runtime overhead',
+          questionEn: 'Generics in Rust have additional runtime cost',
+          explanationEn: 'Rust uses monomorphization — the compiler generates specialized code with zero runtime overhead.',
           difficulty: 2,
           relatedModules: [17, 1],
           timeEstimate: 10,
@@ -3947,6 +4008,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'Vec<T> เป็น generic struct — Rust compiler monomorphize สร้าง version เฉพาะทาง ทำให้เร็ว',
+          questionEn: '(Cumulative) How does Vec<T> work internally?',
+          optionsEn: ['Stores pointers to every type', 'Generic struct — compiler generates separate Vec<i32>, Vec<String>', 'Uses type erasure like Java', 'Stores bytes, converts at runtime'],
+          explanationEn: 'Vec<T> is a generic struct — the compiler monomorphizes it into type-specific versions.',
           difficulty: 3,
           relatedModules: [15, 17],
           timeEstimate: 15,
@@ -3957,6 +4021,8 @@ fn main() {
           question: 'เขียน generic struct ที่เก็บคู่ค่า:\n\nstruct Pair___A, B___ {\n    first: A,\n    second: B,\n}',
           correctAnswer: '<A, B>',
           explanation: 'ใช้ <A, B> ประกาศ 2 generic type parameters — struct หนึ่งตัวเก็บ type ต่างกันได้',
+          questionEn: 'Write a generic struct for a pair: struct Pair___A, B___ { first: A, second: B }',
+          explanationEn: '<A, B> declares 2 generic type parameters — one struct can hold different types.',
           difficulty: 2,
           relatedModules: [11, 17],
           timeEstimate: 12,
@@ -3973,6 +4039,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'where T: Display + Clone อ่านง่ายกว่า fn foo<T: Display + Clone>() โดยเฉพาะเมื่อมีหลาย generic types',
+          questionEn: 'What is a where clause used for?',
+          optionsEn: ['Declaring variables', 'Specifying trait bounds readably (instead of in <>)', 'Creating loops', 'Error handling'],
+          explanationEn: 'where clause makes complex bounds more readable, especially with multiple generic types.',
           difficulty: 2,
           relatedModules: [17, 16],
           timeEstimate: 12,
@@ -3983,6 +4052,8 @@ fn main() {
           question: 'Generic function ใน Rust สร้างโค้ดแยกสำหรับทุก type ที่ใช้จริง (monomorphization)',
           correctAnswer: 'true',
           explanation: 'ถูกต้อง! fn foo<T>() ที่ใช้กับ i32 และ String จะถูก compile เป็น 2 functions แยกกัน — เร็วเท่าเขียนเอง',
+          questionEn: 'Generic functions generate separate code for each type used (monomorphization)',
+          explanationEn: 'Correct! fn foo<T>() used with i32 and String compiles into 2 separate functions.',
           difficulty: 2,
           relatedModules: [1, 17],
           timeEstimate: 10,
@@ -3999,6 +4070,10 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'ต้องบอก compiler ว่า T "บวกได้" — ใช้ trait bound T: Add<Output = T> มิฉะนั้น compiler ไม่รู้ว่า T + T ได้',
+          questionEn: '(Cumulative) Does this compile? fn add<T>(a: T, b: T) -> T { a + b }',
+          optionsEn: ['Yes — T supports +', 'No — need T: std::ops::Add<Output = T>', 'Yes — compiler infers', 'No — need macro'],
+          explanationEn: 'Must tell the compiler T "can be added" via trait bound T: Add<Output = T>.',
+          hintsEn: ['T could be anything — the compiler needs to know if T has the + operator.'],
           difficulty: 3,
           relatedModules: [16, 17],
           hints: ['คิดว่า T อาจเป็นอะไรก็ได้ — compiler ต้องรู้ว่า T มี operator + ไหม'],
@@ -4074,6 +4149,7 @@ fn main() {
     println!("First word: {}", first_word("hello world"));
 }`,
             explanation: "'a บอก compiler ว่า output reference มีอายุเท่ากับ input ที่สั้นที่สุด",
+            explanationEn: "'a tells the compiler that the output reference lives as long as the shortest-lived input.",
             output: 'Longer: long string\nFirst word: hello',
           },
           {
@@ -4119,6 +4195,7 @@ fn main() {
     println!("Preview: {}", msg1.preview());
 }`,
             explanation: "struct ที่เก็บ reference ต้องมี lifetime parameter — บอก compiler ว่า reference ใน struct มีอายุเท่ากับข้อมูลที่ชี้ไป",
+            explanationEn: "A struct holding references needs a lifetime parameter — telling the compiler the references live at least as long as the data they point to.",
             output: 'BM: ใครว่างไปเล่น Valorant?\n[Reply to: ใครว่างไปเล่น Valorant?] Nat: ว่างๆ กี่โมงดี\nPreview: ใครว่างไปเล่น Val',
           },
           {
@@ -4147,6 +4224,7 @@ fn main() {
     println!("Winner: {}", winner);
 }`,
             explanation: "'static = อยู่ตลอดโปรแกรม / Elision rules ช่วยไม่ต้องเขียน lifetime ทุกที่ / ต้องเขียนเองเมื่อมีหลาย input references",
+            explanationEn: "'static = lives for the entire program / Elision rules let you omit lifetimes in many cases / You must annotate when there are multiple input references.",
             output: 'Game: Rust Quest: The Borrow Checker Saga\nFirst: Garen\nWinner: BM',
           },
           {
@@ -4178,6 +4256,7 @@ fn main() {
     println!("{}", owned);
 }`,
             explanation: "เมื่อ return reference ไม่ได้ (เพราะ data จะตาย) ให้ return owned type แทน — นี่คือ pattern ที่พบบ่อยมากใน Rust",
+            explanationEn: "When you can't return a reference (data will be dropped), return an owned type instead — a very common Rust pattern.",
             output: 'Rust is awesome!\nhello',
           },
         ],
@@ -4187,8 +4266,28 @@ fn main() {
           "Compiler เดา lifetime ให้ได้หลายกรณี (elision)",
           "Output reference lifetime ต้อง <= input lifetime ที่สั้นสุด",
         ],
+        keyPointsEn: ["Lifetimes prevent dangling references", "'a annotation tells the compiler how long a reference is valid", "The compiler can infer lifetimes in many cases (elision rules)", "Output reference lifetime must be <= shortest input lifetime"],
+        contentEn: `# Lifetimes — How Long References Live
+
+Lifetimes tell the compiler how long a reference remains valid.
+
+## Why do we need them?
+To prevent **dangling references** — references pointing to freed data.
+
+## Rules:
+- Every reference has a lifetime (usually inferred)
+- \`'a\` = lifetime annotation (read "tick A")
+- Functions returning references must specify which input lifetime the output comes from
+
+## Lifetime Elision Rules
+The compiler infers lifetimes in 3 cases:
+1. Each parameter gets its own lifetime
+2. If one input lifetime, output uses the same
+3. If &self exists, output uses self's lifetime`,
         analogy: "Lifetime เหมือนวันหมดอายุอาหาร — ถ้าคุณผสมนมหมดอายุวันศุกร์กับผลไม้หมดอายุวันอาทิตย์ ผลลัพธ์หมดอายุวันศุกร์ (สั้นสุด)",
+        analogyEn: "Lifetimes are like food expiration dates — mix milk expiring Friday with fruit expiring Sunday, the result expires Friday (shortest).",
         funFact: "Lifetime เป็นหนึ่งในสิ่งที่ Rust-er ใหม่กลัวมากที่สุด แต่พอเข้าใจแล้วจะรู้ว่าจริงๆ มันคือแค่ป้ายบอก compiler ว่า reference มาจากไหน!",
+        funFactEn: "Lifetimes are one of the most feared topics for Rust beginners, but they're just labels telling the compiler where references come from!",
       },
     ],
     quiz: {
@@ -4205,6 +4304,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: "Lifetime annotation บอก compiler ว่า reference หลายตัวมีความสัมพันธ์กันยังไง",
+          questionEn: "What is a lifetime 'a in Rust?",
+          optionsEn: ['A variable named a', 'An annotation telling the compiler how long a reference lives', 'A generic type parameter', 'Error handling syntax'],
+          explanationEn: "A lifetime annotation tells the compiler how multiple references relate in terms of validity.",
           difficulty: 1,
           relatedModules: [18],
           timeEstimate: 10,
@@ -4215,6 +4317,8 @@ fn main() {
           question: 'ต้องเขียน lifetime annotation ทุกครั้งที่ใช้ reference',
           correctAnswer: 'false',
           explanation: 'Compiler เดา lifetime ให้ได้หลายกรณี (elision rules) — ใส่เฉพาะเมื่อ compiler เดาไม่ได้',
+          questionEn: 'You must write lifetime annotations every time you use a reference',
+          explanationEn: 'The compiler can infer lifetimes in many cases (elision rules) — annotate only when it cannot.',
           difficulty: 2,
           relatedModules: [18, 9],
           timeEstimate: 10,
@@ -4225,6 +4329,8 @@ fn main() {
           question: "เติม lifetime:\n\nfn longer<___>(s1: &'a str, s2: &'a str) -> &'a str { ... }",
           correctAnswer: "'a",
           explanation: "'a ประกาศ lifetime parameter — ใช้ใน parameter และ return type เพื่อบอกความสัมพันธ์",
+          questionEn: "Fill in the lifetime: fn longer<___>(s1: &'a str, s2: &'a str) -> &'a str",
+          explanationEn: "'a declares a lifetime parameter used in parameters and return type.",
           difficulty: 2,
           relatedModules: [18],
           timeEstimate: 12,
@@ -4241,6 +4347,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'ภาษาที่มี GC (Java, Go, Python) ไม่ต้องกังวลเรื่อง reference อายุ — Rust ไม่มี GC จึงต้องตรวจด้วย lifetime',
+          questionEn: '(Cumulative) Why does Rust need lifetimes while other languages do not?',
+          optionsEn: ['Other languages have no references', 'Other languages use a GC — Rust has no GC, so it verifies at compile time', 'Lifetimes make code faster', 'Other languages have them with different names'],
+          explanationEn: 'Languages with GC (Java, Go, Python) handle reference validity automatically — Rust has no GC so it must verify lifetimes at compile time.',
           difficulty: 2,
           relatedModules: [1, 8, 9, 18],
           timeEstimate: 15,
@@ -4257,6 +4366,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: "struct ที่เก็บ reference ต้องมี lifetime — บอกว่า reference ข้างในต้องมีอายุยาวกว่าหรือเท่ากับ struct",
+          questionEn: "What does struct Message<'a> { text: &'a str } mean?",
+          optionsEn: ["Has a String field", "The reference text must live at least as long as the struct", "'a is a generic type", "This struct is static"],
+          explanationEn: "A struct with references needs a lifetime — references inside must outlive the struct.",
           difficulty: 2,
           relatedModules: [11, 18],
           timeEstimate: 12,
@@ -4267,6 +4379,8 @@ fn main() {
           question: "'static lifetime หมายถึง reference ที่มีอายุตลอดทั้งโปรแกรม",
           correctAnswer: 'true',
           explanation: "'static = อยู่ได้ตั้งแต่เริ่มจนจบโปรแกรม — เช่น string literal \"hello\" ทุกตัวเป็น &'static str",
+          questionEn: "'static lifetime means a reference that lives for the entire program",
+          explanationEn: "'static = lives from start to end of the program — every string literal is &'static str.",
           difficulty: 2,
           relatedModules: [4, 10, 18],
           timeEstimate: 10,
@@ -4283,6 +4397,10 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 's ถูก drop เมื่อจบ function — reference &s จะชี้ไปที่ memory ที่ถูกคืนแล้ว (dangling reference) compiler ไม่ยอม!',
+          questionEn: '(Cumulative) Does this compile? fn get_ref() -> &str { let s = String::from("hi"); &s }',
+          optionsEn: ['Yes — normal reference', 'No — s is dropped, creating a dangling reference', 'Yes — compiler clones automatically', 'No — must add mut'],
+          explanationEn: 's is dropped when the function ends — &s would point to freed memory. The compiler rejects this!',
+          hintsEn: ['s lives on the stack frame — when the function ends, the frame is gone.'],
           difficulty: 3,
           relatedModules: [8, 9, 18],
           hints: ['คิดว่า s อยู่บน stack ของ function — เมื่อ function จบ stack frame หายไป reference ชี้ไปไหน?'],
@@ -4294,6 +4412,8 @@ fn main() {
           question: "Struct ที่เก็บ reference:\n\nstruct Player___'a___ {\n    name: &'a str,\n}",
           correctAnswer: "<'a>",
           explanation: "ใช้ <'a> หลังชื่อ struct เพื่อประกาศ lifetime parameter — เหมือน generic แต่สำหรับ reference อายุ",
+          questionEn: "Struct with a reference: struct Player___'a___ { name: &'a str }",
+          explanationEn: "Use <'a> after the struct name to declare a lifetime parameter.",
           difficulty: 2,
           relatedModules: [11, 17, 18],
           timeEstimate: 12,
@@ -4363,6 +4483,7 @@ Rust: \`|x| x + 1\`
     println!("Total: {}", total);
 }`,
             explanation: '|params| body — เหมือน arrow function ใน JS / Closure จับตัวแปรรอบข้างได้อัตโนมัติ',
+            explanationEn: '|params| body — similar to arrow functions in JS / Closures automatically capture surrounding variables.',
             output: '10\n10\n100\nPassed: [92, 78, 100, 55]\nTotal: 370',
           },
           {
@@ -4400,6 +4521,7 @@ fn main() {
     println!("=== Leaderboard ===\\n{}", leaderboard);
 }`,
             explanation: 'Iterator + closures = functional programming style ที่ทรงพลัง — filter/map/sort/collect chain เหมือน combo skill ที่ต่อกันได้เรื่อยๆ',
+            explanationEn: 'Iterator + closures = powerful functional style — filter/map/sort/collect chains are like combo skills.',
             output: 'Diamond players: ["BM", "Lux"]\nBest player: Ferris (1800 MMR)\n=== Leaderboard ===\n#1: Ferris (1800)\n#2: Lux (1600)\n#3: BM (1500)\n#4: Nat (1200)\n#5: Crab (900)',
           },
           {
@@ -4439,6 +4561,7 @@ fn main() {
     println!("Counter: {}", counter);
 }`,
             explanation: 'FnOnce = move (ใช้ครั้งเดียว) / Fn = borrow (ใช้ซ้ำได้ ไม่แก้ไข) / FnMut = borrow mut (ใช้ซ้ำได้ แก้ไขได้)',
+            explanationEn: 'FnOnce = move (use once) / Fn = borrow (reusable, read-only) / FnMut = borrow mut (reusable, can modify).',
             output: 'สวัสดีจาก BM !\nx3: [3, 6, 9, 12, 15]\nmultiplier ยังใช้ได้: 3\nCounter: 5',
           },
           {
@@ -4480,6 +4603,7 @@ fn main() {
     println!("100 + 10 = {}", add_ten(100));
 }`,
             explanation: 'Closure เป็น parameter ทำให้ function ยืดหยุ่นมาก — เรียกว่า higher-order function / Return closure ต้อง Box เพราะ closure มี size ไม่แน่นอน',
+            explanationEn: 'Closures as parameters make functions flexible — called higher-order functions / Returning closures needs Box due to unknown size.',
             output: 'Double: 200\nWeekend: 150\nVIP 3: 160\n100 + 10 = 110',
           },
         ],
@@ -4489,8 +4613,20 @@ fn main() {
           'Fn (borrow), FnMut (borrow mut), FnOnce (move)',
           'ใช้บ่อยกับ iterator methods',
         ],
+        keyPointsEn: ['|x| x + 1 = closure syntax', 'Closures automatically capture surrounding variables', 'Fn (borrow), FnMut (borrow mut), FnOnce (move ownership)', 'Commonly used with iterator methods'],
+        contentEn: `# Closures — Functions That Capture Their Environment
+
+A closure is an anonymous function that can access variables from its surrounding scope.
+Similar to arrow functions in JavaScript: \`(x) => x + 1\`  Rust: \`|x| x + 1\`
+
+## 3 Traits:
+- **Fn** — borrows (&), reusable
+- **FnMut** — borrows mutably (&mut), reusable
+- **FnOnce** — moves ownership, usable only once`,
         analogy: 'Closure เหมือนคนจดโน้ต — จำบริบทรอบข้าง (ตัวแปรนอก scope) แล้วนำไปใช้ทีหลังได้',
+        analogyEn: 'A closure is like someone taking notes — they remember the context and can use it later.',
         funFact: 'Rust compiler อนุมาน Fn/FnMut/FnOnce ให้อัตโนมัติ — ไม่ต้องบอกเอง!',
+        funFactEn: 'The Rust compiler automatically infers Fn/FnMut/FnOnce — you don\'t have to specify it!',
       },
     ],
     quiz: {
@@ -4501,6 +4637,8 @@ fn main() {
           question: 'เขียน closure คูณ 3:\n\nlet triple = ___x___ x * 3;',
           correctAnswer: '|x|',
           explanation: '|x| คือ syntax สำหรับ closure parameter ใน Rust',
+          questionEn: 'Write a closure that triples: let triple = ___x___ x * 3;',
+          explanationEn: '|x| is the closure parameter syntax in Rust.',
           difficulty: 1,
           relatedModules: [19],
           timeEstimate: 8,
@@ -4517,6 +4655,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'Closure สามารถ "capture" ตัวแปรจาก scope ที่มันถูกสร้าง — function ไม่ได้',
+          questionEn: 'How do closures differ from functions?',
+          optionsEn: ['Closures are faster', 'Closures capture surrounding variables / functions cannot', 'Functions are reusable / closures are single-use', 'No difference'],
+          explanationEn: 'Closures can capture variables from the scope where they were created — functions cannot.',
           difficulty: 2,
           relatedModules: [19, 7],
           timeEstimate: 12,
@@ -4528,6 +4669,10 @@ fn main() {
           options: ['Vec<i32>', 'Vec<&i32>', 'Vec<&&i32>', 'Iterator'],
           correctAnswer: 1,
           explanation: 'iter() ให้ &i32 / filter ให้ &&i32 แต่ pattern |&&s| destructure ออก / collect สร้าง Vec<&i32>',
+          questionEn: '(Cumulative) What type does scores.iter().filter(|&&s| s >= 60).collect::<Vec<_>>() produce?',
+          optionsEn: ['Vec<i32>', 'Vec<&i32>', 'Vec<&&i32>', 'Iterator'],
+          explanationEn: 'iter() yields &i32 / filter yields &&i32 but |&&s| destructures / collect creates Vec<&i32>.',
+          hintsEn: ['iter() gives a reference to each element / filter gives a reference of a reference.'],
           difficulty: 3,
           relatedModules: [15, 17, 19],
           hints: ['iter() ให้ reference ของแต่ละ element / filter ให้ reference ของ reference'],
@@ -4545,6 +4690,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'move บังคับให้ closure ย้าย ownership ของ captured variables เข้ามา — ใช้บ่อยกับ threads ที่ต้องการ data ไป thread ใหม่',
+          questionEn: 'What does a move closure do?',
+          optionsEn: ['Makes closure faster', 'Moves ownership of surrounding variables into the closure', 'Makes the closure Fn', 'Removes closure from memory'],
+          explanationEn: 'move forces the closure to take ownership of captured variables — common with threads.',
           difficulty: 2,
           relatedModules: [8, 19],
           timeEstimate: 12,
@@ -4555,6 +4703,9 @@ fn main() {
           question: 'Closure ใน Rust สามารถ return จาก function ได้โดยไม่ต้อง Box',
           correctAnswer: 'false',
           explanation: 'Closure แต่ละตัวมี unique type ที่ไม่มี size แน่นอน — ต้อง Box<dyn Fn(...)> เพื่อ return เพราะ compiler ต้องรู้ size ตอน compile',
+          questionEn: 'Closures can be returned from a function without Box',
+          explanationEn: 'Each closure has a unique type with unknown size — Box<dyn Fn(...)> is needed because the compiler must know the size.',
+          hintsEn: ['Different closures capture different variables, so sizes differ.'],
           difficulty: 3,
           relatedModules: [19, 21, 24],
           hints: ['คิดว่า closure จับตัวแปรต่างกัน — size จึงต่างกัน compiler ไม่รู้ขนาดตอน compile'],
@@ -4566,6 +4717,8 @@ fn main() {
           question: 'ใช้ map กับ closure:\n\nlet doubled: Vec<i32> = numbers.iter().___( |&x| x * 2 ).collect();',
           correctAnswer: 'map',
           explanation: '.map() แปลงแต่ละ element ด้วย closure — เหมือน Array.map() ใน JavaScript',
+          questionEn: 'Use map with a closure: numbers.iter().___( |&x| x * 2 ).collect();',
+          explanationEn: '.map() transforms each element with a closure — like Array.map() in JavaScript.',
           difficulty: 1,
           relatedModules: [15, 19],
           timeEstimate: 8,
@@ -4582,6 +4735,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'Fn = borrow (read-only) / FnMut = borrow mut (แก้ไขได้) / FnOnce = move (ใช้ครั้งเดียว)',
+          questionEn: 'How does FnMut differ from Fn?',
+          optionsEn: ['FnMut is faster', 'FnMut captures as &mut (can modify) / Fn captures as & (read-only)', 'Fn is single-use', 'No difference'],
+          explanationEn: 'Fn = borrow (read-only) / FnMut = borrow mut (can modify) / FnOnce = move (single-use).',
           difficulty: 2,
           relatedModules: [9, 19],
           timeEstimate: 12,
@@ -4598,6 +4754,10 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'collect() เป็น generic — สร้างได้ทั้ง Vec, HashSet, BTreeMap, String ฯลฯ ต้องบอก compiler ว่าเอา type ไหน',
+          questionEn: '(Cumulative) Why does .iter().map(...).collect() need a type annotation?',
+          optionsEn: ['Rust has no type inference', 'collect() can produce many types (Vec, HashSet, String) — must specify', 'map does not know the output type', 'Not necessary, just best practice'],
+          explanationEn: 'collect() is generic — it can produce Vec, HashSet, String, etc. You must tell the compiler which one.',
+          hintsEn: ['collect() creates any container implementing FromIterator.'],
           difficulty: 3,
           relatedModules: [15, 17, 19],
           hints: ['ลองคิดว่า collect() ไม่ได้สร้างแค่ Vec — มันสร้าง container อะไรก็ได้ที่ implement FromIterator'],
@@ -4680,6 +4840,7 @@ fn main() {
     println!("Potion heals: {}", healing_potion());
 }`,
             explanation: 'pub ทำให้เข้าถึงจากข้างนอกได้ / ไม่มี pub = private / use นำเข้ามาใช้ไม่ต้อง path ยาว',
+            explanationEn: 'pub makes items accessible from outside / no pub = private / use imports items without needing the full path.',
             output: 'Ferris HP: 100\nPotion heals: 50',
           },
           {
@@ -4703,6 +4864,7 @@ fn main() {
 // cargo update            # อัพเดท dependencies
 // cargo doc --open        # เปิด documentation`,
             explanation: 'เพิ่ม crate ที่ Cargo.toml แล้ว use ใน code / cargo add ช่วยเพิ่มให้อัตโนมัติ',
+            explanationEn: 'Add crates in Cargo.toml then use them in code / cargo add helps automatically.',
           },
           {
             code: `// Re-exports + use aliases — จัดโค้ดให้ใช้ง่าย
@@ -4738,6 +4900,7 @@ fn main() {
     draw_frame(1);
 }`,
             explanation: 'pub use re-export items ออกมา / use X as Y สร้าง alias / ใช้ {} import หลายอย่างจาก module เดียวกัน',
+            explanationEn: 'pub use re-exports items / use X as Y creates an alias / {} imports multiple items from the same module.',
             output: 'v1=90.2, v2=40.2, v3=-9.8\nRendering frame #1',
           },
         ],
@@ -4747,8 +4910,25 @@ fn main() {
           'Cargo.toml ใส่ dependencies (เหมือน package.json)',
           'crates.io = npm ของ Rust',
         ],
+        keyPointsEn: ['mod creates a module / pub makes items accessible outside', 'use imports items from other modules', 'Cargo.toml holds dependencies (like package.json)', 'crates.io is Rust\'s npm'],
+        contentEn: `# Modules — Organize Your Code
+
+Modules help organize code into groups — like folders on a computer.
+
+## Keywords:
+- \`mod\` — declare a module
+- \`pub\` — make accessible from outside (default = private)
+- \`use\` — import items (like import in JS)
+- \`crate\` — project root
+
+## Crate = Package
+- A crate is the smallest compilation unit in Rust
+- crates.io = Rust's package registry
+- Add dependencies in Cargo.toml`,
         analogy: 'Module เหมือนห้องต่างๆ ในบ้าน — ห้องนอน (private) ห้องนั่งเล่น (pub) / Crate เหมือนบ้านทั้งหลัง / crates.io เหมือนตลาดที่ไปซื้อเฟอร์นิเจอร์มาใส่',
+        analogyEn: 'Modules are like rooms in a house — bedroom (private), living room (pub) / A crate is the whole house / crates.io is the furniture store.',
         funFact: 'crates.io มี crate มากกว่า 130,000+ — มีทุกอย่างตั้งแต่ web server จนถึง game engine!',
+        funFactEn: 'crates.io has over 130,000+ crates — everything from web servers to game engines!',
       },
     ],
     quiz: {
@@ -4760,6 +4940,9 @@ fn main() {
           options: ['public', 'export', 'pub', 'open'],
           correctAnswer: 2,
           explanation: 'pub = public — ทำให้เข้าถึงจากนอก module ได้ (default = private)',
+          questionEn: 'Which keyword makes a function accessible from outside a module?',
+          optionsEn: ['public', 'export', 'pub', 'open'],
+          explanationEn: 'pub = public — makes items accessible outside the module (default = private).',
           difficulty: 1,
           relatedModules: [20],
           timeEstimate: 8,
@@ -4770,6 +4953,8 @@ fn main() {
           question: 'นำเข้า HashMap:\n\n___ std::collections::HashMap;',
           correctAnswer: 'use',
           explanation: 'use นำเข้า items จาก module อื่น — เหมือน import ใน JavaScript',
+          questionEn: 'Import a HashMap: ___ std::collections::HashMap;',
+          explanationEn: 'use imports items from other modules — similar to import in JavaScript.',
           difficulty: 1,
           relatedModules: [20, 15],
           timeEstimate: 8,
@@ -4781,6 +4966,9 @@ fn main() {
           options: ['GitHub', 'npm registry', 'Stack Overflow', 'Docker Hub'],
           correctAnswer: 1,
           explanation: 'crates.io = package registry ของ Rust เหมือน npm สำหรับ JavaScript',
+          questionEn: 'What is crates.io comparable to?',
+          optionsEn: ['GitHub', 'npm registry', 'Stack Overflow', 'Docker Hub'],
+          explanationEn: 'crates.io is Rust\'s package registry, like npm for JavaScript.',
           difficulty: 1,
           relatedModules: [20, 2],
           timeEstimate: 8,
@@ -4791,6 +4979,8 @@ fn main() {
           question: 'ใน Rust struct field เป็น public โดย default',
           correctAnswer: 'false',
           explanation: 'ทุกอย่างใน Rust เป็น private โดย default — ต้องใส่ pub ถ้าจะให้เข้าถึงจากนอก module',
+          questionEn: 'In Rust, struct fields are public by default',
+          explanationEn: 'Everything in Rust is private by default — add pub to make it accessible.',
           difficulty: 2,
           relatedModules: [20, 11],
           timeEstimate: 10,
@@ -4807,6 +4997,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'as สร้าง alias — ช่วยเมื่อชื่อ module ยาวเกินไปหรือชนกับ module อื่น',
+          questionEn: 'What does use game::items as gi; do?',
+          optionsEn: ['Creates a new module named gi', 'Creates an alias gi for game::items', 'Deletes the module', 'Copies the module'],
+          explanationEn: 'as creates an alias — useful for long module names or name conflicts.',
           difficulty: 2,
           relatedModules: [20],
           timeEstimate: 10,
@@ -4817,6 +5010,8 @@ fn main() {
           question: 'Re-export ให้เข้าถึงง่าย:\n\nmod utils {\n    pub mod helpers {\n        pub fn greet() {}\n    }\n    ___ helpers::greet;\n}',
           correctAnswer: 'pub use',
           explanation: 'pub use re-export item ออกมา — ทำให้ข้างนอกเรียก utils::greet() แทน utils::helpers::greet()',
+          questionEn: 'Re-export for easier access: ___ helpers::greet;',
+          explanationEn: 'pub use re-exports an item so outside code uses a shorter path.',
           difficulty: 2,
           relatedModules: [20],
           timeEstimate: 12,
@@ -4833,6 +5028,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'struct เป็น pub แต่ field ต้องใส่ pub แยก — name มี pub เข้าถึงได้ / hp ไม่มี pub จึงเป็น private',
+          questionEn: '(Cumulative) pub struct Player { pub name: String, hp: i32 } — what is accessible from outside?',
+          optionsEn: ['Both name and hp', 'Only name (hp is private)', 'Nothing at all', 'Must use before accessing'],
+          explanationEn: 'The struct is pub but fields need pub individually — name has pub, hp does not.',
           difficulty: 2,
           relatedModules: [11, 20],
           timeEstimate: 12,
@@ -4905,6 +5103,7 @@ fn main() {
     println!("Data: {:?}", data.borrow());
 }`,
             explanation: 'Box = heap allocation / Rc = หลาย owner (clone เพิ่ม ref count) / RefCell = runtime borrow checking',
+            explanationEn: 'Box = heap allocation / Rc = multiple owners (clone increments ref count) / RefCell = runtime borrow checking.',
             output: 'Box: 42\nCons(1, Cons(2, Nil))\nRefs: 3\nData: [1, 2, 3, 4]',
           },
           {
@@ -4962,6 +5161,7 @@ fn main() {
     println!("Ref count: {}", Rc::strong_count(&party_buff));
 }`,
             explanation: 'Rc<RefCell<T>> = shared ownership + mutable access — แก้ buff ครั้งเดียว ทุก player ที่ share ได้ผลทันที',
+            explanationEn: 'Rc<RefCell<T>> = shared ownership + mutable access — update the buff once and all sharing players see the change.',
             output: 'BM: ATK 60\nNat: ATK 50\n\n--- After buff upgrade ---\nBM: ATK 75\nNat: ATK 65\nRef count: 3',
           },
           {
@@ -5017,6 +5217,7 @@ fn main() {
     println!("\\nTotal offensive damage: {}", total_dmg);
 }`,
             explanation: 'Box<dyn Trait> = trait object — เก็บ type ต่างกันใน collection เดียว ตัดสินใจเรียก method ตอน runtime (dynamic dispatch)',
+            explanationEn: 'Box<dyn Trait> = trait object — stores different types in one collection, resolving methods at runtime (dynamic dispatch).',
             output: '=== Skill List ===\n  Fireball (DMG: 100, CD: 3s)\n  Ice Blast (DMG: 150, CD: 5s)\n  Heal (DMG: -50, CD: 8s)\n\nTotal offensive damage: 250',
           },
         ],
@@ -5026,8 +5227,27 @@ fn main() {
           'RefCell<T> — interior mutability (runtime borrow check)',
           'Rc<RefCell<T>> — shared + mutable (common pattern)',
         ],
+        keyPointsEn: ['Box<T> — allocates on the heap, essential for recursive types', 'Rc<T> — reference-counted shared ownership (read-only, single-threaded)', 'RefCell<T> — interior mutability with runtime borrow checking', 'Rc<RefCell<T>> — shared + mutable (common pattern)'],
+        contentEn: `# Smart Pointers — Pointers with Extra Capabilities
+
+Smart pointers provide additional metadata and capabilities beyond ordinary references, with Box<T> allocating data on the heap.
+
+## Box<T> — Store values on the heap
+- Use when type size is unknown at compile time (e.g., recursive types)
+- Transfer ownership of large data without copying
+
+## Rc<T> — Reference Counted (shared ownership)
+- Multiple owners allowed! (normally Rust allows only one)
+- Read-only / Single-threaded only
+
+## RefCell<T> — Interior Mutability
+- Modify values even without mut
+- Checks borrowing rules at runtime
+- Panics if rules are violated!`,
         analogy: 'Box เหมือนตู้เซฟ — เก็บของบน heap ล็อคไว้ / Rc เหมือน shared Google Doc — หลายคนเปิดอ่านพร้อมกันได้ / RefCell เหมือน Google Doc ที่แก้ไขได้ แต่ถ้า 2 คนแก้พร้อมกันจะ conflict',
+        analogyEn: 'Box is like a safe — stores items on the heap / Rc is like a shared Google Doc — multiple people read simultaneously / RefCell is like an editable Doc — but simultaneous edits cause conflicts.',
         funFact: 'Rc ย่อมาจาก Reference Counting — เทคนิคเดียวกับที่ Python ใช้จัดการ memory (แต่ Rust ใช้เป็น opt-in ไม่ใช่ทุก type)',
+        funFactEn: 'Rc stands for Reference Counting — the same technique Python uses, but Rust makes it opt-in rather than the default.',
       },
     ],
     quiz: {
@@ -5044,6 +5264,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'Box เก็บค่าบน heap — ต้องใช้กับ recursive type (ที่ไม่รู้ขนาดตอน compile)',
+          questionEn: 'What is the primary use of Box<T>?',
+          optionsEn: ['Speed improvement', 'Heap allocation (recursive types, large data)', 'Multi-threading', 'Preventing data races'],
+          explanationEn: 'Box allocates on the heap — required for recursive types with unknown compile-time size.',
           difficulty: 2,
           relatedModules: [21, 8],
           timeEstimate: 12,
@@ -5054,6 +5277,8 @@ fn main() {
           question: 'Rc<T> ใช้ได้ใน multi-threaded code',
           correctAnswer: 'false',
           explanation: 'Rc เป็น single-threaded เท่านั้น — ใช้ Arc (Atomic Rc) สำหรับ multi-threading',
+          questionEn: 'Rc<T> can be used in multi-threaded code',
+          explanationEn: 'Rc is single-threaded only — use Arc (Atomic Rc) for multi-threading.',
           difficulty: 2,
           relatedModules: [21],
           timeEstimate: 10,
@@ -5065,6 +5290,9 @@ fn main() {
           options: ['compile time', 'runtime', 'ไม่ตรวจ', 'link time'],
           correctAnswer: 1,
           explanation: 'RefCell ตรวจ borrowing rules ตอน runtime — ถ้าผิดกฎจะ panic! (ไม่ใช่ compile error)',
+          questionEn: 'When does RefCell check borrowing rules?',
+          optionsEn: ['compile time', 'runtime', 'never', 'link time'],
+          explanationEn: 'RefCell checks borrowing rules at runtime — violations cause a panic, not a compile error.',
           difficulty: 2,
           relatedModules: [21, 9],
           timeEstimate: 10,
@@ -5081,6 +5309,10 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'Rc = shared ownership / RefCell = mutable access — รวมกัน = หลาย owner แก้ไข Vec ได้',
+          questionEn: '(Cumulative) What is Rc<RefCell<Vec<i32>>> used for?',
+          optionsEn: ['No practical use', 'Shared ownership + mutable access of a Vec', 'Thread-safe Vec', 'Fast Vec'],
+          explanationEn: 'Rc = shared ownership / RefCell = mutable access — combined, multiple owners can modify the Vec.',
+          hintsEn: ['Rc lets multiple parts access it / RefCell lets them modify it.'],
           difficulty: 3,
           relatedModules: [9, 15, 21],
           hints: ['Rc ให้หลายคนเข้าถึง / RefCell ให้แก้ไขได้ / รวมกันล่ะ?'],
@@ -5092,6 +5324,8 @@ fn main() {
           question: 'Clone Rc เพิ่ม reference count:\n\nlet shared = Rc::new(42);\nlet clone = Rc::___(&shared);',
           correctAnswer: 'clone',
           explanation: 'Rc::clone() เพิ่ม reference count ไม่ได้ deep copy data — แค่เพิ่มจำนวน owner',
+          questionEn: 'Clone Rc to increase ref count: Rc::___(&shared);',
+          explanationEn: 'Rc::clone() increments the reference count without deep copying — just adds another owner.',
           difficulty: 1,
           relatedModules: [21],
           timeEstimate: 8,
@@ -5108,6 +5342,10 @@ fn main() {
           ],
           correctAnswer: 2,
           explanation: 'RefCell ตรวจ borrowing rules ตอน runtime — ถ้าละเมิดกฎ (borrow_mut ขณะ borrow อยู่) จะ panic! ทันที',
+          questionEn: 'What happens when borrow_mut() is called while someone else borrows?',
+          optionsEn: ['Compile error', 'Waits until borrow ends', 'Panics at runtime', 'Returns None'],
+          explanationEn: 'RefCell checks at runtime — violating rules (borrow_mut while borrowed) causes an immediate panic!',
+          hintsEn: ['RefCell moves borrow checking from compile time to runtime.'],
           difficulty: 3,
           relatedModules: [9, 21],
           hints: ['RefCell ไม่ได้ตรวจตอน compile — ย้ายการตรวจไป runtime แทน'],
@@ -5125,6 +5363,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'Box = heap allocation (21, 8) / dyn Trait = trait object dynamic dispatch (16) — รวม 3 concepts เข้าด้วยกัน',
+          questionEn: '(Cumulative) Box<dyn Trait> combines concepts from which modules?',
+          optionsEn: ['Smart Pointers (21) only', 'Smart Pointers (21) + Traits (16) + Heap (8)', 'Traits (16) only', 'Generics (17) + Traits (16)'],
+          explanationEn: 'Box = heap allocation (21,8) / dyn Trait = dynamic dispatch (16) — three concepts combined.',
           difficulty: 2,
           relatedModules: [8, 16, 21],
           timeEstimate: 12,
@@ -5203,6 +5444,7 @@ fn main() {
     println!("Received: {}", msg);
 }`,
             explanation: 'Rust ป้องกัน data race ตอน compile — ต้องใช้ Arc+Mutex เพื่อ share data ข้าม threads',
+            explanationEn: 'Rust prevents data races at compile time — Arc+Mutex is required to share data across threads.',
             output: 'สวัสดีจาก thread!\nCounter: 5\nReceived: ping!',
           },
           {
@@ -5234,6 +5476,7 @@ fn main() {
     println!("All downloads complete!");
 }`,
             explanation: 'หลาย threads ส่งผลลัพธ์ผ่าน channel — drop(tx) บอก receiver ว่าไม่มี sender เหลือแล้ว loop จะจบ',
+            explanationEn: 'Multiple threads send results through a channel — drop(tx) signals no more senders remain, so the loop ends.',
             output: '=== Downloading in parallel ===\n  Downloaded: game.exe (800 ms)\n  Downloaded: save.dat (800 ms)\n  Downloaded: config.json (1100 ms)\n  Downloaded: assets.pak (1000 ms)\nAll downloads complete!',
           },
           {
@@ -5293,6 +5536,7 @@ fn main() {
     println!("  Uptime: {}s", final_state.server_uptime);
 }`,
             explanation: 'Arc<Mutex<T>> = safe shared mutable state ข้าม threads — Rust ไม่ให้ compile ถ้าไม่ใส่ protection',
+            explanationEn: 'Arc<Mutex<T>> = safe shared mutable state across threads — Rust refuses to compile without proper protection.',
             output: '=== Server Status ===\n  Players: 10\n  Total kills: 50\n  Uptime: 100s',
           },
         ],
@@ -5302,8 +5546,26 @@ fn main() {
           'Channels (mpsc) สำหรับส่งข้อมูลระหว่าง threads',
           'Rust ป้องกัน data race ตอน compile time',
         ],
+        keyPointsEn: ['thread::spawn creates a new thread', 'Arc<Mutex<T>> for shared mutable state across threads', 'Channels (mpsc) send data between threads', 'Rust prevents data races at compile time'],
+        contentEn: `# Concurrency — Doing Multiple Things at Once
+
+## Threads
+- \`std::thread::spawn\` creates a new thread
+- \`.join()\` waits for completion
+- Use \`move\` closures to transfer ownership into threads
+
+## Shared State:
+- **Arc<T>** — Atomic Rc (thread-safe Rc)
+- **Mutex<T>** — Mutual Exclusion (one thread at a time)
+- **Arc<Mutex<T>>** — shared + mutable across threads
+
+## Channels:
+- **mpsc** — Multiple Producer Single Consumer
+- \`tx.send()\` sends / \`rx.recv()\` receives`,
         analogy: 'Thread เหมือนพ่อครัวหลายคนทำอาหารพร้อมกัน / Mutex เหมือนกุญแจห้องครัว — เข้าได้ทีละคน / Channel เหมือนสายพาน — ส่งจานอาหารจากครัวออกมาเสิร์ฟ',
+        analogyEn: 'Threads are like multiple chefs cooking simultaneously / Mutex is the kitchen key — one person at a time / Channel is a conveyor belt passing dishes.',
         funFact: 'Slogan ของ Rust concurrency: "Fearless Concurrency" — เขียน concurrent code โดยไม่ต้องกลัว data race!',
+        funFactEn: 'Rust\'s concurrency slogan: "Fearless Concurrency" — write concurrent code without fearing data races!',
       },
     ],
     quiz: {
@@ -5320,6 +5582,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'Arc = Atomic Rc — ใช้ atomic operations ทำให้ thread-safe แต่ช้ากว่า Rc เล็กน้อย',
+          questionEn: 'How does Arc differ from Rc?',
+          optionsEn: ['Arc is faster', 'Arc is thread-safe (atomic) / Rc is single-threaded only', 'Rc is thread-safe / Arc is single-threaded', 'No difference'],
+          explanationEn: 'Arc = Atomic Rc — uses atomic operations for thread safety, slightly slower than Rc.',
           difficulty: 2,
           relatedModules: [21, 22],
           timeEstimate: 12,
@@ -5330,6 +5595,8 @@ fn main() {
           question: 'ล็อค Mutex เพื่อแก้ไข:\n\nlet mut num = counter.___().unwrap();',
           correctAnswer: 'lock',
           explanation: '.lock() ขอล็อค Mutex — ถ้า thread อื่นถืออยู่จะรอ',
+          questionEn: 'Lock a Mutex: counter.___().unwrap();',
+          explanationEn: '.lock() acquires the Mutex lock — waits if another thread holds it.',
           difficulty: 1,
           relatedModules: [22],
           timeEstimate: 10,
@@ -5340,6 +5607,8 @@ fn main() {
           question: 'Rust สามารถมี data race ได้ถ้าใช้ unsafe',
           correctAnswer: 'true',
           explanation: 'Rust ป้องกัน data race ใน safe code — แต่ unsafe block สามารถ bypass ได้ (ใช้ด้วยความระวัง)',
+          questionEn: 'Rust can have data races when using unsafe',
+          explanationEn: 'Rust prevents data races in safe code — but unsafe blocks can bypass these guarantees.',
           difficulty: 3,
           relatedModules: [22, 1],
           timeEstimate: 12,
@@ -5356,6 +5625,9 @@ fn main() {
           ],
           correctAnswer: 0,
           explanation: 'mpsc = Multiple Producer Single Consumer — หลาย sender ส่งให้ 1 receiver',
+          questionEn: 'What does mpsc stand for?',
+          optionsEn: ['Multiple Producer Single Consumer', 'Multi Processing Single Core', 'Message Passing System Channel', 'Mutual Process Sync Communication'],
+          explanationEn: 'mpsc = Multiple Producer Single Consumer — many senders, one receiver.',
           difficulty: 2,
           relatedModules: [22],
           timeEstimate: 10,
@@ -5366,6 +5638,8 @@ fn main() {
           question: 'ย้าย ownership เข้า thread:\n\nlet data = vec![1, 2, 3];\nthread::spawn(___ || {\n    println!("{:?}", data);\n});',
           correctAnswer: 'move',
           explanation: 'move closure ย้าย ownership ของ captured variables เข้า thread — thread ต้องเป็นเจ้าของ data เอง',
+          questionEn: 'Move ownership into a thread: thread::spawn(___ || { ... });',
+          explanationEn: 'A move closure transfers ownership of captured variables into the thread.',
           difficulty: 2,
           relatedModules: [8, 19, 22],
           timeEstimate: 10,
@@ -5382,6 +5656,10 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'receiver loop (for msg in rx) จะจบเมื่อ sender ทั้งหมดถูก drop — ถ้ายังมี sender อยู่ loop จะรอไม่จบ',
+          questionEn: '(Cumulative) Why must you drop(tx) before the rx loop terminates?',
+          optionsEn: ['Just best practice', 'All senders must be dropped so the receiver knows the channel is closed', 'drop improves performance', 'Prevents memory leaks'],
+          explanationEn: 'The receiver loop ends when all senders are dropped — if any remain, the loop waits forever.',
+          hintsEn: ['The receiver "knows" it is done when no more senders exist.'],
           difficulty: 3,
           relatedModules: [8, 22],
           hints: ['channel receiver จะ "รู้" ว่าจบเมื่อ sender หมด — ถ้า sender ยังมีอยู่ก็รอต่อไป'],
@@ -5393,6 +5671,8 @@ fn main() {
           question: 'Mutex::lock() อาจ block thread ถ้า thread อื่นถือ lock อยู่',
           correctAnswer: 'true',
           explanation: 'lock() จะรอจน thread อื่นปล่อย lock — ถ้าเกิด deadlock อาจรอตลอดไป! ต้องระวังลำดับ lock',
+          questionEn: 'Mutex::lock() may block the thread if another thread holds the lock',
+          explanationEn: 'lock() waits until the other thread releases — deadlocks can cause indefinite waiting.',
           difficulty: 2,
           relatedModules: [22],
           timeEstimate: 10,
@@ -5464,6 +5744,7 @@ async fn main() {
     println!("Results: {}, {}", a, b);
 }`,
             explanation: 'tokio::join! รันหลาย futures พร้อมกัน — เร็วกว่ารอทีละอัน เหมาะกับ network requests',
+            explanationEn: 'tokio::join! runs multiple futures concurrently — faster than awaiting sequentially, ideal for network requests.',
             output: 'A: เริ่มโหลด...\nB: เริ่มโหลด...\nB: โหลดเสร็จ!\nA: โหลดเสร็จ!\nResults: A data, B data',
           },
           {
@@ -5499,6 +5780,7 @@ async fn main() {
     }
 }`,
             explanation: 'tokio::spawn รัน task แบบ fire-and-forget / timeout ยกเลิก Future ถ้านานเกินไป — pattern สำคัญสำหรับ network code',
+            explanationEn: 'tokio::spawn runs tasks fire-and-forget / timeout cancels Futures that take too long — essential for network code.',
             output: 'ทำงานอื่นได้เล���...\nSaved: game_state.json\nAPI timeout! ข้ามไปเลย',
           },
           {
@@ -5545,6 +5827,7 @@ async fn main() {
     consumer.await.unwrap();
 }`,
             explanation: 'tokio::sync::mpsc = async channel ไม่ block thread / while let Some(x) = rx.recv().await = รอ message จนกว่า channel จะปิด',
+            explanationEn: 'tokio::sync::mpsc = async channel that does not block / while let Some(x) = rx.recv().await waits for messages until the channel closes.',
             output: '[+] BM joined\n[chat] BM: สวัสดีครับ\n[+] Nat joined\n[-] BM left\n[system] Event stream closed',
           },
         ],
@@ -5555,8 +5838,24 @@ async fn main() {
           'tokio::join! รันหลาย futures พร้อมกัน',
           'Async เหมาะกับ I/O / Threads เหมาะกับ CPU-intensive',
         ],
+        keyPointsEn: ['async fn returns a Future — must .await to execute', 'tokio is the most popular async runtime', '#[tokio::main] enables async in main', 'tokio::join! runs multiple futures concurrently', 'Async is ideal for I/O / Threads for CPU-intensive work'],
+        contentEn: `# Async/Await — Do Multiple Things Without Blocking
+
+## Difference from threads:
+- Thread = truly parallel execution
+- Async = cooperative switching (concurrent) — ideal for I/O
+
+## Requires a runtime:
+Rust has no built-in async runtime — use a library like **tokio**
+
+## Keywords:
+- \`async fn\` — returns a Future
+- \`.await\` — waits for a Future to complete
+- \`tokio::spawn\` — creates an async task`,
         analogy: 'Async เหมือนสั่งอาหาร 3 ร้านพร้อมกันผ่าน Grab — ไม่ต้องรอร้านแรกเสร็จก่อนสั่งร้านสอง / Sequential เหมือนเดินไปซื้อเองทีละร้าน',
+        analogyEn: 'Async is like ordering from 3 restaurants on Grab simultaneously — no waiting for one to finish before ordering the next.',
         funFact: 'Rust async เป็น "zero-cost" — ไม่มี overhead จาก runtime ตอนไม่ได้ใช้ ต่างจาก Go/Node.js ที่ async ติดมากับภาษาเลย!',
+        funFactEn: 'Rust async is "zero-cost" — no runtime overhead when you do not use it, unlike Go/Node.js where the runtime is always present.',
       },
     ],
     quiz: {
@@ -5568,6 +5867,9 @@ async fn main() {
           options: ['ไม่ต้อง มีในตัว', 'tokio (หรือ async-std)', 'asyncio', 'threads'],
           correctAnswer: 1,
           explanation: 'Rust ไม่มี async runtime ในตัว — ต้องใช้ library เช่น tokio หรือ async-std',
+          questionEn: 'What library does Rust need for async?',
+          optionsEn: ['Not needed, built-in', 'tokio (or async-std)', 'asyncio', 'threads'],
+          explanationEn: 'Rust has no built-in async runtime — you need tokio or async-std.',
           difficulty: 1,
           relatedModules: [23, 20],
           timeEstimate: 8,
@@ -5578,6 +5880,8 @@ async fn main() {
           question: 'รอ async function:\n\nlet result = fetch_data().___;\nprintln!("{}", result);',
           correctAnswer: 'await',
           explanation: '.await รอ Future ให้เสร็จ — ต้องอยู่ใน async context',
+          questionEn: 'Wait for an async function: fetch_data().___',
+          explanationEn: '.await waits for the Future to complete — must be inside an async context.',
           difficulty: 1,
           relatedModules: [23],
           timeEstimate: 8,
@@ -5594,6 +5898,9 @@ async fn main() {
           ],
           correctAnswer: 1,
           explanation: 'Async = cooperative multitasking (สลับ) / Threads = preemptive (ทำพร้อมกันจริง)',
+          questionEn: 'How does async differ from threads?',
+          optionsEn: ['Async is always faster', 'Async switches cooperatively (concurrent) / Threads run in parallel', 'No difference', 'Threads are Rust-only / Async is universal'],
+          explanationEn: 'Async = cooperative multitasking / Threads = preemptive parallel execution.',
           difficulty: 2,
           relatedModules: [22, 23],
           timeEstimate: 12,
@@ -5604,6 +5911,8 @@ async fn main() {
           question: 'async fn จะทำงานทันทีที่เรียก',
           correctAnswer: 'false',
           explanation: 'async fn return Future — ต้อง .await หรือ spawn ถึงจะทำงานจริง (lazy)',
+          questionEn: 'An async fn executes immediately when called',
+          explanationEn: 'async fn returns a Future — it must be .awaited or spawned to actually run (lazy evaluation).',
           difficulty: 2,
           relatedModules: [23],
           timeEstimate: 10,
@@ -5620,6 +5929,9 @@ async fn main() {
           ],
           correctAnswer: 1,
           explanation: 'spawn = fire-and-forget (รันพื้นหลัง) / .await = block current task จนกว่า future จะเสร็จ',
+          questionEn: 'How does tokio::spawn differ from .await?',
+          optionsEn: ['No difference', 'spawn runs independently / .await blocks until complete', 'spawn is faster', 'await only works in main'],
+          explanationEn: 'spawn = fire-and-forget (background) / .await blocks the current task until the future completes.',
           difficulty: 2,
           relatedModules: [22, 23],
           timeEstimate: 12,
@@ -5630,6 +5942,8 @@ async fn main() {
           question: 'รัน 2 futures พร้อมกัน:\n\nlet (a, b) = tokio::___!(\n    fetch_user(),\n    fetch_posts(),\n);',
           correctAnswer: 'join',
           explanation: 'tokio::join! รันหลาย futures พร้อมกัน (concurrent) — เร็วกว่า await ทีละตัว เหมือน Promise.all() ใน JS',
+          questionEn: 'Run 2 futures concurrently: tokio::___!(fetch_user(), fetch_posts())',
+          explanationEn: 'tokio::join! runs multiple futures concurrently — like Promise.all() in JavaScript.',
           difficulty: 2,
           relatedModules: [23],
           timeEstimate: 10,
@@ -5646,6 +5960,10 @@ async fn main() {
           ],
           correctAnswer: 1,
           explanation: 'Rust philosophy: "you don\'t pay for what you don\'t use" — ถ้าไม่ต้อง async ก็ไม่เสีย overhead จาก runtime เลย',
+          questionEn: '(Cumulative) Why does Rust async need an external runtime while Node.js/Go do not?',
+          optionsEn: ['Rust is incomplete', 'Zero-cost abstraction — no overhead for programs not using async', 'tokio is faster than built-in', 'Rust is a systems language'],
+          explanationEn: 'Rust philosophy: "you don\'t pay for what you don\'t use" — no async overhead when you do not need it.',
+          hintsEn: ['Go includes a goroutine runtime in every binary / Rust without async has zero runtime overhead.'],
           difficulty: 3,
           relatedModules: [1, 23],
           hints: ['คิดว่า Go มี goroutine ทุก binary ต้องมี runtime / Rust binary ที่ไม่ใช้ async ไม่มี runtime overhead เลย'],
@@ -5729,6 +6047,7 @@ fn main() {
     }
 }`,
             explanation: 'dyn Trait ทำให้เก็บ type ต่างกันใน collection เดียว — ตัดสินใจว่าเรียก method ไหนตอน runtime',
+            explanationEn: 'dyn Trait allows storing different types in one collection — method resolution happens at runtime.',
             output: 'Drawing Circle(r=5)\nDrawing Square(s=3)',
           },
           {
@@ -5777,6 +6096,7 @@ fn main() {
     println!("Shield needs {} materials", Shield::materials_needed());
 }`,
             explanation: 'Associated types ดีกว่า generics เมื่อ type มีแค่ค่าเดียวที่สมเหตุสมผล — Iterator ใช้ type Item แทน Iterator<T> เพราะแต่ละ iterator มี item type เดียว',
+            explanationEn: 'Associated types are preferable when only one type makes sense — Iterator uses type Item instead of Iterator<T> since each iterator has exactly one item type.',
             output: 'Crafting sword from: ["Iron", "Wood", "Gem"]\nCrafting shield from: [("Steel", 5), ("Leather", 3)]\nSword needs 3 materials\nShield needs 2 materials',
           },
           {
@@ -5821,6 +6141,7 @@ fn main() {
     println!("Speed up: {:?}", speed_up);
 }`,
             explanation: 'implement Add trait = ใช้ + ได้ / implement Mul trait = ใช้ * ได้ — operator overloading ผ่าน traits ใน std::ops',
+            explanationEn: 'Implementing Add enables + / implementing Mul enables * — operator overloading via std::ops traits.',
             output: 'Velocity: GameVector { x: 3.0, y: 4.0 } (speed: 5.0)\nCombined: GameVector { x: 4.0, y: 6.0 }\nSpeed up: GameVector { x: 6.0, y: 8.0 }',
           },
           {
@@ -5872,6 +6193,7 @@ fn main() {
     println!("After hit: {} (alive: {})", boss, boss.is_alive());
 }`,
             explanation: 'Trait inheritance: Damageable ต้อง implement Entity ก่อน / impl Trait return type ไม่ต้องบอก concrete type — ซ่อน implementation ได้',
+            explanationEn: 'Trait inheritance: Damageable requires Entity first / impl Trait as return type hides the concrete type — encapsulating implementation.',
             output: 'Spawned: Dragon Lord (HP: 500)\nAfter hit: Dragon Lord (HP: 380) (alive: true)',
           },
         ],
@@ -5881,8 +6203,26 @@ fn main() {
           'Associated types ลดความซับซ้อนของ generics',
           'Operator overloading ผ่าน std::ops traits',
         ],
+        keyPointsEn: ['dyn Trait = dynamic dispatch (runtime)', 'impl Trait = static dispatch (compile time)', 'Associated types reduce generic complexity', 'Operator overloading via std::ops traits'],
+        contentEn: `# Advanced Traits
+
+## dyn Trait — Dynamic Dispatch
+- \`&dyn Trait\` = trait object (method resolved at runtime)
+- Use when storing different types in the same collection
+
+## impl Trait
+- In parameters: like generics (static dispatch)
+- In return: returns a type implementing the trait without naming it
+
+## Associated Types
+- Types bound to a trait — use instead of generics when only one type is meaningful
+
+## Operator Overloading
+- Implement Add, Sub, Mul traits for +, -, * with custom types`,
         analogy: 'dyn Trait เหมือนรีโมทอเนกประสงค์ — กดปุ่มเปิดเหมือนกัน แต่สิ่งที่เปิดต่างกัน (TV, แอร์, ไฟ) ตัดสินใจตอนกดว่าจะสั่งอะไร',
+        analogyEn: 'dyn Trait is like a universal remote — the power button is the same, but what it controls differs (TV, AC, lights). Decision happens at press time.',
         funFact: 'Rust ใช้ "vtable" สำหรับ trait objects — เหมือนตาราง lookup ที่ runtime ดูว่าต้องเรียก method ไหน',
+        funFactEn: 'Rust uses a "vtable" for trait objects — a lookup table the runtime consults to determine which method to call.',
       },
     ],
     quiz: {
@@ -5899,6 +6239,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'dyn = runtime decision (ช้ากว่านิดหน่อย) / impl = compile time decision (เร็วกว่า)',
+          questionEn: 'How do dyn Trait and impl Trait differ?',
+          optionsEn: ['No difference', 'dyn = dynamic dispatch (runtime) / impl = static dispatch (compile time)', 'dyn is faster', 'impl only works in parameters'],
+          explanationEn: 'dyn = runtime decision (slight overhead) / impl = compile-time decision (no overhead).',
           difficulty: 2,
           relatedModules: [16, 24],
           timeEstimate: 12,
@@ -5909,6 +6252,8 @@ fn main() {
           question: 'สามารถเก็บ Vec<impl Trait> ได้',
           correctAnswer: 'false',
           explanation: 'impl Trait ใน collection ใช้ไม่ได้ — ต้องใช้ Vec<Box<dyn Trait>> แทน',
+          questionEn: 'You can store Vec<impl Trait>',
+          explanationEn: 'impl Trait cannot be used in collections — use Vec<Box<dyn Trait>> instead.',
           difficulty: 3,
           relatedModules: [24, 21],
           timeEstimate: 12,
@@ -5925,6 +6270,10 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'dyn Trait เป็น unsized type — ไม่รู้ขนาดตอน compile ต้อง Box (pointer บน heap) เพื่อให้มีขนาดคงที่',
+          questionEn: 'Why Box<dyn Trait> instead of just dyn Trait?',
+          optionsEn: ['Box is faster', 'dyn Trait has unknown size at compile time — Box provides a fixed-size heap pointer', 'Just a convention', 'dyn Trait does not exist'],
+          explanationEn: 'dyn Trait is unsized — its size is unknown at compile time. Box provides a fixed-size pointer on the heap.',
+          hintsEn: ['Circle and Square have different sizes — Vec needs to know every element\'s size.'],
           difficulty: 3,
           relatedModules: [8, 21, 24],
           hints: ['คิดว่า Circle กับ Square ขนาดต่างกัน — Vec ต้องรู้ขนาดทุก element'],
@@ -5942,6 +6291,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'Iterator มี type Item (associated) ไม่ใช่ Iterator<T> — เพราะแต่ละ type implement Iterator ได้แค่ครั้งเดียว (มี item type เดียว)',
+          questionEn: 'How do associated types differ from generics?',
+          optionsEn: ['No difference', 'Associated type has one value per impl / generics can have many', 'Generics are faster', 'Associated types only work with structs'],
+          explanationEn: 'Iterator uses type Item (associated) — each type implements Iterator once with exactly one item type.',
           difficulty: 2,
           relatedModules: [17, 24],
           timeEstimate: 15,
@@ -5952,6 +6304,8 @@ fn main() {
           question: 'Operator overloading สำหรับ +:\n\nimpl ___ for Point {\n    type Output = Point;\n    fn add(self, other: Point) -> Point { ... }\n}',
           correctAnswer: 'Add',
           explanation: 'implement std::ops::Add trait เพื่อใช้ operator + กับ custom type',
+          questionEn: 'Operator overloading for +: impl ___ for Point { ... }',
+          explanationEn: 'Implement std::ops::Add trait to use + with a custom type.',
           difficulty: 2,
           relatedModules: [16, 24],
           timeEstimate: 10,
@@ -5962,6 +6316,8 @@ fn main() {
           question: 'trait A: B หมายถึง type ที่ implement A ต้อง implement B ด้วย',
           correctAnswer: 'true',
           explanation: 'Trait inheritance/supertrait — trait A: B หมายถึง B เป็น prerequisite ของ A ต้อง implement B ก่อนถึงจะ implement A ได้',
+          questionEn: 'trait A: B means any type implementing A must also implement B',
+          explanationEn: 'Trait inheritance — trait A: B means B is a prerequisite. You must implement B before A.',
           difficulty: 2,
           relatedModules: [16, 24],
           timeEstimate: 10,
@@ -5978,6 +6334,10 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'impl Trait ใน return = concrete type เดียว (compiler รู้ตอน compile) / Box<dyn Trait> = อาจ return type ต่างๆ ตาม condition (runtime decision)',
+          questionEn: '(Cumulative) How do -> impl Display and -> Box<dyn Display> differ?',
+          optionsEn: ['No difference', 'impl = same type in all branches (static) / dyn = different types per branch (dynamic)', 'Box is faster', 'impl only works in parameters'],
+          explanationEn: 'impl Trait = single concrete type (compile-time) / Box<dyn Trait> = can return different types per branch (runtime).',
+          hintsEn: ['With impl Trait, every branch must return the same type — Box<dyn> allows different types.'],
           difficulty: 3,
           relatedModules: [17, 21, 24],
           hints: ['impl Trait return ทุก branch ต้อง return type เดียวกัน — Box<dyn> แต่ละ branch return type ต่างได้'],
@@ -6047,6 +6407,7 @@ fn main() {
     println!("{:?}", scores);
 }`,
             explanation: 'macro_rules! สร้าง macro ด้วย pattern matching / $x:expr = expression / $(...),* = ซ้ำหลายตัว',
+            explanationEn: 'macro_rules! creates macros via pattern matching / $x:expr = expression / $(...),* = zero or more repetitions.',
             output: 'Hello!\nHello, Ferris!\n[100, 85, 92]',
           },
           {
@@ -6090,6 +6451,7 @@ fn main() {
     println!("Result: {}", result);
 }`,
             explanation: 'macro ช่วยลดโค้ดซ้ำ — hashmap! ใช้แทน HashMap::new() + insert หลายบรรทัด / time_it! วัดเวลาง่ายๆ',
+            explanationEn: 'Macros reduce boilerplate — hashmap! replaces HashMap::new() + multiple inserts / time_it! measures execution time.',
             output: '{"BM": 100, "Nat": 95, "Ferris": 88}\nCalculation: 1.2ms\nResult: 499999500000',
           },
           {
@@ -6135,6 +6497,7 @@ fn main() {
     println!("Clone: {:?}", config.clone());
 }`,
             explanation: '#[derive] เป็น procedural macro ที่ compiler สร้างโค้ดให้ / macro_rules! เราสร้างเองได้ — ลดโค้ดซ้ำ',
+            explanationEn: '#[derive] is a procedural macro that generates code / macro_rules! lets you create your own — reducing repetition.',
             output: 'GameConfig {\n    difficulty: "normal",\n    max_players: 4,\n    enable_pvp: false,\n}\nSame? false\nClone: GameConfig { difficulty: "normal", max_players: 4, enable_pvp: false }',
           },
         ],
@@ -6145,8 +6508,23 @@ fn main() {
           '$(...),* = repetition (ซ้ำหลายตัว)',
           '#[derive(...)] เป็น procedural macro',
         ],
+        keyPointsEn: ['Macros generate code at compile time', 'macro_rules! uses pattern matching on Rust syntax', '$x:expr = expression, $x:ty = type', '$(...),* = repetition (zero or more)', '#[derive(...)] is a procedural macro'],
+        contentEn: `# Macros — Code That Writes Code
+
+A macro is "metaprogramming" — code that generates code at compile time.
+
+## 2 Types:
+1. **Declarative macros** (\`macro_rules!\`) — pattern matching on syntax
+2. **Procedural macros** — code that processes TokenStreams
+
+## macro_rules! — Most commonly used
+- Invoked with \`!\` (e.g., \`println!\`, \`vec!\`)
+- Pattern matching on Rust syntax
+- Expanded at compile time`,
         analogy: 'Macro เหมือนเครื่องปั้มพิมพ์ — ใส่แม่พิมพ์ (pattern) แล้วปั้มโค้ดออกมาหลายชิ้น ไม่ต้องเขียนซ้ำ',
+        analogyEn: 'A macro is like a stamp mold — set the template and stamp out code in bulk.',
         funFact: 'println! เป็น macro ไม่ใช่ function — เพราะมันต้องตรวจ format string ตอน compile time!',
+        funFactEn: 'println! is a macro, not a function — because it validates the format string at compile time!',
       },
     ],
     quiz: {
@@ -6163,6 +6541,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: '! หลังชื่อหมายถึงเรียก macro — macro ถูก expand เป็นโค้ดจริงตอน compile',
+          questionEn: 'Why does println! have an exclamation mark?',
+          optionsEn: ['Required', 'It is a macro, not a function', 'It panics on error', 'Just a name'],
+          explanationEn: '! after a name means macro invocation — macros expand into real code at compile time.',
           difficulty: 1,
           relatedModules: [1, 2, 25],
           timeEstimate: 8,
@@ -6173,6 +6554,8 @@ fn main() {
           question: 'Macro ทำงานตอน runtime',
           correctAnswer: 'false',
           explanation: 'Macro expand ตอน compile time — runtime เห็นแค่โค้ดที่ macro สร้างออกมา',
+          questionEn: 'Macros execute at runtime',
+          explanationEn: 'Macros expand at compile time — the runtime only sees the generated code.',
           difficulty: 1,
           relatedModules: [25],
           timeEstimate: 8,
@@ -6189,6 +6572,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'vec! เป็น macro — สังเกตจาก ! ท้ายชื่อ',
+          questionEn: 'What is vec![1, 2, 3]?',
+          optionsEn: ['function call', 'macro invocation', 'method call', 'closure'],
+          explanationEn: 'vec! is a macro — note the ! at the end.',
           difficulty: 1,
           relatedModules: [15, 25],
           timeEstimate: 8,
@@ -6199,6 +6585,8 @@ fn main() {
           question: 'สร้าง macro ง่ายๆ:\n\n___! greet {\n    () => { println!("Hi!"); };\n}',
           correctAnswer: 'macro_rules',
           explanation: 'macro_rules! ใช้สร้าง declarative macro ใน Rust',
+          questionEn: 'Create a simple macro: ___! greet { () => { println!("Hi!"); }; }',
+          explanationEn: 'macro_rules! creates declarative macros in Rust.',
           difficulty: 2,
           relatedModules: [25],
           timeEstimate: 10,
@@ -6215,6 +6603,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: '$(...),* = repetition — match 0+ items คั่นด้วย comma / $x:expr = แต่ละ item เป็น expression',
+          questionEn: 'What does $( $x:expr ),* mean in a macro?',
+          optionsEn: ['A single expression', 'Zero or more expressions separated by commas', 'A type specifier', 'A variable name'],
+          explanationEn: '$(...),* = repetition matching 0+ comma-separated items / $x:expr = each item is an expression.',
           difficulty: 2,
           relatedModules: [25],
           timeEstimate: 12,
@@ -6231,6 +6622,10 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: '#[derive] เป็น procedural macro — compiler รันโค้ด Rust เพื่อสร้าง impl ให้อัตโนมัติ (ต่างจาก macro_rules! ที่ใช้ pattern matching)',
+          questionEn: '(Cumulative) What type of macro is #[derive(Debug, Clone, Serialize)]?',
+          optionsEn: ['Declarative macro', 'Procedural derive macro', 'Function-like macro', 'Not a macro'],
+          explanationEn: '#[derive] is a procedural macro — the compiler runs Rust code to generate impl blocks automatically.',
+          hintsEn: ['Derive macros analyze the struct definition and generate the impl block.'],
           difficulty: 3,
           relatedModules: [16, 25],
           hints: ['derive macro เป็น procedural macro ประเภทหนึ่ง — มันวิเคราะห์ struct definition แล้วสร้าง impl ให้'],
@@ -6242,6 +6637,8 @@ fn main() {
           question: 'macro ใน Rust สามารถรับ type ต่างๆ เป็น parameter ได้ (เช่น $t:ty)',
           correctAnswer: 'true',
           explanation: 'macro fragment types: expr (expression), ty (type), ident (identifier), stmt (statement), pat (pattern) — รับได้หลาย syntax fragments',
+          questionEn: 'Rust macros can accept various types as parameters (e.g., $t:ty)',
+          explanationEn: 'Macro fragment types: expr, ty, ident, stmt, pat — macros can match many syntax fragments.',
           difficulty: 2,
           relatedModules: [25],
           timeEstimate: 10,
@@ -6328,6 +6725,7 @@ mod tests {
     }
 }`,
             explanation: '#[test] ทำให้ function เป็น test / assert_eq! ตรวจว่าเท่ากัน / #[should_panic] ตรวจว่า panic',
+            explanationEn: '#[test] marks a function as a test / assert_eq! verifies equality / #[should_panic] asserts the code panics.',
             output: 'running 5 tests\ntest tests::test_normal_damage ... ok\ntest tests::test_no_negative_damage ... ok\ntest tests::test_zero_defense ... ok\ntest tests::test_critical_hit ... ok\ntest tests::test_empty_vec_panics ... ok',
           },
           {
@@ -6406,6 +6804,7 @@ mod tests {
     }
 }`,
             explanation: 'จัดกลุ่ม tests ใน mod tests / helper function ลดโค้ดซ้ำ / test ทั้ง happy path และ error cases',
+            explanationEn: 'Group tests in mod tests / helper functions reduce duplication / test both happy paths and error cases.',
             output: 'running 4 tests\ntest tests::test_add_item ... ok\ntest tests::test_full_inventory ... ok\ntest tests::test_remove_item ... ok\ntest tests::test_remove_nonexistent ... ok',
           },
           {
@@ -6469,6 +6868,7 @@ mod tests {
     }
 }`,
             explanation: 'Test function return Result — ใช้ ? ได้สะดวก / Custom messages ใน assert! ช่วย debug / ทดสอบ edge cases สำคัญ',
+            explanationEn: 'Test functions returning Result allow the ? operator / Custom assert messages aid debugging / Always test edge cases.',
             output: 'running 5 tests\ntest tests::test_parse_valid ... ok\ntest tests::test_parse_invalid_format ... ok\ntest tests::test_parse_invalid_number ... ok\ntest tests::test_top_scores ... ok\ntest tests::test_top_scores_more_than_available ... ok',
           },
         ],
@@ -6479,8 +6879,29 @@ mod tests {
           '#[should_panic] ตรวจว่า function panic',
           'Integration tests อยู่ใน tests/ directory',
         ],
+        keyPointsEn: ['#[test] marks a function as a test case', 'assert!, assert_eq!, assert_ne! verify conditions', 'cargo test runs all tests', '#[should_panic] verifies a function panics', 'Integration tests reside in tests/ directory'],
+        contentEn: `# Testing — Verifying Your Code Works
+
+Integration tests exercise the public API surface of your crate, verifying that multiple modules interact correctly under realistic conditions.
+
+## Unit Tests
+- Live in the same file as the code
+- Use \`#[cfg(test)]\` module and \`#[test]\` attribute
+- Run with \`cargo test\`
+
+## Assert macros:
+- \`assert!(bool)\` — asserts true
+- \`assert_eq!(a, b)\` — asserts equality
+- \`assert_ne!(a, b)\` — asserts inequality
+- \`#[should_panic]\` — asserts code panics
+
+## Integration Tests
+- Located in \`tests/\` directory
+- Test from an external perspective`,
         analogy: 'Test เหมือนซ้อมสอบ — ทำก่อนสอบจริง (deploy) เพื่อมั่นใจว่าพร้อม',
+        analogyEn: 'Tests are like practice exams — take them before the real exam (deploy) to ensure readiness.',
         funFact: 'cargo test รัน tests แบบ parallel โดย default — ทำให้เร็ว! ถ้าต้องการ sequential ใช้ --test-threads=1',
+        funFactEn: 'cargo test runs tests in parallel by default — for sequential, use --test-threads=1.',
       },
     ],
     quiz: {
@@ -6491,6 +6912,8 @@ mod tests {
           question: 'เขียน test function:\n\n#[___]\nfn test_add() {\n    assert_eq!(2 + 2, 4);\n}',
           correctAnswer: 'test',
           explanation: '#[test] attribute ทำเครื่องหมายว่า function นี้เป็น test',
+          questionEn: 'Write a test function: #[___] fn test_add() { assert_eq!(2+2, 4); }',
+          explanationEn: 'The #[test] attribute marks a function as a test case.',
           difficulty: 1,
           relatedModules: [26],
           timeEstimate: 8,
@@ -6507,6 +6930,9 @@ mod tests {
           ],
           correctAnswer: 1,
           explanation: 'assert_eq! ตรวจว่า 2 ค่าเท่ากัน — ถ้าไม่เท่า test จะ fail พร้อมแสดงค่าทั้งสอง',
+          questionEn: 'What does assert_eq!(a, b) do?',
+          optionsEn: ['assigns a = b', 'checks a == b; fails if different', 'checks a != b', 'prints a and b'],
+          explanationEn: 'assert_eq! checks two values are equal — if not, the test fails showing both values.',
           difficulty: 1,
           relatedModules: [26],
           timeEstimate: 8,
@@ -6518,6 +6944,9 @@ mod tests {
           options: ['cargo run', 'cargo test', 'cargo check', 'cargo build --test'],
           correctAnswer: 1,
           explanation: 'cargo test compile แล้วรัน tests ทั้งหมดในโปรเจค',
+          questionEn: 'Which command runs tests?',
+          optionsEn: ['cargo run', 'cargo test', 'cargo check', 'cargo build --test'],
+          explanationEn: 'cargo test compiles and runs all tests in the project.',
           difficulty: 1,
           relatedModules: [2, 26],
           timeEstimate: 8,
@@ -6528,6 +6957,8 @@ mod tests {
           question: '#[should_panic] ทำให้ test pass เมื่อโค้ดใน test panic',
           correctAnswer: 'true',
           explanation: '#[should_panic] กลับผลลัพธ์ — panic = pass / ไม่ panic = fail',
+          questionEn: '#[should_panic] causes the test to pass when code panics',
+          explanationEn: '#[should_panic] inverts the result — panic = pass / no panic = fail.',
           difficulty: 2,
           relatedModules: [26],
           timeEstimate: 10,
@@ -6544,6 +6975,9 @@ mod tests {
           ],
           correctAnswer: 1,
           explanation: '#[cfg(test)] = conditional compilation — โค้ดข้างในจะถูก compile เฉพาะตอน cargo test ไม่รวมใน production build',
+          questionEn: 'What does #[cfg(test)] do?',
+          optionsEn: ['Makes tests faster', 'Module only compiled during cargo test', 'Marks function as test', 'Imports test framework'],
+          explanationEn: '#[cfg(test)] = conditional compilation — code inside is only compiled during cargo test, not in production.',
           difficulty: 2,
           relatedModules: [26],
           timeEstimate: 10,
@@ -6554,6 +6988,8 @@ mod tests {
           question: 'ตรวจว่า 2 ค่าไม่เท่ากัน:\n\n___!(result, expected_wrong_value);',
           correctAnswer: 'assert_ne',
           explanation: 'assert_ne! (assert not equal) ตรวจว่า 2 ค่าไม่เท่ากัน — ถ้าเท่ากัน test fail',
+          questionEn: 'Assert two values are not equal: ___!(result, wrong_value);',
+          explanationEn: 'assert_ne! checks two values differ — if equal, the test fails.',
           difficulty: 1,
           relatedModules: [26],
           timeEstimate: 8,
@@ -6570,6 +7006,9 @@ mod tests {
           ],
           correctAnswer: 1,
           explanation: 'Return Result ทำให้ใช้ ? ได้ — สะดวกเมื่อ test ต้องเรียก function ที่ return Result หลายตัว แทน unwrap() ทุกบรรทัด',
+          questionEn: '(Cumulative) What advantage does a test returning Result<(), String> provide?',
+          optionsEn: ['Faster than assert!', 'Can use ? operator — avoids unwrap() everywhere', 'No need for #[test]', 'Test always passes'],
+          explanationEn: 'Returning Result allows the ? operator — much cleaner than unwrap() on every line.',
           difficulty: 2,
           relatedModules: [14, 26],
           timeEstimate: 12,
@@ -6638,6 +7077,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }`,
             explanation: 'ทุก file operation return Result — ใช้ ? เพื่อ propagate error / BufReader อ่านทีละบรรทัดประหยัด memory',
+            explanationEn: 'Every file operation returns Result — use ? to propagate errors / BufReader reads line by line to conserve memory.',
             output: '=== File Content ===\nBM:100\nNat:95\nFerris:88\nBM scored 100\nNat scored 95\nFerris scored 88',
           },
           {
@@ -6673,6 +7113,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }`,
             explanation: 'OpenOptions ให้ control มากกว่า fs::write — append ไม่ลบข้อมูลเดิม / Path::exists() ตรวจว่ามีไฟล์หรือไม่',
+            explanationEn: 'OpenOptions provides finer control than fs::write — append preserves existing content / Path::exists() checks file existence.',
             output: '=== Activity Log ===\n[2026-05-22] Player joined\n[2026-05-22] Monster defeated: Dragon\n[2026-05-22] Item found: Gold x500\n\nSave exists? false',
           },
           {
@@ -6723,6 +7164,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }`,
             explanation: 'ตัวอย่างจริง: save/load game — เขียน JSON + อ่าน custom format ทีละบรรทัด / split_once แยก key:value',
+            explanationEn: 'Real-world example: save/load game — write JSON + read custom format line by line / split_once splits key:value.',
             output: 'Saved: {"player":"BM","score":9999,"level":42}\nScores: {"BM": 100, "Nat": 95, "Ferris": 88}',
           },
           {
@@ -6759,6 +7201,7 @@ fn main() {
     }
 }`,
             explanation: 'PathBuf/Path จัดการ file paths ข้าม OS ได้ (Windows ใช้ \\ / Unix ใช้ /) / read_dir อ่านรายชื่อไฟล์ในโฟลเดอร์',
+            explanationEn: 'PathBuf/Path handle cross-OS file paths (Windows \\, Unix /) / read_dir lists directory contents.',
             output: 'Config: /home/user/.config/game.toml\nFile name: Some("game.json")\nExtension: Some("json")\nParent: Some("/home/user/saves")\nIs absolute: true\n\n=== Files in current dir ===\n  [FILE] ./Cargo.toml\n  [DIR ] ./src\n  ...',
           },
         ],
@@ -6768,8 +7211,24 @@ fn main() {
           'ทุก file op return Result — ต้องจัดการ error',
           'Path/PathBuf สำหรับจัดการ file paths',
         ],
+        keyPointsEn: ['fs::read_to_string reads entire file / fs::write writes entire file', 'BufReader reads line by line (better for large files)', 'Every file op returns Result — errors must be handled', 'Path/PathBuf for cross-platform path manipulation'],
+        contentEn: `# File I/O in Rust
+
+## Reading:
+- \`fs::read_to_string(path)\` — reads entire file into a String
+- \`BufReader\` — reads line by line (memory-efficient)
+
+## Writing:
+- \`fs::write(path, content)\` — overwrites entire file
+- \`File::create\` + \`write!\` — more control
+- \`OpenOptions\` — append, create, etc.
+
+## Everything returns Result!
+Files may not exist, permission denied, disk full — every case must be handled.`,
         analogy: 'File I/O เหมือนเปิด-อ่าน-เขียนสมุดบันทึก / BufReader เหมือนอ่านทีละหน้า แทนที่จะถ่ายเอกสารทั้งเล่มมาก่อน',
+        analogyEn: 'File I/O is like reading/writing a notebook / BufReader reads one page at a time instead of photocopying the whole book.',
         funFact: 'Rust ใช้ RAII (Resource Acquisition Is Initialization) — ไฟล์ถูกปิดอัตโนมัติเมื่อ File ตัวแปร out of scope!',
+        funFactEn: 'Rust uses RAII — files are automatically closed when the File variable goes out of scope!',
       },
     ],
     quiz: {
@@ -6780,6 +7239,8 @@ fn main() {
           question: 'อ่านไฟล์ทั้งหมดเป็น String:\n\nlet content = fs::___(\"data.txt\")?;',
           correctAnswer: 'read_to_string',
           explanation: 'fs::read_to_string() อ่านเนื้อหาทั้งไฟล์เป็น String',
+          questionEn: 'Read entire file as String: fs::___("data.txt")?;',
+          explanationEn: 'fs::read_to_string() reads the entire file into a String.',
           difficulty: 1,
           relatedModules: [27],
           timeEstimate: 8,
@@ -6796,6 +7257,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'File I/O มีหลายกรณีที่อาจ error — Rust บังคับให้จัดการทุกกรณี',
+          questionEn: 'Why do file operations return Result?',
+          optionsEn: ['Different file speeds', 'Errors can occur (not found, permission denied, disk full)', 'All Rust functions return Result', 'No reason'],
+          explanationEn: 'File I/O has many failure modes — Rust forces you to handle every case.',
           difficulty: 1,
           relatedModules: [14, 27],
           timeEstimate: 10,
@@ -6806,6 +7270,8 @@ fn main() {
           question: 'ต้องเรียก file.close() เมื่อใช้ไฟล์เสร็จใ��� Rust',
           correctAnswer: 'false',
           explanation: 'Rust ใช้ RAII — File ถูกปิดอัตโนมัติเมื่อ out of scope ไม่ต���อง close() เอง',
+          questionEn: 'You must call file.close() when done with a file in Rust',
+          explanationEn: 'Rust uses RAII — files close automatically when the variable goes out of scope.',
           difficulty: 2,
           relatedModules: [8, 27],
           timeEstimate: 10,
@@ -6822,6 +7288,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'append(true) เปิดไฟล์แบบเขียนต่อท้าย — ข้อมูลเดิมยังอยู่ เขียนใหม่ต่อท้าย (เหมือน >> ใน terminal)',
+          questionEn: 'What does OpenOptions::new().append(true).open(path) do?',
+          optionsEn: ['Deletes file, creates new', 'Opens in append mode — writes at end, preserves existing', 'Read-only', 'Read-write'],
+          explanationEn: 'append(true) opens in append mode — existing content preserved, new data written at end (like >> in terminal).',
           difficulty: 2,
           relatedModules: [27],
           timeEstimate: 10,
@@ -6832,6 +7301,8 @@ fn main() {
           question: 'ตรวจว่าไฟล์มีอยู่:\n\nlet exists = Path::new("data.txt").___();',
           correctAnswer: 'exists',
           explanation: 'Path::exists() return bool — ตรวจว่า path นั้นมีอยู่จริงในระบบไฟล์หรือไม่',
+          questionEn: 'Check if file exists: Path::new("data.txt").___();',
+          explanationEn: 'Path::exists() returns bool — checks whether the path exists on the filesystem.',
           difficulty: 1,
           relatedModules: [27],
           timeEstimate: 8,
@@ -6848,6 +7319,10 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'ไฟล์ 1GB ถ้า read_to_string จะใช้ RAM 1GB! BufReader อ่านทีละบรรทัดประหยัด memory มาก',
+          questionEn: '(Cumulative) When is BufReader better than read_to_string?',
+          optionsEn: ['Files smaller than 1KB', 'Very large files — reads line by line without loading everything', 'When writing', 'No advantage'],
+          explanationEn: 'A 1GB file with read_to_string uses 1GB RAM! BufReader reads line by line, using far less memory.',
+          hintsEn: ['What happens with a 10GB file using read_to_string?'],
           difficulty: 2,
           relatedModules: [15, 27],
           hints: ['คิดว่าถ้าไฟล์ขนาด 10GB read_to_string จะใช้ RAM เท่าไหร่?'],
@@ -6865,6 +7340,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'PathBuf = owned (เหมือน String) / &Path = borrowed (เหมือน &str) — pattern เดียวกัน: owned vs reference',
+          questionEn: 'PathBuf and &Path are comparable to what?',
+          optionsEn: ['Vec and &[T]', 'String and &str', 'i32 and &i32', 'Box and &T'],
+          explanationEn: 'PathBuf = owned (like String) / &Path = borrowed (like &str) — same pattern.',
           difficulty: 2,
           relatedModules: [10, 27],
           timeEstimate: 12,
@@ -6945,6 +7423,7 @@ enum Commands {
 // cargo run -- list
 // cargo run -- top 5`,
             explanation: 'clap derive macro สร้าง argument parser จาก struct / Subcommand enum กำหนด sub-commands',
+            explanationEn: 'The clap derive macro generates an argument parser from a struct / Subcommand enum defines sub-commands.',
           },
           {
             code: `// อ่าน input จาก stdin — interactive CLI
@@ -6975,6 +7454,7 @@ fn main() {
     println!("เลเวล: {}", level);
 }`,
             explanation: 'stdin().read_line() อ่าน input จากผู้ใช้ / flush() บังคับให้ print ก่อนรอ input / parse() แปลง string เป็น number',
+            explanationEn: 'stdin().read_line() reads user input / flush() forces output before waiting / parse() converts string to number.',
             output: '=== Character Creator ===\nชื่อตัวละคร: BM\nคลาส: mage\nเลเวล: 50\n\n=== สร้างตัวละครสำเร็จ! ===\nชื่อ: BM\nคลาส: mage\nเลเวล: 50',
           },
           {
@@ -7023,6 +7503,7 @@ fn main() {
     }
 }`,
             explanation: 'env::args() ดึง command line arguments / eprintln! พิมพ์ไป stderr / process::exit(1) จบโปรแกรมพร้อม error code',
+            explanationEn: 'env::args() retrieves CLI arguments / eprintln! prints to stderr / process::exit(1) terminates with an error code.',
             output: 'Found 3 matches for \'rust\' in src/main.rs:\n  L1: // Rust CLI example\n  L5: fn rust_search() {\n  L12: println!("rust is great");',
           },
           {
@@ -7070,6 +7551,7 @@ fn main() {
     println!("  {} 2 files skipped", colored("WARN", "yellow"));
 }`,
             explanation: 'ANSI escape codes ทำให้ CLI มีสี / \\r (carriage return) ทำให้ progress bar อัพเดทบรรทัดเดิมได้',
+            explanationEn: 'ANSI escape codes add color to CLI output / \\r (carriage return) lets the progress bar update in place.',
             output: '=== Downloading Game Assets ===\n  [##############################] 100% \n  ✓ Download complete!\n  INFO 42 files downloaded\n  WARN 2 files skipped',
           },
         ],
@@ -7079,8 +7561,20 @@ fn main() {
           'Subcommand enum กำหนด sub-commands',
           '--help / --version ได้ฟรี',
         ],
+        keyPointsEn: ['clap automatically parses CLI arguments', '#[derive(Parser)] generates a parser from a struct', 'Subcommand enum defines sub-commands', '--help / --version provided for free'],
+        contentEn: `# Building a CLI App — A Real, Usable Tool
+
+## clap — Command Line Argument Parser
+Adds --help, --version, and error messages automatically from your struct definition.
+
+## Steps:
+1. Define argument structure with struct + derive
+2. Parse arguments
+3. Execute logic based on arguments`,
         analogy: 'CLI app เหมือนรีโมท TV — กดปุ่มต่างๆ (arguments) เพื่อสั่งให้โปรแกรมทำสิ่งที่ต้องการ',
+        analogyEn: 'A CLI app is like a TV remote — press different buttons (arguments) to command the program.',
         funFact: 'เครื่องมือ CLI ชื่อดังมากมายเขียนด้วย Rust: ripgrep (rg), fd, bat, exa, starship, zoxide — เร็วกว่า GNU tools!',
+        funFactEn: 'Many famous CLI tools are written in Rust: ripgrep, fd, bat, exa, starship, zoxide — faster than GNU equivalents!',
       },
     ],
     quiz: {
@@ -7092,6 +7586,9 @@ fn main() {
           options: ['argparse', 'clap', 'commander', 'yargs'],
           correctAnswer: 1,
           explanation: 'clap เป็น crate ยอดนิยมสำหรับ Rust CLI — รองรับ derive macro ทำให้ใช้ง่ายมาก',
+          questionEn: 'What is the most popular crate for CLI argument parsing?',
+          optionsEn: ['argparse', 'clap', 'commander', 'yargs'],
+          explanationEn: 'clap is the most popular Rust CLI crate with ergonomic derive macro support.',
           difficulty: 1,
           relatedModules: [28, 20],
           timeEstimate: 8,
@@ -7102,6 +7599,8 @@ fn main() {
           question: 'clap สร้าง --help ให้อัตโนมัติ',
           correctAnswer: 'true',
           explanation: 'clap สร้าง --help, --version และ error messages ให้ฟรี จาก struct definition',
+          questionEn: 'clap automatically generates --help',
+          explanationEn: 'clap generates --help, --version, and error messages for free from your struct.',
           difficulty: 1,
           relatedModules: [28],
           timeEstimate: 8,
@@ -7118,6 +7617,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'CLI ที่ดีใช้ Result + ? แล้วแสดง error ที่เข้าใจง่าย — ไม่ควร panic ใส่ผู้ใช้',
+          questionEn: '(Cumulative) How should a good CLI app handle errors?',
+          optionsEn: ['unwrap() everywhere', 'Result + ? with user-friendly error messages', 'panic!', 'No error handling'],
+          explanationEn: 'A good CLI uses Result + ? and displays clear error messages — never panic at the user.',
           difficulty: 2,
           relatedModules: [14, 27, 28],
           timeEstimate: 12,
@@ -7128,6 +7630,8 @@ fn main() {
           question: 'ดึง command line arguments:\n\nlet args: Vec<String> = std::env::___().collect();',
           correctAnswer: 'args',
           explanation: 'std::env::args() return iterator ของ command line arguments — ตัวแรก (args[0]) คือชื่อโปรแกรม',
+          questionEn: 'Retrieve CLI arguments: std::env::___().collect();',
+          explanationEn: 'std::env::args() returns an iterator of CLI arguments — args[0] is the program name.',
           difficulty: 1,
           relatedModules: [28],
           timeEstimate: 8,
@@ -7144,6 +7648,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'eprintln! พิมพ์ไป stderr (standard error) — ใช้สำหรับ error messages เพื่อแยกจาก output ปกติ (stdout)',
+          questionEn: 'How does eprintln! differ from println!?',
+          optionsEn: ['eprintln is faster', 'eprintln prints to stderr / println to stdout', 'eprintln has color', 'No difference'],
+          explanationEn: 'eprintln! prints to stderr — used for error messages separate from normal stdout output.',
           difficulty: 2,
           relatedModules: [4, 28],
           timeEstimate: 10,
@@ -7154,6 +7661,8 @@ fn main() {
           question: 'process::exit(0) หมายถึงโปรแกรมจบแบบสำเร็จ',
           correctAnswer: 'true',
           explanation: 'exit code 0 = success / exit code 1+ = error — เป็นมาตรฐานของ Unix/Linux ที่ CLI tools ทุกตัวใช้',
+          questionEn: 'process::exit(0) means the program completed successfully',
+          explanationEn: 'Exit code 0 = success / 1+ = error — a Unix/Linux standard used by all CLI tools.',
           difficulty: 2,
           relatedModules: [28],
           timeEstimate: 10,
@@ -7170,6 +7679,9 @@ fn main() {
           ],
           correctAnswer: 1,
           explanation: 'อ่านไฟล์ (27) + จัดการ error ถ้าไฟล์ไม่มี (14) + parse JSON เป็น struct (11) + รับ filename จาก arguments (28) — ทุกอย่างต่อกัน!',
+          questionEn: '(Cumulative) CLI app reading JSON config needs which concepts?',
+          optionsEn: ['File I/O (27) only', 'File I/O (27) + Error Handling (14) + Struct (11) + CLI args (28)', 'CLI args (28) only', 'Must use async (23)'],
+          explanationEn: 'Read file (27) + handle errors (14) + parse JSON into struct (11) + get filename from args (28) — everything connects!',
           difficulty: 2,
           relatedModules: [11, 14, 27, 28],
           timeEstimate: 15,
@@ -7262,6 +7774,7 @@ async fn main() {
     axum::serve(listener, app).await.unwrap();
 }`,
             explanation: 'axum ใช้ Router กำหนด routes + handler functions — type-safe ทั้งหมด compile ไม่ผ่านถ้าผิด type',
+            explanationEn: 'axum uses Router to define routes + handler functions — fully type-safe, won\'t compile with type mismatches.',
           },
           {
             code: `use axum::{
@@ -7314,6 +7827,7 @@ async fn leaderboard(
 // GET /leaderboard?min_score=80
 // GET /player/BM`,
             explanation: 'axum extractors: Path (URL params) / Query (query string) / State (shared app state) — type-safe data extraction from HTTP requests',
+            explanationEn: 'axum extractors: Path (URL params) / Query (query string) / State (shared app state) — type-safe HTTP data extraction.',
           },
           {
             code: `// Middleware + Error handling ใน web server
@@ -7363,6 +7877,7 @@ async fn get_item(name: &str) -> Result<Json<String>, ApiError> {
     }
 }`,
             explanation: 'Custom error types + IntoResponse = type-safe error handling ใน API — แต่ละ error ส่ง HTTP status code ที่ถูกต้อง',
+            explanationEn: 'Custom error types + IntoResponse = type-safe API error handling — each error maps to the correct HTTP status code.',
           },
         ],
         keyPoints: [
@@ -7372,8 +7887,26 @@ async fn get_item(name: &str) -> Result<Json<String>, ApiError> {
           'serde สำหรับ serialize/deserialize JSON',
           'ทุกอย่าง type-safe — ผิด type compile ไม่ผ่าน',
         ],
+        keyPointsEn: ['axum is a web framework by the tokio team', 'Router defines routes / Handler processes requests', 'Json extractor handles JSON serialization', 'serde provides serialize/deserialize', 'Everything is type-safe — type errors cause compile failures'],
+        contentEn: `# Web Server — Building APIs with axum
+
+## axum — web framework by the tokio team
+
+## Core architecture:
+1. **Router** — defines routes (GET /api/scores)
+2. **Handler** — functions processing requests
+3. **Extractor** — pulls data from requests (Json, Path, Query)
+4. **Response** — sends responses (Json, StatusCode)
+
+## Why axum?
+- Built by the tokio team (same ecosystem)
+- Type-safe (type errors caught at compile time)
+- Extremely fast
+- No macro magic (easier than actix-web)`,
         analogy: 'Web server เหมือนร้านอาหาร — Router คือเมนู (บอกว่ามีอะไร) / Handler คือพ่อครัว (ทำตาม order) / Json คือจาน (รูปแบบเสิร์ฟ)',
+        analogyEn: 'A web server is like a restaurant — Router is the menu / Handler is the chef / Json is the plate (serving format).',
         funFact: 'Rust web servers เร็วกว่า Node.js/Express 5-10 เท่า และเร็วกว่า Python/Django 50-100 เท่า ในหลาย benchmarks!',
+        funFactEn: 'Rust web servers are 5-10x faster than Node.js/Express and 50-100x faster than Python/Django in many benchmarks!',
       },
     ],
     quiz: {
@@ -7385,6 +7918,9 @@ async fn get_item(name: &str) -> Result<Json<String>, ApiError> {
           options: ['async-std', 'tokio', 'smol', 'ไม่ต้องใช้'],
           correctAnswer: 1,
           explanation: 'axum สร้างโดย tokio team — ใช้ tokio เป็น async runtime',
+          questionEn: 'Which async runtime does axum use?',
+          optionsEn: ['async-std', 'tokio', 'smol', 'Not needed'],
+          explanationEn: 'axum is built by the tokio team — uses tokio as its async runtime.',
           difficulty: 1,
           relatedModules: [23, 29],
           timeEstimate: 8,
@@ -7401,6 +7937,9 @@ async fn get_item(name: &str) -> Result<Json<String>, ApiError> {
           ],
           correctAnswer: 1,
           explanation: 'serde = SERialize + DEserialize — แปลง struct <-> JSON/TOML/etc.',
+          questionEn: 'What is serde used for?',
+          optionsEn: ['Routing', 'Serializing/deserializing data (e.g., JSON)', 'Database connections', 'HTML rendering'],
+          explanationEn: 'serde = SERialize + DEserialize — converts between structs and JSON/TOML/etc.',
           difficulty: 1,
           relatedModules: [29, 20],
           timeEstimate: 8,
@@ -7411,6 +7950,8 @@ async fn get_item(name: &str) -> Result<Json<String>, ApiError> {
           question: 'axum ต้องใช้ macro บน handler function เหมือน #[get("/")]',
           correctAnswer: 'false',
           explanation: 'axum ใช้ Router::new().route("/", get(handler)) ไม่ต้อง macro บน function — ต่างจาก actix-web',
+          questionEn: 'axum requires a macro on handler functions like #[get("/")]',
+          explanationEn: 'axum uses Router::new().route("/", get(handler)) — no macros on functions, unlike actix-web.',
           difficulty: 2,
           relatedModules: [29],
           timeEstimate: 10,
@@ -7427,6 +7968,9 @@ async fn get_item(name: &str) -> Result<Json<String>, ApiError> {
           ],
           correctAnswer: 1,
           explanation: 'Native code + ไม่มี GC pause + zero-cost abstractions = memory น้อย + latency ต่ำ + throughput สูง',
+          questionEn: '(Cumulative) Why are Rust web servers much faster than Node.js?',
+          optionsEn: ['Rust uses HTTP/3', 'Native code + no GC + zero-cost abstractions', 'Node.js is written in Python', 'Rust uses UDP instead of TCP'],
+          explanationEn: 'Native code + no GC pauses + zero-cost abstractions = low memory + low latency + high throughput.',
           difficulty: 2,
           relatedModules: [1, 8, 23, 29],
           timeEstimate: 15,
@@ -7437,6 +7981,8 @@ async fn get_item(name: &str) -> Result<Json<String>, ApiError> {
           question: 'ดึง URL parameter ใน axum handler:\n\nasync fn get_user(___(name): Path<String>) -> String {\n    format!("User: {}", name)\n}',
           correctAnswer: 'Path',
           explanation: 'Path extractor ดึง URL parameter จาก route เช่น /user/:name — axum destructure ให้เลย',
+          questionEn: 'Extract URL parameter in axum: ___(name): Path<String>',
+          explanationEn: 'Path extractor retrieves URL parameters from the route — axum destructures it for you.',
           difficulty: 2,
           relatedModules: [29],
           timeEstimate: 10,
@@ -7452,7 +7998,10 @@ async fn get_item(name: &str) -> Result<Json<String>, ApiError> {
             'Middleware configuration',
           ],
           correctAnswer: 1,
+          questionEn: 'What is State(state) used for in axum?',
+          optionsEn: ['Storing user sessions', 'Sharing data between all handlers (DB connections, config)', 'Storing HTTP status codes', 'Middleware configuration'],
           explanation: 'State extractor ให้ทุก handler เข้าถึง shared data เช่น DB pool, config — ใช้ Arc เพื��อ share ข้าม threads',
+          explanationEn: 'The State extractor lets all handlers access shared data like DB pools and config — uses Arc for thread-safe sharing.',
           difficulty: 2,
           relatedModules: [21, 22, 29],
           timeEstimate: 12,
@@ -7468,7 +8017,11 @@ async fn get_item(name: &str) -> Result<Json<String>, ApiError> {
             'ทำให้ไม่ต้องจัด��าร error',
           ],
           correctAnswer: 1,
-          explanation: 'Web server รับ requests จากหลาย threads พร้อมกัน — Arc (shared ownership ข้าม threads) + Mutex (exclusive access) ป้องกัน data race',
+explanation: 'Web server รับ requests จากหลาย threads พร้อมกัน — Arc (shared ownership ข้าม threads) + Mutex (exclusive access) ป้องกัน data race',
+          questionEn: '(Cumulative) Why use Arc<Mutex<T>> for web server shared state?',
+          optionsEn: ['Just a convention', 'Arc enables multi-thread access / Mutex prevents data races', 'Improves performance', 'Eliminates error handling'],
+          explanationEn: 'A web server handles concurrent requests — Arc (shared across threads) + Mutex (exclusive access) prevents data races.',
+          hintsEn: ['Two requests modifying the same HashMap simultaneously — you need a lock!'],
           difficulty: 3,
           relatedModules: [21, 22, 29],
           hints: ['คิดว่า request 2 ตัวมาพร้อมกันแล้วจะแก้ไข HashMap เดียวกัน — ต้อง lock!'],
@@ -7576,6 +8129,7 @@ impl std::fmt::Display for AppError {
 // struct, enum, error handling, traits, modules
 // ทุกอย่างที่เรียนมา!`,
             explanation: 'โปรเจคจริงใช้ทุกอย่าง — struct, enum, traits, error handling, modules, file I/O, testing',
+            explanationEn: 'A real project uses everything — structs, enums, traits, error handling, modules, file I/O, and testing.',
           },
         ],
         keyPoints: [
@@ -7585,8 +8139,28 @@ impl std::fmt::Display for AppError {
           'เขียน tests ควบคู่กับ code',
           'ใช้ cargo fmt/clippy ทำให้โค้ดสะอาด',
         ],
+        keyPointsEn: ['Choose a project that interests you — motivation matters!', 'Plan before coding — define structs/enums/modules', 'Handle errors with Result at every point', 'Write tests alongside code', 'Use cargo fmt/clippy for clean code'],
+        contentEn: `# Final Project — Putting It All Together!
+
+## Project Options:
+1. **Game Score Tracker API** — REST API with axum, serde, HashMap
+2. **CLI Todo App** — clap, serde_json, file I/O
+3. **Chat Server** — tokio, channels, Arc<Mutex>
+4. **Markdown to HTML** — file I/O, String processing, regex
+
+## Good project structure:
+\`\`\`
+my-project/
+├── Cargo.toml
+├── src/
+│   ├── main.rs, lib.rs, models.rs, handlers.rs, errors.rs
+├── tests/
+└── README.md
+\`\`\``,
         analogy: 'Final project เหมือนทำอาหารจาน masterpiece — ใช้ทุกเทคนิคที่เรียนมา (หั่น สับ ผัด ทอด) รวมเป็นจานเดียวที่สมบูรณ์',
+        analogyEn: 'The final project is like cooking a masterpiece — every technique you learned combined into one complete creation.',
         funFact: 'โปรเจค Rust ที่ดีที่สุดหลายตัวเกิดจากคนที่เพิ่งเรียน Rust เสร็จ — ripgrep, fd, bat ล้วนเริ่มจาก "ลองทำอะไรสักอย่าง"!',
+        funFactEn: 'Many great Rust projects were created by people who just finished learning — ripgrep, fd, bat all started as "let me try building something"!',
       },
       {
         id: '30-2',
@@ -7626,6 +8200,7 @@ cargo build --release        # optimized build
 rustup target add x86_64-unknown-linux-gnu
 cargo build --release --target x86_64-unknown-linux-gnu`,
             explanation: 'Rust build เป็น single binary ไม่ต้อง install runtime เหมือน Python/Node — แจกไฟล์เดียวใช้ได้เลย!',
+            explanationEn: 'Rust builds a single binary — no runtime needed like Python/Node. One file, just works!',
           },
           {
             code: `// Project structure ตัวอย่าง: Game Score Tracker
@@ -7668,6 +8243,7 @@ enum Commands {
 // cargo run -- top 3
 // cargo run -- stats BM`,
             explanation: 'โปรเจคจริงรวมทุกอย่าง — clap (CLI), modules (แบ่งไฟล์), error handling (Result), file I/O (save/load), collections (HashMap), closures (sort/filter)',
+            explanationEn: 'A real project combines everything — clap (CLI), modules, error handling (Result), file I/O, collections (HashMap), closures.',
           },
         ],
         keyPoints: [
@@ -7676,8 +8252,22 @@ enum Commands {
           'Rust binary = single file, ไม่ต้อง runtime',
           'Cross-compile ข้ามแพลตฟอร์มได้',
         ],
+        keyPointsEn: ['cargo fmt + clippy keep code clean and idiomatic', 'cargo build --release produces an optimized binary', 'Rust binary = single file, no runtime required', 'Cross-compilation to other platforms is straightforward'],
+        contentEn: `# Best Practices
+
+## Code Quality:
+1. \`cargo fmt\` — consistent formatting
+2. \`cargo clippy\` — smart linter for idiomatic Rust
+3. \`cargo doc --open\` — generates documentation
+
+## Deploy:
+- \`cargo build --release\` — optimized binary
+- Single binary, no runtime needed
+- Cross-compile: \`cargo build --target x86_64-unknown-linux-gnu\``,
         analogy: 'Deploy Rust app เหมือนส่ง USB ที่มีโปรแกรมพร้อมใช้ — เสียบแล้วรันได้เลย ไม่ต้อง install อะไรเพิ่ม',
+        analogyEn: 'Deploying a Rust app is like handing someone a USB with the program ready to go — plug in and run.',
         funFact: 'Discord ใช้ Rust ใน production ทำให้ลด memory usage จาก 1GB เหลือ 10MB สำหรับ service ตัวหนึ่ง!',
+        funFactEn: 'Discord uses Rust in production — reducing memory from 1GB to 10MB for one service!',
       },
     ],
     quiz: {
@@ -7689,6 +8279,9 @@ enum Commands {
           options: ['cargo build', 'cargo build --release', 'cargo run', 'cargo test'],
           correctAnswer: 1,
           explanation: '--release flag เปิด optimizations — binary เล็กกว่าและเร็วกว่า debug build มาก',
+          questionEn: 'Which command produces an optimized binary?',
+          optionsEn: ['cargo build', 'cargo build --release', 'cargo run', 'cargo test'],
+          explanationEn: '--release enables optimizations — smaller and significantly faster than debug builds.',
           difficulty: 1,
           relatedModules: [2, 30],
           timeEstimate: 8,
@@ -7705,6 +8298,9 @@ enum Commands {
           ],
           correctAnswer: 1,
           explanation: 'clippy เป็น linter ที่บอกว่าโค้ดควรเขียนยังไงให้เป็น idiomatic Rust',
+          questionEn: 'What does cargo clippy do?',
+          optionsEn: ['Compiles code', 'Lints code — suggests idiomatic Rust', 'Formats code', 'Runs tests'],
+          explanationEn: 'clippy is a linter that suggests how to write more idiomatic Rust code.',
           difficulty: 1,
           relatedModules: [30],
           timeEstimate: 8,
@@ -7721,6 +8317,9 @@ enum Commands {
           ],
           correctAnswer: 'cargo clippy,cargo test,cargo build --release,ส่ง binary ไป server',
           explanation: 'lint > test > build release > deploy — ตรวจโค้ด > ทดสอบ > build > deploy',
+          questionEn: 'Order the deploy steps for a Rust app',
+          optionsEn: ['cargo build --release', 'cargo test', 'cargo clippy', 'Send binary to server'],
+          explanationEn: 'lint > test > build release > deploy — check code > test > build > deploy.',
           difficulty: 2,
           relatedModules: [26, 30],
           timeEstimate: 15,
@@ -7731,6 +8330,8 @@ enum Commands {
           question: 'Rust binary ต้อง install Rust runtime บนเครื่องเป้าหมายก่อนรัน',
           correctAnswer: 'false',
           explanation: 'Rust compile เป็น native binary — ไม่ต้อง runtime เลย ส่งไฟล์เดียวรันได้เลย!',
+          questionEn: 'A Rust binary requires installing the Rust runtime on the target machine',
+          explanationEn: 'Rust compiles to a native binary — no runtime needed. One file runs anywhere!',
           difficulty: 1,
           relatedModules: [1, 30],
           timeEstimate: 8,
@@ -7747,6 +8348,9 @@ enum Commands {
           ],
           correctAnswer: 1,
           explanation: 'Rust เด่นที่ปลอดภัย (ownership/borrowing) + เร็ว (no GC) + ไม่เสีย performance จาก abstraction — นี่คือเหตุผลที่คนใช้ Rust!',
+          questionEn: '(Final) What is Rust\'s greatest strength?',
+          optionsEn: ['Simple syntax', 'Memory safety + Performance + Zero-cost abstractions', 'Most libraries', 'Fewest lines of code'],
+          explanationEn: 'Rust excels at safety (ownership/borrowing) + speed (no GC) + zero-cost abstractions.',
           difficulty: 2,
           relatedModules: [1, 8, 9, 17, 30],
           timeEstimate: 15,
@@ -7763,6 +8367,10 @@ enum Commands {
           ],
           correctAnswer: 1,
           explanation: 'struct (11) + impl methods (11) + &str parameter (10) + derive traits (16) + &self borrowing (9) = 5 concepts!',
+          questionEn: '(Cumulative) How many module concepts does this code use? #[derive(Debug, Serialize)] struct Player { name: String, hp: i32 } impl Player { fn new(name: &str) -> Self { ... } }',
+          optionsEn: ['3 (struct, String, bool)', '5 (struct, methods, String/&str, traits/derive, borrowing)', '2 (struct, function)', '7'],
+          explanationEn: 'struct (11) + impl methods (11) + &str parameter (10) + derive traits (16) + &self borrowing (9) = 5 concepts!',
+          hintsEn: ['Count: struct, impl, &str, #[derive], &self — which module does each come from?'],
           difficulty: 3,
           relatedModules: [9, 10, 11, 16, 30],
           hints: ['นับ: struct, impl, &str, #[derive], &self — แต่ละอันมาจากโมดูลไหน?'],
@@ -7772,6 +8380,8 @@ enum Commands {
           id: 'q30-7',
           type: 'multiple-choice',
           question: 'thiserror กับ anyhow ต่างกันยังไง?',
+          questionEn: 'How do thiserror and anyhow differ?',
+          optionsEn: ['No difference', 'thiserror creates custom error types (libraries) / anyhow handles errors simply (applications)', 'anyhow is faster', 'thiserror only for web servers'],
           options: [
             'ไม่ต่างกัน',
             'thiserror สร้าง custom error types (library) / anyhow จัดการ error ง่ายๆ (application)',
@@ -7780,6 +8390,7 @@ enum Commands {
           ],
           correctAnswer: 1,
           explanation: 'thiserror = สร้าง custom Error types ด้วย derive macro (เหมาะกับ library) / anyhow = ครอบ error ทุกชนิด��่ายๆ (เหมาะกับ application)',
+          explanationEn: 'thiserror creates custom Error types via derive macro (for libraries) / anyhow wraps any error simply (for applications).',
           difficulty: 2,
           relatedModules: [14, 20, 30],
           timeEstimate: 12,
@@ -7797,6 +8408,9 @@ enum Commands {
           ],
           correctAnswer: 'cargo new my-project,เขียน struct/enum + logic,เขียน tests,cargo clippy + fmt,cargo build --release',
           explanation: 'สร้างโปรเจค > เขียน code > test > lint/format > build production — วงจรพัฒนาที่ดี',
+          questionEn: 'Order the steps of building a Rust project',
+          optionsEn: ['cargo new', 'Write struct/enum + logic', 'Write tests', 'cargo clippy + fmt', 'cargo build --release'],
+          explanationEn: 'Create project > write code > test > lint/format > build production — a healthy development cycle.',
           difficulty: 2,
           relatedModules: [2, 26, 30],
           timeEstimate: 15,

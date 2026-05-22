@@ -6,10 +6,14 @@ import ModuleCard from "@/components/ModuleCard";
 import ProgressBar from "@/components/ProgressBar";
 import { modules, TOTAL_MODULES } from "@/lib/data";
 import { updateStreak } from "@/lib/store";
+import { useLanguage } from "@/lib/language";
+import { ui } from "@/lib/translations";
 import type { UserProgress } from "@/lib/types";
 
 export default function HomePage() {
   const [progress, setProgress] = useState<UserProgress | null>(null);
+  const { lang } = useLanguage();
+  const t = ui[lang];
 
   useEffect(() => {
     const p = updateStreak();
@@ -19,7 +23,7 @@ export default function HomePage() {
   if (!progress) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-16 text-center text-gray-500">
-        กำลังโหลด...
+        {t.loading}
       </div>
     );
   }
@@ -44,10 +48,10 @@ export default function HomePage() {
           <span className="text-3xl md:text-4xl mr-2" role="img" aria-label="crab">
             🦀
           </span>
-          เรียน Rust ตั้งแต่ศูนย์
+          {t.title}
         </h1>
         <p className="text-lg text-gray-400">
-          สำหรับเด็กมัธยม — สนุก เข้าใจง่าย ใช้ได้จริง
+          {t.subtitle}
         </p>
       </div>
 
@@ -56,14 +60,14 @@ export default function HomePage() {
         <div className="flex-1 w-full">
           <ProgressBar
             value={progressPercent}
-            label={`เรียนแล้ว ${completedCount}/${TOTAL_MODULES} บท`}
+            label={`${t.completed} ${completedCount}/${TOTAL_MODULES} ${t.modules}`}
             size="md"
           />
         </div>
         <div className="flex items-center gap-2 text-sm shrink-0">
           <Flame className="w-5 h-5 text-orange-400" />
           <span className="text-gray-300">
-            Streak: <span className="font-bold text-orange-400">{progress.streak}</span> วัน
+            {t.streak}: <span className="font-bold text-orange-400">{progress.streak}</span> {t.days}
           </span>
         </div>
       </div>

@@ -1,6 +1,8 @@
 "use client";
 
 import clsx from "clsx";
+import { useLanguage } from "@/lib/language";
+import { ui } from "@/lib/translations";
 import type { Question } from "@/lib/types";
 import { getModule } from "@/lib/data";
 
@@ -21,14 +23,20 @@ export default function QuizQuestion({
   onSelect,
   showResult,
 }: QuizQuestionProps) {
+  const { lang } = useLanguage();
+  const t = ui[lang];
   const isCorrect = selectedAnswer === question.correctAnswer;
+
+  const questionText = lang === 'en' && question.questionEn ? question.questionEn : question.question;
+  const options = lang === 'en' && question.optionsEn ? question.optionsEn : question.options;
+  const explanation = lang === 'en' && question.explanationEn ? question.explanationEn : question.explanation;
 
   return (
     <div className="space-y-4">
       {/* Progress */}
       <div className="flex items-center justify-between text-sm text-gray-400">
         <span>
-          ข้อ {index + 1} จาก {total}
+          {t.questionOf.replace('{0}', String(index + 1)).replace('{1}', String(total))}
         </span>
         <span className="flex items-center gap-1">
           {Array.from({ length: question.difficulty }).map((_, i) => (
@@ -39,20 +47,20 @@ export default function QuizQuestion({
 
       {/* Question */}
       <h2 className="text-xl font-bold text-gray-100 leading-relaxed">
-        {question.question}
+        {questionText}
       </h2>
 
       {/* Related modules badge */}
       {question.relatedModules.length > 0 && (
         <div className="text-sm text-gray-400 bg-gray-800/60 rounded-lg px-3 py-2 border border-gray-700">
-          &#128218; เกี่ยวข้องกับ:{" "}
+          &#128218; {t.relatedModules}:{" "}
           {question.relatedModules.map((rm, i) => {
             const related = getModule(rm);
             return (
               <span key={rm}>
                 {i > 0 && ", "}
                 <span className="text-purple-300">
-                  บทที่ {rm}{related ? ` (${related.titleTh})` : ""}
+                  {t.module} {rm}{related ? ` (${lang === 'en' ? related.title : related.titleTh})` : ""}
                 </span>
               </span>
             );
@@ -62,7 +70,7 @@ export default function QuizQuestion({
 
       {/* Options */}
       <div className="space-y-3">
-        {question.options?.map((option, i) => {
+        {options?.map((option, i) => {
           let optionStyle = "border-gray-700 bg-gray-800/60 hover:border-purple-500";
           if (selectedAnswer === i && !showResult) {
             optionStyle = "border-purple-500 bg-purple-500/10";
@@ -107,10 +115,10 @@ export default function QuizQuestion({
           )}
         >
           <p className="font-bold mb-1">
-            {isCorrect ? "ถูกต้อง!" : "ยังไม่ถูก"}
+            {isCorrect ? t.correct : t.incorrect}
           </p>
           <p className="text-sm text-gray-300 leading-relaxed">
-            {question.explanation}
+            {explanation}
           </p>
         </div>
       )}

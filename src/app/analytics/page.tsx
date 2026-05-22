@@ -6,10 +6,14 @@ import { BarChart3, Clock, Target, Flame, TrendingUp } from "lucide-react";
 import ProgressBar from "@/components/ProgressBar";
 import { loadProgress } from "@/lib/store";
 import { modules, TOTAL_MODULES, getModule } from "@/lib/data";
+import { useLanguage } from "@/lib/language";
+import { ui } from "@/lib/translations";
 import type { UserProgress } from "@/lib/types";
 
 export default function AnalyticsPage() {
   const [progress, setProgress] = useState<UserProgress | null>(null);
+  const { lang } = useLanguage();
+  const t = ui[lang];
 
   useEffect(() => {
     setProgress(loadProgress());
@@ -18,7 +22,7 @@ export default function AnalyticsPage() {
   if (!progress) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-16 text-center text-gray-500">
-        กำลังโหลด...
+        {t.loading}
       </div>
     );
   }
@@ -40,7 +44,7 @@ export default function AnalyticsPage() {
 
   // Time analysis
   const allQuestionTimes = quizResults.flatMap((r) =>
-    r.timePerQuestion.map((t) => t.seconds)
+    r.timePerQuestion.map((tq) => tq.seconds)
   );
   const avgTimePerQuestion =
     allQuestionTimes.length > 0
@@ -65,24 +69,24 @@ export default function AnalyticsPage() {
     <div className="max-w-4xl mx-auto px-4 py-10">
       <h1 className="text-3xl font-bold mb-8 flex items-center gap-3">
         <BarChart3 className="w-8 h-8 text-purple-400" />
-        สถิติการเรียน
+        {t.statsTitle}
       </h1>
 
       {/* Summary cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
         <StatCard
           icon={<Target className="w-5 h-5 text-purple-400" />}
-          label="เรียนจบ"
+          label={t.completedModules}
           value={`${completedCount}/${TOTAL_MODULES}`}
         />
         <StatCard
           icon={<TrendingUp className="w-5 h-5 text-green-400" />}
-          label="คะแนนเฉลี่ย"
+          label={t.avgScore}
           value={quizResults.length > 0 ? `${avgScore}%` : "-"}
         />
         <StatCard
           icon={<Clock className="w-5 h-5 text-orange-400" />}
-          label="เวลาเฉลี่ย/ข้อ"
+          label={t.avgTimePerQ}
           value={
             allQuestionTimes.length > 0
               ? `${avgTimePerQuestion}s`
@@ -91,15 +95,15 @@ export default function AnalyticsPage() {
         />
         <StatCard
           icon={<Flame className="w-5 h-5 text-red-400" />}
-          label="Streak"
-          value={`${progress.streak} วัน`}
+          label={t.streak}
+          value={`${progress.streak} ${t.days}`}
         />
       </div>
 
       {/* Overall progress */}
       <section className="mb-10">
         <h2 className="text-lg font-bold mb-3 text-gray-300">
-          ความคืบหน้าโดยรวม
+          {t.overallProgress}
         </h2>
         <ProgressBar value={overallPercent} size="lg" />
       </section>
@@ -107,10 +111,10 @@ export default function AnalyticsPage() {
       {/* Quiz scores chart */}
       <section className="mb-10">
         <h2 className="text-lg font-bold mb-4 text-gray-300">
-          คะแนนแบบทดสอบแต่ละบท
+          {t.quizScoresByModule}
         </h2>
         {quizResults.length === 0 ? (
-          <p className="text-gray-500 text-sm">ยังไม่มีผลสอบ</p>
+          <p className="text-gray-500 text-sm">{t.noResults}</p>
         ) : (
           <div className="space-y-3">
             {modules.map((mod) => {
@@ -122,10 +126,11 @@ export default function AnalyticsPage() {
                 (result.score / result.totalQuestions) * 100
               );
               const passing = mod.quiz.passingScore;
+              const title = lang === 'en' ? mod.title : mod.titleTh;
               return (
                 <div key={mod.id} className="flex items-center gap-3">
                   <span className="text-sm text-gray-500 w-32 truncate">
-                    {mod.titleTh}
+                    {title}
                   </span>
                   <div className="flex-1 h-6 rounded bg-gray-800 overflow-hidden relative">
                     <div
@@ -153,13 +158,13 @@ export default function AnalyticsPage() {
       {/* Weak areas */}
       <section className="mb-10">
         <h2 className="text-lg font-bold mb-3 text-gray-300">
-          จุดที่ควรทบทวน
+          {t.reviewPoints}
         </h2>
         {sortedWeakAreas.length === 0 ? (
           <p className="text-gray-500 text-sm">
             {quizResults.length === 0
-              ? "ทำแบบทดสอบก่อนจึงจะเห็นจุดอ่อน"
-              : "ไม่มีจุดอ่อน — เก่งมาก!"}
+              ? t.doQuizFirst
+              : t.noWeakAreas}
           </p>
         ) : (
           <div className="space-y-2">
@@ -170,7 +175,7 @@ export default function AnalyticsPage() {
               >
                 <span className="text-sm text-gray-300">{area}</span>
                 <span className="text-xs text-orange-400 font-mono">
-                  ผิด {count} ครั้ง
+                  {t.wrongCount.replace('{0}', String(count))}
                 </span>
               </div>
             ))}
@@ -181,47 +186,48 @@ export default function AnalyticsPage() {
       {/* Time analysis */}
       <section className="mb-10">
         <h2 className="text-lg font-bold mb-3 text-gray-300">
-          วิเคราะห์เวลา
+          {t.timeAnalysis}
         </h2>
         {quizResults.length === 0 ? (
-          <p className="text-gray-500 text-sm">ยังไม่มีข้อมูลเวลา</p>
+          <p className="text-gray-500 text-sm">{t.noTimeData}</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {quizResults.map((result) => {
               const mod = getModule(result.moduleId);
               if (!mod) return null;
-              const times = result.timePerQuestion.map((t) => t.seconds);
+              const times = result.timePerQuestion.map((tq) => tq.seconds);
               const avg = Math.round(
                 times.reduce((a, b) => a + b, 0) / times.length
               );
               const max = Math.max(...times);
               const min = Math.min(...times);
+              const title = lang === 'en' ? mod.title : mod.titleTh;
               return (
                 <div
                   key={result.moduleId}
                   className="p-4 rounded-lg bg-gray-800/60 border border-gray-700"
                 >
                   <h4 className="text-sm font-bold text-gray-300 mb-2">
-                    {mod.titleTh}
+                    {title}
                   </h4>
                   <div className="grid grid-cols-3 gap-2 text-center">
                     <div>
                       <p className="text-lg font-mono text-green-400">
                         {min}s
                       </p>
-                      <p className="text-[10px] text-gray-500">เร็วสุด</p>
+                      <p className="text-[10px] text-gray-500">{t.fastest}</p>
                     </div>
                     <div>
                       <p className="text-lg font-mono text-orange-400">
                         {avg}s
                       </p>
-                      <p className="text-[10px] text-gray-500">เฉลี่ย</p>
+                      <p className="text-[10px] text-gray-500">{t.average}</p>
                     </div>
                     <div>
                       <p className="text-lg font-mono text-red-400">
                         {max}s
                       </p>
-                      <p className="text-[10px] text-gray-500">ช้าสุด</p>
+                      <p className="text-[10px] text-gray-500">{t.slowest}</p>
                     </div>
                   </div>
                 </div>
@@ -236,7 +242,7 @@ export default function AnalyticsPage() {
           href="/"
           className="text-purple-400 hover:underline text-sm"
         >
-          กลับหน้าหลัก
+          {t.backHome}
         </Link>
       </div>
     </div>

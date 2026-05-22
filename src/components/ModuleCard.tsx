@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import clsx from "clsx";
 import { Lock, CheckCircle, Star } from "lucide-react";
+import { useLanguage } from "@/lib/language";
+import { ui } from "@/lib/translations";
 import type { Module } from "@/lib/types";
 
 interface ModuleCardProps {
@@ -9,23 +13,28 @@ interface ModuleCardProps {
   completed: boolean;
 }
 
-const categoryLabel: Record<Module["category"], string> = {
-  basic: "พื้นฐาน",
-  intermediate: "กลาง",
-  advanced: "ขั้นสูง",
-};
-
-const categoryColor: Record<Module["category"], string> = {
-  basic: "text-green-400 border-green-400/30",
-  intermediate: "text-yellow-400 border-yellow-400/30",
-  advanced: "text-red-400 border-red-400/30",
-};
-
 export default function ModuleCard({
   module,
   unlocked,
   completed,
 }: ModuleCardProps) {
+  const { lang } = useLanguage();
+  const t = ui[lang];
+
+  const categoryLabel: Record<Module["category"], string> = {
+    basic: t.categoryBasic,
+    intermediate: t.categoryIntermediate,
+    advanced: t.categoryAdvanced,
+  };
+
+  const categoryColor: Record<Module["category"], string> = {
+    basic: "text-green-400 border-green-400/30",
+    intermediate: "text-yellow-400 border-yellow-400/30",
+    advanced: "text-red-400 border-red-400/30",
+  };
+
+  const title = lang === 'en' ? module.title : module.titleTh;
+
   const inner = (
     <div
       className={clsx(
@@ -56,7 +65,7 @@ export default function ModuleCard({
 
       {/* Title */}
       <h3 className="text-lg font-bold text-gray-100 mb-1">
-        {module.titleTh}
+        {title}
       </h3>
       <p className="text-sm text-gray-400 mb-3 flex-1">
         {module.description}
@@ -76,7 +85,7 @@ export default function ModuleCard({
           />
         ))}
         <span className="ml-2 text-xs text-gray-500">
-          ความยาก {module.difficulty}/5
+          {t.difficulty} {module.difficulty}/5
         </span>
       </div>
     </div>
